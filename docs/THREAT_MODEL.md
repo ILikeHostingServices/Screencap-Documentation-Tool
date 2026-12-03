@@ -1,4 +1,4 @@
-THREAT_MODEL.md v1.1.0 (Last Rev: 2026-10-17)
+THREAT_MODEL.md v1.2.0 (Last Rev: 2026-12-03)
 
 # Security Assessment And Threat Model
 
@@ -20,6 +20,8 @@ The most likely and most damaging security problems for ScreenCap Docs, where th
 | Captions and labels typed by the user | Untrusted | Written into HTML, Word, PDF, and PowerPoint. |
 | Update check and Update Now | Network | Responses from `api.github.com` and GitHub's download host. |
 | Install scripts | Network | Download the app and its helpers. |
+| Help > Helper Programs | Privileged on request | Runs winget, Homebrew, the Linux package manager (through `pkexec`), or pip, with fixed package names, only when the user clicks. |
+| Help > Report a Problem | Local, then the user's browser | Writes a report .zip and opens a filled-in GitHub issue link; the user reviews and submits it. |
 | Pull requests and issues | Untrusted | Run in CI. |
 | Release workflow | Privileged | Holds the signing key and store tokens. |
 
@@ -36,6 +38,7 @@ What you can expect from ScreenCap Docs, and what you cannot:
 |---|---|---|
 | Files opened by the user into the app | Videos, `steps.json`, `<recording>.events.json` | Parsed as data only (FFmpeg, Python's `json`), never executed; blur boxes are clamped to the frame |
 | The app to helper programs | Command lines for FFmpeg, Tesseract, Pandoc, browsers, VLC | Started with argument lists, never through a shell, so file names cannot inject commands |
+| The app to package managers | Install and update commands for the helper programs | Argument lists with fixed package names, never typed text; elevation only through the system's own prompt (UAC, `pkexec`); off with `SCREENCAP_NO_TOOL_INSTALL=1` |
 | The app to the network | Update check and Update Now | HTTPS only, certificate verification on, fixed hosts and file names, SHA256 check before anything runs |
 | Contributors to the repository | Pull requests | No secrets and a read-only token for pull request runs; ruleset on `main`; required tests, CodeQL, DCO, and dependency review |
 | The repository to users | Release files and package repositories | Built only by workflows from `main`; checksums, build provenance, SBOM, signed apt and dnf repositories |
@@ -49,6 +52,7 @@ What you can expect from ScreenCap Docs, and what you cannot:
 | Update Now installs a tampered file | High | Downloads only from this project's release on GitHub over HTTPS; refuses other hosts and unexpected file names; checks the SHA256 against `SHA256SUMS.txt` before running; can be turned off by administrators. |
 | A non-administrator replaces program files after an all-users install | High | Setup installs to Program Files, which only administrators can change; the install script removes inherited write access from custom folders. |
 | The install folder on PATH lets another program be found first | Low | The folder is only writable by administrators for all-users installs, and by the user for just-me installs. |
+| A problem report shares private details | Medium | The log in the report has the home folder and user name taken out; the screenshot is off unless ticked, shows only the app window, and comes with a reminder to check it; nothing is sent until the user submits the issue in the browser. |
 | A vulnerable bundled component | Medium | The app uses only the Python standard library; the Windows build's components are listed in the SBOM; Dependabot and dependency review flag known vulnerabilities. |
 | A pull request steals secrets or changes a release | High | Pull request runs get no secrets and a read-only token; no `pull_request_target`; workflow inputs are passed through environment variables; third-party actions are pinned to a commit; `main` is protected by a ruleset; release jobs run only from `main`. |
 | A release is changed after it is built | High | SHA256 checksums, build provenance attestations, and signed apt and dnf repositories. |

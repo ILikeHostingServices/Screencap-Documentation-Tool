@@ -1,8 +1,31 @@
-CHANGELOG.md v1.56.0 (Last Rev: 2026-11-22)
+CHANGELOG.md v1.57.0 (Last Rev: 2026-12-03)
 
 # Changelog
 
 Every release of ScreenCap Docs (called Screencap Documentation Tool until v1.35.0), newest first. Each version is a git tag (Major.Minor.Patch), and the same notes appear on the GitHub Releases page.
+
+## Unreleased
+
+Collected for v1.39.0, planned for the end of January 2027.
+
+**Problem reports**
+- **Help > Report a Problem** opens a window to describe what went wrong. The report gets the version, the system, and the end of the app log, with your home folder and user name taken out, and a screenshot of the app window only if you tick it. **Open on GitHub** saves everything as a .zip on this computer, copies the report, and opens the GitHub issue form with the fields filled in. Nothing is sent until you submit it.
+
+**Helper programs**
+- **Help > Helper Programs** lists FFmpeg, Tesseract OCR, Pandoc, the browser for PDF export, VLC, and faster-whisper with their versions, and installs or updates them: winget on Windows, Homebrew on macOS, the package manager on Linux (it asks for the administrator password), and pip for faster-whisper. Newly installed programs are found without restarting the app. Administrators can turn the buttons off with `SCREENCAP_NO_TOOL_INSTALL=1`.
+- A Mac app opened from the Finder now finds programs installed with Homebrew.
+
+**Languages**
+- Changing **View > Language** offers to restart right away in the new language.
+- The update check, the update window, the About window, the Help window's buttons, and the descriptions of the built-in presets are translated too.
+
+**Fixed**
+- Check marks in menus (View > System Theme, for example) no longer cover the start of the label on Windows at 125% display scaling and up.
+- On a small window, or in a language with longer words, the "Whole recording" switches, the picture tools, and the sidebar's buttons and links wrap onto more rows instead of being cut off or running into each other, and the window's smallest size fits what the language needs.
+- The Advanced Settings window no longer says the settings are lost unless saved as a preset: they are remembered.
+- A portable Tesseract OCR in the tools folder is used before one on the PATH, as documented.
+- Opening a file or folder on a Linux desktop without xdg-open shows a clear message.
+- When recording cannot start (for example, FFmpeg lists no screen on a Mac), the main window comes back and Record works again; before, it stayed minimized until the app was restarted.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)
 

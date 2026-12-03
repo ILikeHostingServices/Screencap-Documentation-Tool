@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_recorder.py
-# 2026-11-11
-# Version: v1.4.0
+# 2026-12-03
+# Version: v1.5.0
 #
 # PURPOSE:
 # The GUI side of the built-in recorder (recorder.py): the Record window
@@ -396,8 +396,14 @@ class RecordingSession:
 
     def _create(self, source, options, area):
         app = self.app
-        self.rec = recorder.Recorder(app.ffmpeg, source / recorder.default_name(),
-                                     log=app.log, area=area, **options)
+        try:
+            self.rec = recorder.Recorder(app.ffmpeg, source / recorder.default_name(),
+                                         log=app.log, area=area, **options)
+        except (recorder.RecorderError, OSError) as exc:
+            # Without this the main window stayed minimized and the app went on
+            # thinking it was recording, so Record did nothing until a restart
+            self._fail(str(exc))
+            return
         self.bar = RecordingBar(app.root, self.stop, self.discard)
         recorder.hide_from_capture(self.bar.winfo_id())
         self.job = app.root.after(START_DELAY_MS, self._start)

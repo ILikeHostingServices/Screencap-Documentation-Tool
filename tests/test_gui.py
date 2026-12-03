@@ -16,6 +16,7 @@
 # app in Spanish. Skipped when Tkinter or a
 # display is not available (on Linux CI it runs under xvfb-run).
 
+import gc
 import json
 import os
 import re
@@ -122,6 +123,12 @@ class GuiTests(unittest.TestCase):
                 self.root.destroy()
             except tk.TclError:
                 pass
+        # Free this test's Tk interpreter here, on the main thread. Left to the
+        # garbage collector, it can be freed later from a worker thread of
+        # another test, and Tcl then aborts the whole run ("async handler
+        # deleted by the wrong thread").
+        self.app = self.root = None
+        gc.collect()
 
     def bring_to_front(self):
         """Windows only lets the foreground app take the keyboard (the
@@ -471,6 +478,18 @@ class GuiTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     @unittest.skipUnless(os.name == "nt" or recorder_ready(), "this desktop cannot be recorded")
+    def test_a_recorder_that_cannot_start_gives_the_window_back(self):
+        import gui_recorder
+        session = gui_recorder.RecordingSession(self.app)
+        with mock.patch.object(gui_recorder.recorder, "Recorder",
+                               side_effect=gui_recorder.recorder.RecorderError("no screen")):
+            session.begin(None, False, False)
+        self.pump()
+        self.assertIsNone(self.app.recording)                # Record works again
+        self.assertNotEqual(self.root.state(), "iconic")
+        self.assertIn("no screen", self.dialogs[-1][1])
+        self.assertEqual(self.errors, [])
+
     def test_record_an_area_drawn_with_the_mouse(self):
         gr = self.gui.gui_recorder
         source = self.tmp / "area-source"
@@ -635,6 +654,33 @@ class GuiTests(unittest.TestCase):
         self.assertEqual(len(bundles), 1)
         self.assertIn("The PDF button does nothing.", self.root.clipboard_get())
         self.assertFalse(win.winfo_exists())
+
+    def test_helper_programs_window(self):
+        """Help > Helper Programs: versions are read, and Update All runs the
+        update of every installed program and logs what it printed."""
+        import gui_tools
+        fake = lambda tool, mgr, installed, **k: ["fake-update", tool.attr]  # noqa: E731
+        with mock.patch.object(gui_tools.toolsetup, "command", side_effect=fake), \
+                mock.patch.object(gui_tools.toolsetup, "run", return_value=(0, "all good")) as run:
+            self.app.help_menu.invoke(self.entry_index("Helper Programs..."))
+            win = self.app.tools_window
+            end = time.monotonic() + 30
+            while win.status.get() and time.monotonic() < end:
+                self.pump(0.1)
+            mark, state, button = win.rows["ffmpeg"]
+            self.assertRegex(state.cget("text"), r"\d")          # FFmpeg's version
+            self.assertEqual(str(button.cget("text")), "Update")
+            self.assertIs(self.app.show_tools(), win)            # one window at a time
+            win.update_all()
+            end = time.monotonic() + 30
+            while win.busy and time.monotonic() < end:
+                self.pump(0.1)
+            self.pump()
+        installed = [t.attr for t in gui_tools.toolsetup.TOOLS if getattr(self.app, t.attr)]
+        self.assertEqual([c.args[0][1] for c in run.call_args_list], installed)
+        self.assertIn("all good", self.app.log_text.get("1.0", "end"))
+        win.close()
+        self.assertEqual(self.errors, [])
 
     def entry_index(self, label):
         menu = self.app.help_menu
