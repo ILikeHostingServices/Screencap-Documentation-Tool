@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # apppaths.py
-# 2026-10-16
-# Version: v1.4.0
+# 2026-12-03
+# Version: v1.5.0
 #
 # PURPOSE:
 # Where the tool's files live. The same code runs two ways:
@@ -81,6 +81,20 @@ def package_kind():
 
 
 PACKAGE_KIND = package_kind()
+
+
+def relaunch_command(argv=None):
+    """The command that starts this copy of the app again, with the same
+    arguments: the app itself when it is built, else this Python with the
+    same script (pythonw.exe on Windows, so no console window opens)."""
+    argv = list(sys.argv if argv is None else argv)
+    if FROZEN:
+        return [sys.executable] + argv[1:]
+    exe = Path(sys.executable)
+    if os.name == "nt" and exe.name.lower() == "python.exe" and \
+            exe.with_name("pythonw.exe").is_file():
+        exe = exe.with_name("pythonw.exe")
+    return [str(exe), str(Path(argv[0]).resolve())] + argv[1:]
 
 
 def data_dir(docs=None):
