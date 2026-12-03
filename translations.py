@@ -235,8 +235,6 @@ CATALOGS['es'] = {
         "Eliminar ajuste predefinido",
     "Save as Preset...":
         "Guardar como ajuste predefinido...",
-    "These apply to the next run. To keep them, save them as a preset (Save as Preset in the main window).":
-        "Se aplican a la próxima ejecución. Para conservarlos, guárdelos como ajuste predefinido (Guardar como ajuste predefinido en la ventana principal).",
     "Merge changes closer than":
         "Combinar cambios más cercanos que",
     "Minimum time between screenshots":
@@ -779,6 +777,174 @@ CATALOGS['es'] = {
         "Escriba primero un breve resumen y lo que ocurrió.",
     "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
         "Su navegador muestra la nueva incidencia. Arrastre el .zip a ella, revísela y haga clic en Create.",
+    "An install or update is still running. It goes on in the background. Close this window anyway?":
+        "Todavía hay una instalación o actualización en curso. Seguirá en segundo plano. ¿Cerrar esta ventana de todos modos?",
+    "Automatic blurring":
+        "Difuminado automático",
+    "Checking versions...":
+        "Comprobando versiones...",
+    "Copied: {command}":
+        "Copiado: {command}",
+    "Copy Command":
+        "Copiar comando",
+    "Copy a command and run it in a terminal to install or update a program.":
+        "Copie un comando y ejecútelo en una terminal para instalar o actualizar un programa.",
+    "Edge, Chrome, or Chromium":
+        "Edge, Chrome o Chromium",
+    "Finished. Some programs were not changed: {names}. They may already be the newest version; the Log tab shows the details.":
+        "Terminado. Algunos programas no cambiaron: {names}. Puede que ya tengan la versión más reciente; la pestaña Registro muestra los detalles.",
+    "Helper Programs":
+        "Programas auxiliares",
+    "Helper Programs...":
+        "Programas auxiliares...",
+    "Helper programs are installed and up to date.":
+        "Los programas auxiliares están instalados y actualizados.",
+    "Install":
+        "Instalar",
+    "Install and update with Homebrew.":
+        "Se instalan y actualizan con Homebrew.",
+    "Install and update with the system's package manager. It asks for an administrator password.":
+        "Se instalan y actualizan con el gestor de paquetes del sistema. Pide una contraseña de administrador.",
+    "Install and update with winget, the Windows package manager. A window shows its progress, and Windows may ask for permission.":
+        "Se instalan y actualizan con winget, el gestor de paquetes de Windows. Una ventana muestra el progreso y Windows puede pedir permiso.",
+    "Installed":
+        "Instalado",
+    "No package manager was found on this computer. README.md lists how to install each program.":
+        "No se encontró ningún gestor de paquetes en este equipo. README.md indica cómo instalar cada programa.",
+    "Not installed":
+        "No instalado",
+    "PDF export":
+        "Exportar a PDF",
+    "Reads the recordings (required)":
+        "Lee las grabaciones (necesario)",
+    "This copy uses its own FFmpeg (in its tools folder), which is updated with the app.":
+        "Esta copia usa su propio FFmpeg (en su carpeta tools), que se actualiza con la aplicación.",
+    "This snap comes with its own copies of these programs. They are updated when the snap is.":
+        "Este snap incluye sus propias copias de estos programas. Se actualizan cuando se actualiza el snap.",
+    "Update":
+        "Actualizar",
+    "Update All":
+        "Actualizar todo",
+    "Word export":
+        "Exportar a Word",
+    "Working on {name} ({n} of {total})...":
+        "Trabajando en {name} ({n} de {total})...",
+    "Check Again":
+        "Comprobar de nuevo",
+    "Your administrator manages these programs, so they cannot be installed or updated from here.":
+        "Su administrador gestiona estos programas, así que no se pueden instalar ni actualizar desde aquí.",
+    "Admin portals and web apps: ignores spinners and slow-loading pages.":
+        "Portales de administración y aplicaciones web: ignora los indicadores de carga y las páginas lentas.",
+    "Filling in forms, tickets, and spreadsheets: catches small field changes and merges a whole entry being typed into one step.":
+        "Rellenar formularios, tickets y hojas de cálculo: detecta cambios pequeños en los campos y une en un paso todo lo que se escribe en una entrada.",
+    "Moving around the operating system: opening apps, browsing files, and flipping through menus. No blurring and no red boxes.":
+        "Moverse por el sistema operativo: abrir aplicaciones, explorar archivos y recorrer menús. Sin difuminado ni recuadros rojos.",
+    "RDP, VNC, and virtual machine consoles: ignores compression noise and waits for a laggy screen to finish drawing.":
+        "Consolas RDP, VNC y de máquinas virtuales: ignora el ruido de compresión y espera a que una pantalla lenta termine de dibujarse.",
+    "Recorded calls and screen shares: ignores webcam and video movement, keeps the blurring on for names and email addresses.":
+        "Llamadas grabadas y pantallas compartidas: ignora el movimiento de la cámara y los vídeos, y mantiene el difuminado de nombres y correos.",
+    "Recordings with short pauses between actions.":
+        "Grabaciones con pausas cortas entre acciones.",
+    "Shells and consoles: catches small text changes, merges bursts of typing.":
+        "Shells y consolas: detecta cambios pequeños de texto y une las ráfagas de escritura.",
+    "Slide decks and click-through demos: one screenshot per slide, no red boxes, and no forced shots on slides shown for a long time.":
+        "Presentaciones y demostraciones paso a paso: una captura por diapositiva, sin recuadros rojos y sin capturas forzadas en diapositivas que se muestran mucho tiempo.",
+    "The defaults. Setup wizards and settings dialogs with clear pauses between steps.":
+        "Los valores predeterminados. Asistentes de instalación y cuadros de configuración con pausas claras entre pasos.",
+    "These apply to the next run and are remembered. To keep a set of them you can switch back to, use Save as Preset in the main window.":
+        "Se aplican en la próxima ejecución y se recuerdan. Para guardar un conjunto al que pueda volver, use Guardar como ajuste predefinido en la ventana principal.",
+    "Your saved preset.":
+        "Su ajuste predefinido guardado.",
+    "Check for Updates":
+        "Buscar actualizaciones",
+    "Check for new versions automatically?\n\nOnce a day, the app asks GitHub whether a newer release is out. Nothing about this PC or your files is sent. You can change this any time in the Help menu.":
+        "¿Buscar nuevas versiones automáticamente?\n\nUna vez al día, la aplicación pregunta a GitHub si hay una versión más reciente. No se envía nada sobre este equipo ni sobre sus archivos. Puede cambiarlo cuando quiera en el menú Ayuda.",
+    "Checked. Starting the installer...":
+        "Comprobado. Iniciando el instalador...",
+    "Copied the update command.":
+        "Comando de actualización copiado.",
+    "Copied the version details. Paste them into the problem report.":
+        "Detalles de la versión copiados. Péguelos en el informe del problema.",
+    "Copy":
+        "Copiar",
+    "Copy Details":
+        "Copiar detalles",
+    "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC, and faster-whisper are separate programs with their own licenses.":
+        "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC y faster-whisper son programas independientes con sus propias licencias.",
+    "Could not check for updates.\n\n{error}":
+        "No se pudo buscar actualizaciones.\n\n{error}",
+    "Credits":
+        "Créditos",
+    "Download and run the new installer; it updates this copy in place and keeps your settings. With winget: winget upgrade {winget_id}":
+        "Descargue y ejecute el nuevo instalador; actualiza esta copia sin moverla y conserva su configuración. Con winget: winget upgrade {winget_id}",
+    "Download the new portable zip and replace this folder with it. Your settings and recordings are kept (they are not in the app folder).":
+        "Descargue el nuevo zip portátil y reemplace esta carpeta con él. Su configuración y sus grabaciones se conservan (no están en la carpeta de la aplicación).",
+    "Downloading the installer...":
+        "Descargando el instalador...",
+    "Downloading the installer... {done} of {total} MB":
+        "Descargando el instalador... {done} de {total} MB",
+    "Finish or cancel the recording or the processing first, then click Update Now again.":
+        "Termine o cancele primero la grabación o el procesamiento y vuelva a hacer clic en Actualizar ahora.",
+    "Full release notes":
+        "Notas de la versión completas",
+    "Install type":
+        "Tipo de instalación",
+    "License":
+        "Licencia",
+    "Open Download":
+        "Abrir la descarga",
+    "Operating system":
+        "Sistema operativo",
+    "Privacy":
+        "Privacidad",
+    "Programs":
+        "Programas",
+    "Released {date}. You have version {version}.":
+        "Publicada el {date}. Usted tiene la versión {version}.",
+    "Remind Me Later":
+        "Recordármelo más tarde",
+    "Run the install command from the README again; it updates this copy and keeps your settings.":
+        "Vuelva a ejecutar el comando de instalación del README; actualiza esta copia y conserva su configuración.",
+    "See the release notes on GitHub.":
+        "Vea las notas de la versión en GitHub.",
+    "Skip This Version":
+        "Omitir esta versión",
+    "Snaps update by themselves; to update now: sudo snap refresh":
+        "Los snaps se actualizan solos; para actualizar ahora: sudo snap refresh",
+    "System":
+        "Sistema",
+    "The update could not be installed.\n\n{error}\n\nOpen the download page instead?":
+        "No se pudo instalar la actualización.\n\n{error}\n\n¿Abrir la página de descarga?",
+    "Turns screen recordings into step-by-step screenshot documentation. Free and open source under the MIT License. Everything runs on this computer; nothing is sent anywhere unless you ask for it (exports you share, the update check).":
+        "Convierte grabaciones de pantalla en documentación paso a paso con capturas. Gratuita y de código abierto bajo la licencia MIT. Todo se ejecuta en este equipo; no se envía nada a ninguna parte salvo que usted lo pida (exportaciones que comparta, la búsqueda de actualizaciones).",
+    "Update Available":
+        "Actualización disponible",
+    "Update Now":
+        "Actualizar ahora",
+    "Update Now downloads the new installer, checks it, and installs it. This window closes while it updates, then the app opens again. Your settings, folders, and recordings are kept.":
+        "Actualizar ahora descarga el nuevo instalador, lo comprueba y lo instala. Esta ventana se cierra durante la actualización y luego la aplicación se vuelve a abrir. Se conservan su configuración, sus carpetas y sus grabaciones.",
+    "Update checks are turned off on this PC by your administrator (SCREENCAP_NO_UPDATE_CHECK). Releases: {url}":
+        "Su administrador desactivó la búsqueda de actualizaciones en este equipo (SCREENCAP_NO_UPDATE_CHECK). Versiones: {url}",
+    "Update from the AUR with your AUR helper (for example yay -Syu), or download the new package and run sudo pacman -U on it.":
+        "Actualice desde el AUR con su asistente de AUR (por ejemplo yay -Syu), o descargue el nuevo paquete y ejecute sudo pacman -U con él.",
+    "Update with Homebrew: brew update && brew upgrade {package}":
+        "Actualice con Homebrew: brew update && brew upgrade {package}",
+    "Version {version} is available":
+        "La versión {version} está disponible",
+    "Version {version}, built {date}":
+        "Versión {version}, compilada el {date}",
+    "Windows asks for administrator permission, because this copy is installed for everyone.":
+        "Windows pide permiso de administrador, porque esta copia está instalada para todos.",
+    "With the ScreenCap Docs apt repository: sudo apt update && sudo apt upgrade. Otherwise download the new .deb and install it over this one with the command below.":
+        "Con el repositorio apt de ScreenCap Docs: sudo apt update && sudo apt upgrade. Si no, descargue el nuevo .deb e instálelo encima de este con el comando de abajo.",
+    "With the ScreenCap Docs dnf repository: sudo dnf upgrade {package}. Otherwise download the new .rpm and install it over this one with the command below (openSUSE: sudo zypper install ...).":
+        "Con el repositorio dnf de ScreenCap Docs: sudo dnf upgrade {package}. Si no, descargue el nuevo .rpm e instálelo encima de este con el comando de abajo (openSUSE: sudo zypper install ...).",
+    "You have the latest version, v{version}.":
+        "Tiene la versión más reciente, v{version}.",
+    "You have version {version}.":
+        "Usted tiene la versión {version}.",
+    "{app} Help":
+        "Ayuda de {app}",
 }
 
 # French
@@ -995,8 +1161,6 @@ CATALOGS['fr'] = {
         "Supprimer le préréglage",
     "Save as Preset...":
         "Enregistrer comme préréglage...",
-    "These apply to the next run. To keep them, save them as a preset (Save as Preset in the main window).":
-        "Ils s'appliquent à la prochaine exécution. Pour les conserver, enregistrez-les comme préréglage (Enregistrer comme préréglage dans la fenêtre principale).",
     "Merge changes closer than":
         "Fusionner les changements plus proches que",
     "Minimum time between screenshots":
@@ -1539,6 +1703,174 @@ CATALOGS['fr'] = {
         "Écrivez d'abord un court résumé et ce qui s'est passé.",
     "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
         "Votre navigateur affiche le nouveau ticket. Faites-y glisser le .zip, vérifiez-le, puis cliquez sur Create.",
+    "An install or update is still running. It goes on in the background. Close this window anyway?":
+        "Une installation ou une mise à jour est encore en cours. Elle continue en arrière-plan. Fermer quand même cette fenêtre ?",
+    "Automatic blurring":
+        "Floutage automatique",
+    "Checking versions...":
+        "Vérification des versions...",
+    "Copied: {command}":
+        "Copié : {command}",
+    "Copy Command":
+        "Copier la commande",
+    "Copy a command and run it in a terminal to install or update a program.":
+        "Copiez une commande et exécutez-la dans un terminal pour installer ou mettre à jour un programme.",
+    "Edge, Chrome, or Chromium":
+        "Edge, Chrome ou Chromium",
+    "Finished. Some programs were not changed: {names}. They may already be the newest version; the Log tab shows the details.":
+        "Terminé. Certains programmes n'ont pas changé : {names}. Ils sont peut-être déjà à jour ; l'onglet Journal donne les détails.",
+    "Helper Programs":
+        "Programmes auxiliaires",
+    "Helper Programs...":
+        "Programmes auxiliaires...",
+    "Helper programs are installed and up to date.":
+        "Les programmes auxiliaires sont installés et à jour.",
+    "Install":
+        "Installer",
+    "Install and update with Homebrew.":
+        "Installation et mise à jour avec Homebrew.",
+    "Install and update with the system's package manager. It asks for an administrator password.":
+        "Installation et mise à jour avec le gestionnaire de paquets du système. Il demande un mot de passe administrateur.",
+    "Install and update with winget, the Windows package manager. A window shows its progress, and Windows may ask for permission.":
+        "Installation et mise à jour avec winget, le gestionnaire de paquets de Windows. Une fenêtre affiche la progression, et Windows peut demander une autorisation.",
+    "Installed":
+        "Installé",
+    "No package manager was found on this computer. README.md lists how to install each program.":
+        "Aucun gestionnaire de paquets n'a été trouvé sur cet ordinateur. README.md indique comment installer chaque programme.",
+    "Not installed":
+        "Non installé",
+    "PDF export":
+        "Export PDF",
+    "Reads the recordings (required)":
+        "Lit les enregistrements (requis)",
+    "This copy uses its own FFmpeg (in its tools folder), which is updated with the app.":
+        "Cette copie utilise son propre FFmpeg (dans son dossier tools), mis à jour avec l'application.",
+    "This snap comes with its own copies of these programs. They are updated when the snap is.":
+        "Ce snap contient ses propres copies de ces programmes. Elles sont mises à jour avec le snap.",
+    "Update":
+        "Mettre à jour",
+    "Update All":
+        "Tout mettre à jour",
+    "Word export":
+        "Export Word",
+    "Working on {name} ({n} of {total})...":
+        "Traitement de {name} ({n} sur {total})...",
+    "Check Again":
+        "Vérifier à nouveau",
+    "Your administrator manages these programs, so they cannot be installed or updated from here.":
+        "Votre administrateur gère ces programmes : ils ne peuvent pas être installés ni mis à jour d'ici.",
+    "Admin portals and web apps: ignores spinners and slow-loading pages.":
+        "Portails d'administration et applications web : ignore les indicateurs de chargement et les pages lentes.",
+    "Filling in forms, tickets, and spreadsheets: catches small field changes and merges a whole entry being typed into one step.":
+        "Remplissage de formulaires, de tickets et de feuilles de calcul : repère les petits changements de champ et regroupe toute une saisie en une étape.",
+    "Moving around the operating system: opening apps, browsing files, and flipping through menus. No blurring and no red boxes.":
+        "Navigation dans le système : ouvrir des applications, parcourir des fichiers et des menus. Sans floutage ni cadres rouges.",
+    "RDP, VNC, and virtual machine consoles: ignores compression noise and waits for a laggy screen to finish drawing.":
+        "Consoles RDP, VNC et de machines virtuelles : ignore le bruit de compression et attend qu'un écran lent ait fini de s'afficher.",
+    "Recorded calls and screen shares: ignores webcam and video movement, keeps the blurring on for names and email addresses.":
+        "Appels enregistrés et partages d'écran : ignore le mouvement de la webcam et des vidéos, garde le floutage des noms et des adresses e-mail.",
+    "Recordings with short pauses between actions.":
+        "Enregistrements avec de courtes pauses entre les actions.",
+    "Shells and consoles: catches small text changes, merges bursts of typing.":
+        "Shells et consoles : repère les petits changements de texte, regroupe les rafales de saisie.",
+    "Slide decks and click-through demos: one screenshot per slide, no red boxes, and no forced shots on slides shown for a long time.":
+        "Présentations et démos à cliquer : une capture par diapositive, sans cadres rouges ni captures forcées sur les diapositives affichées longtemps.",
+    "The defaults. Setup wizards and settings dialogs with clear pauses between steps.":
+        "Les valeurs par défaut. Assistants d'installation et boîtes de paramètres avec des pauses nettes entre les étapes.",
+    "These apply to the next run and are remembered. To keep a set of them you can switch back to, use Save as Preset in the main window.":
+        "Ils s'appliquent au prochain traitement et sont mémorisés. Pour garder un ensemble auquel revenir, utilisez Enregistrer comme préréglage dans la fenêtre principale.",
+    "Your saved preset.":
+        "Votre préréglage enregistré.",
+    "Check for Updates":
+        "Rechercher des mises à jour",
+    "Check for new versions automatically?\n\nOnce a day, the app asks GitHub whether a newer release is out. Nothing about this PC or your files is sent. You can change this any time in the Help menu.":
+        "Rechercher automatiquement les nouvelles versions ?\n\nUne fois par jour, l'application demande à GitHub si une version plus récente est sortie. Rien sur ce PC ni sur vos fichiers n'est envoyé. Vous pouvez changer cela à tout moment dans le menu Aide.",
+    "Checked. Starting the installer...":
+        "Vérifié. Lancement du programme d'installation...",
+    "Copied the update command.":
+        "Commande de mise à jour copiée.",
+    "Copied the version details. Paste them into the problem report.":
+        "Détails de la version copiés. Collez-les dans le signalement du problème.",
+    "Copy":
+        "Copier",
+    "Copy Details":
+        "Copier les détails",
+    "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC, and faster-whisper are separate programs with their own licenses.":
+        "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC et faster-whisper sont des programmes distincts, avec leurs propres licences.",
+    "Could not check for updates.\n\n{error}":
+        "Impossible de rechercher les mises à jour.\n\n{error}",
+    "Credits":
+        "Crédits",
+    "Download and run the new installer; it updates this copy in place and keeps your settings. With winget: winget upgrade {winget_id}":
+        "Téléchargez et lancez le nouveau programme d'installation ; il met à jour cette copie sur place et garde vos paramètres. Avec winget : winget upgrade {winget_id}",
+    "Download the new portable zip and replace this folder with it. Your settings and recordings are kept (they are not in the app folder).":
+        "Téléchargez le nouveau zip portable et remplacez ce dossier par son contenu. Vos paramètres et enregistrements sont conservés (ils ne sont pas dans le dossier de l'application).",
+    "Downloading the installer...":
+        "Téléchargement du programme d'installation...",
+    "Downloading the installer... {done} of {total} MB":
+        "Téléchargement du programme d'installation... {done} sur {total} Mo",
+    "Finish or cancel the recording or the processing first, then click Update Now again.":
+        "Terminez ou annulez d'abord l'enregistrement ou le traitement, puis cliquez de nouveau sur Mettre à jour maintenant.",
+    "Full release notes":
+        "Notes de version complètes",
+    "Install type":
+        "Type d'installation",
+    "License":
+        "Licence",
+    "Open Download":
+        "Ouvrir le téléchargement",
+    "Operating system":
+        "Système d'exploitation",
+    "Privacy":
+        "Confidentialité",
+    "Programs":
+        "Programmes",
+    "Released {date}. You have version {version}.":
+        "Publiée le {date}. Vous avez la version {version}.",
+    "Remind Me Later":
+        "Me le rappeler plus tard",
+    "Run the install command from the README again; it updates this copy and keeps your settings.":
+        "Relancez la commande d'installation du README ; elle met à jour cette copie et garde vos paramètres.",
+    "See the release notes on GitHub.":
+        "Consultez les notes de version sur GitHub.",
+    "Skip This Version":
+        "Ignorer cette version",
+    "Snaps update by themselves; to update now: sudo snap refresh":
+        "Les snaps se mettent à jour d'eux-mêmes ; pour le faire maintenant : sudo snap refresh",
+    "System":
+        "Système",
+    "The update could not be installed.\n\n{error}\n\nOpen the download page instead?":
+        "La mise à jour n'a pas pu être installée.\n\n{error}\n\nOuvrir plutôt la page de téléchargement ?",
+    "Turns screen recordings into step-by-step screenshot documentation. Free and open source under the MIT License. Everything runs on this computer; nothing is sent anywhere unless you ask for it (exports you share, the update check).":
+        "Transforme des enregistrements d'écran en documentation pas à pas avec captures. Gratuit et open source sous licence MIT. Tout s'exécute sur cet ordinateur ; rien n'est envoyé nulle part sans votre demande (exportations que vous partagez, recherche de mises à jour).",
+    "Update Available":
+        "Mise à jour disponible",
+    "Update Now":
+        "Mettre à jour maintenant",
+    "Update Now downloads the new installer, checks it, and installs it. This window closes while it updates, then the app opens again. Your settings, folders, and recordings are kept.":
+        "Mettre à jour maintenant télécharge le nouveau programme d'installation, le vérifie et l'installe. Cette fenêtre se ferme pendant la mise à jour, puis l'application se rouvre. Vos paramètres, dossiers et enregistrements sont conservés.",
+    "Update checks are turned off on this PC by your administrator (SCREENCAP_NO_UPDATE_CHECK). Releases: {url}":
+        "La recherche de mises à jour est désactivée sur ce PC par votre administrateur (SCREENCAP_NO_UPDATE_CHECK). Versions : {url}",
+    "Update from the AUR with your AUR helper (for example yay -Syu), or download the new package and run sudo pacman -U on it.":
+        "Mettez à jour depuis l'AUR avec votre assistant AUR (par exemple yay -Syu), ou téléchargez le nouveau paquet et lancez sudo pacman -U dessus.",
+    "Update with Homebrew: brew update && brew upgrade {package}":
+        "Mettez à jour avec Homebrew : brew update && brew upgrade {package}",
+    "Version {version} is available":
+        "La version {version} est disponible",
+    "Version {version}, built {date}":
+        "Version {version}, compilée le {date}",
+    "Windows asks for administrator permission, because this copy is installed for everyone.":
+        "Windows demande une autorisation d'administrateur, car cette copie est installée pour tous.",
+    "With the ScreenCap Docs apt repository: sudo apt update && sudo apt upgrade. Otherwise download the new .deb and install it over this one with the command below.":
+        "Avec le dépôt apt de ScreenCap Docs : sudo apt update && sudo apt upgrade. Sinon, téléchargez le nouveau .deb et installez-le par-dessus celui-ci avec la commande ci-dessous.",
+    "With the ScreenCap Docs dnf repository: sudo dnf upgrade {package}. Otherwise download the new .rpm and install it over this one with the command below (openSUSE: sudo zypper install ...).":
+        "Avec le dépôt dnf de ScreenCap Docs : sudo dnf upgrade {package}. Sinon, téléchargez le nouveau .rpm et installez-le par-dessus celui-ci avec la commande ci-dessous (openSUSE : sudo zypper install ...).",
+    "You have the latest version, v{version}.":
+        "Vous avez la dernière version, v{version}.",
+    "You have version {version}.":
+        "Vous avez la version {version}.",
+    "{app} Help":
+        "Aide de {app}",
 }
 
 # German
@@ -1755,8 +2087,6 @@ CATALOGS['de'] = {
         "Voreinstellung löschen",
     "Save as Preset...":
         "Als Voreinstellung speichern...",
-    "These apply to the next run. To keep them, save them as a preset (Save as Preset in the main window).":
-        "Sie gelten für den nächsten Durchlauf. Um sie zu behalten, speichern Sie sie als Voreinstellung (Als Voreinstellung speichern im Hauptfenster).",
     "Merge changes closer than":
         "Änderungen zusammenfassen, die näher liegen als",
     "Minimum time between screenshots":
@@ -2299,6 +2629,174 @@ CATALOGS['de'] = {
         "Schreiben Sie zuerst eine kurze Zusammenfassung und was passiert ist.",
     "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
         "Ihr Browser zeigt das neue Issue. Ziehen Sie die .zip-Datei hinein, prüfen Sie alles und klicken Sie dann auf Create.",
+    "An install or update is still running. It goes on in the background. Close this window anyway?":
+        "Eine Installation oder Aktualisierung läuft noch. Sie läuft im Hintergrund weiter. Dieses Fenster trotzdem schließen?",
+    "Automatic blurring":
+        "Automatisches Unkenntlichmachen",
+    "Checking versions...":
+        "Versionen werden geprüft...",
+    "Copied: {command}":
+        "Kopiert: {command}",
+    "Copy Command":
+        "Befehl kopieren",
+    "Copy a command and run it in a terminal to install or update a program.":
+        "Kopieren Sie einen Befehl und führen Sie ihn in einem Terminal aus, um ein Programm zu installieren oder zu aktualisieren.",
+    "Edge, Chrome, or Chromium":
+        "Edge, Chrome oder Chromium",
+    "Finished. Some programs were not changed: {names}. They may already be the newest version; the Log tab shows the details.":
+        "Fertig. Einige Programme wurden nicht geändert: {names}. Vielleicht sind sie schon auf dem neuesten Stand; Details stehen im Tab „Protokoll“.",
+    "Helper Programs":
+        "Hilfsprogramme",
+    "Helper Programs...":
+        "Hilfsprogramme...",
+    "Helper programs are installed and up to date.":
+        "Die Hilfsprogramme sind installiert und aktuell.",
+    "Install":
+        "Installieren",
+    "Install and update with Homebrew.":
+        "Installieren und Aktualisieren mit Homebrew.",
+    "Install and update with the system's package manager. It asks for an administrator password.":
+        "Installieren und Aktualisieren mit der Paketverwaltung des Systems. Sie fragt nach einem Administratorpasswort.",
+    "Install and update with winget, the Windows package manager. A window shows its progress, and Windows may ask for permission.":
+        "Installieren und Aktualisieren mit winget, der Paketverwaltung von Windows. Ein Fenster zeigt den Fortschritt, und Windows fragt eventuell nach einer Berechtigung.",
+    "Installed":
+        "Installiert",
+    "No package manager was found on this computer. README.md lists how to install each program.":
+        "Auf diesem Computer wurde keine Paketverwaltung gefunden. In README.md steht, wie jedes Programm installiert wird.",
+    "Not installed":
+        "Nicht installiert",
+    "PDF export":
+        "PDF-Export",
+    "Reads the recordings (required)":
+        "Liest die Aufnahmen (erforderlich)",
+    "This copy uses its own FFmpeg (in its tools folder), which is updated with the app.":
+        "Diese Kopie verwendet ein eigenes FFmpeg (in ihrem Ordner „tools“), das mit der App aktualisiert wird.",
+    "This snap comes with its own copies of these programs. They are updated when the snap is.":
+        "Dieser Snap bringt eigene Kopien dieser Programme mit. Sie werden mit dem Snap aktualisiert.",
+    "Update":
+        "Aktualisieren",
+    "Update All":
+        "Alle aktualisieren",
+    "Word export":
+        "Word-Export",
+    "Working on {name} ({n} of {total})...":
+        "{name} wird bearbeitet ({n} von {total})...",
+    "Check Again":
+        "Erneut prüfen",
+    "Your administrator manages these programs, so they cannot be installed or updated from here.":
+        "Ihr Administrator verwaltet diese Programme, daher können sie hier nicht installiert oder aktualisiert werden.",
+    "Admin portals and web apps: ignores spinners and slow-loading pages.":
+        "Admin-Portale und Web-Apps: ignoriert Ladeanzeigen und langsam ladende Seiten.",
+    "Filling in forms, tickets, and spreadsheets: catches small field changes and merges a whole entry being typed into one step.":
+        "Formulare, Tickets und Tabellen ausfüllen: erkennt kleine Feldänderungen und fasst eine ganze Eingabe zu einem Schritt zusammen.",
+    "Moving around the operating system: opening apps, browsing files, and flipping through menus. No blurring and no red boxes.":
+        "Im Betriebssystem bewegen: Apps öffnen, Dateien durchsuchen, Menüs durchblättern. Ohne Unkenntlichmachen und ohne rote Rahmen.",
+    "RDP, VNC, and virtual machine consoles: ignores compression noise and waits for a laggy screen to finish drawing.":
+        "RDP-, VNC- und VM-Konsolen: ignoriert Kompressionsrauschen und wartet, bis ein träger Bildschirm fertig gezeichnet ist.",
+    "Recorded calls and screen shares: ignores webcam and video movement, keeps the blurring on for names and email addresses.":
+        "Aufgezeichnete Anrufe und Bildschirmfreigaben: ignoriert Bewegung von Webcam und Videos, macht Namen und E-Mail-Adressen weiter unkenntlich.",
+    "Recordings with short pauses between actions.":
+        "Aufnahmen mit kurzen Pausen zwischen den Aktionen.",
+    "Shells and consoles: catches small text changes, merges bursts of typing.":
+        "Shells und Konsolen: erkennt kleine Textänderungen, fasst Tippfolgen zusammen.",
+    "Slide decks and click-through demos: one screenshot per slide, no red boxes, and no forced shots on slides shown for a long time.":
+        "Folien und Klick-Demos: ein Screenshot pro Folie, keine roten Rahmen und keine erzwungenen Aufnahmen bei lange gezeigten Folien.",
+    "The defaults. Setup wizards and settings dialogs with clear pauses between steps.":
+        "Die Standardwerte. Setup-Assistenten und Einstellungsdialoge mit deutlichen Pausen zwischen den Schritten.",
+    "These apply to the next run and are remembered. To keep a set of them you can switch back to, use Save as Preset in the main window.":
+        "Sie gelten ab dem nächsten Durchlauf und bleiben gespeichert. Um eine Zusammenstellung zu behalten, zu der Sie zurückwechseln können, verwenden Sie „Als Voreinstellung speichern“ im Hauptfenster.",
+    "Your saved preset.":
+        "Ihre gespeicherte Voreinstellung.",
+    "Check for Updates":
+        "Nach Updates suchen",
+    "Check for new versions automatically?\n\nOnce a day, the app asks GitHub whether a newer release is out. Nothing about this PC or your files is sent. You can change this any time in the Help menu.":
+        "Automatisch nach neuen Versionen suchen?\n\nEinmal am Tag fragt die App bei GitHub, ob eine neuere Version erschienen ist. Über diesen PC oder Ihre Dateien wird nichts gesendet. Sie können das jederzeit im Menü Hilfe ändern.",
+    "Checked. Starting the installer...":
+        "Geprüft. Das Installationsprogramm wird gestartet...",
+    "Copied the update command.":
+        "Update-Befehl kopiert.",
+    "Copied the version details. Paste them into the problem report.":
+        "Versionsdetails kopiert. Fügen Sie sie in den Problembericht ein.",
+    "Copy":
+        "Kopieren",
+    "Copy Details":
+        "Details kopieren",
+    "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC, and faster-whisper are separate programs with their own licenses.":
+        "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC und faster-whisper sind eigenständige Programme mit eigenen Lizenzen.",
+    "Could not check for updates.\n\n{error}":
+        "Die Suche nach Updates ist fehlgeschlagen.\n\n{error}",
+    "Credits":
+        "Mitwirkende",
+    "Download and run the new installer; it updates this copy in place and keeps your settings. With winget: winget upgrade {winget_id}":
+        "Laden Sie das neue Installationsprogramm herunter und führen Sie es aus; es aktualisiert diese Kopie an Ort und Stelle und behält Ihre Einstellungen. Mit winget: winget upgrade {winget_id}",
+    "Download the new portable zip and replace this folder with it. Your settings and recordings are kept (they are not in the app folder).":
+        "Laden Sie das neue portable ZIP herunter und ersetzen Sie diesen Ordner damit. Ihre Einstellungen und Aufnahmen bleiben erhalten (sie liegen nicht im App-Ordner).",
+    "Downloading the installer...":
+        "Das Installationsprogramm wird heruntergeladen...",
+    "Downloading the installer... {done} of {total} MB":
+        "Das Installationsprogramm wird heruntergeladen... {done} von {total} MB",
+    "Finish or cancel the recording or the processing first, then click Update Now again.":
+        "Beenden oder brechen Sie zuerst die Aufnahme oder die Verarbeitung ab und klicken Sie dann erneut auf „Jetzt aktualisieren“.",
+    "Full release notes":
+        "Vollständige Versionshinweise",
+    "Install type":
+        "Installationsart",
+    "License":
+        "Lizenz",
+    "Open Download":
+        "Download öffnen",
+    "Operating system":
+        "Betriebssystem",
+    "Privacy":
+        "Datenschutz",
+    "Programs":
+        "Programme",
+    "Released {date}. You have version {version}.":
+        "Veröffentlicht am {date}. Sie haben Version {version}.",
+    "Remind Me Later":
+        "Später erinnern",
+    "Run the install command from the README again; it updates this copy and keeps your settings.":
+        "Führen Sie den Installationsbefehl aus der README erneut aus; er aktualisiert diese Kopie und behält Ihre Einstellungen.",
+    "See the release notes on GitHub.":
+        "Die Versionshinweise stehen auf GitHub.",
+    "Skip This Version":
+        "Diese Version überspringen",
+    "Snaps update by themselves; to update now: sudo snap refresh":
+        "Snaps aktualisieren sich selbst; sofort aktualisieren: sudo snap refresh",
+    "System":
+        "System",
+    "The update could not be installed.\n\n{error}\n\nOpen the download page instead?":
+        "Das Update konnte nicht installiert werden.\n\n{error}\n\nStattdessen die Download-Seite öffnen?",
+    "Turns screen recordings into step-by-step screenshot documentation. Free and open source under the MIT License. Everything runs on this computer; nothing is sent anywhere unless you ask for it (exports you share, the update check).":
+        "Macht aus Bildschirmaufnahmen eine Schritt-für-Schritt-Dokumentation mit Screenshots. Kostenlos und quelloffen unter der MIT-Lizenz. Alles läuft auf diesem Computer; nichts wird irgendwohin gesendet, außer Sie veranlassen es (Exporte, die Sie teilen, die Update-Suche).",
+    "Update Available":
+        "Update verfügbar",
+    "Update Now":
+        "Jetzt aktualisieren",
+    "Update Now downloads the new installer, checks it, and installs it. This window closes while it updates, then the app opens again. Your settings, folders, and recordings are kept.":
+        "„Jetzt aktualisieren“ lädt das neue Installationsprogramm herunter, prüft es und installiert es. Dieses Fenster schließt sich während des Updates, danach öffnet sich die App wieder. Ihre Einstellungen, Ordner und Aufnahmen bleiben erhalten.",
+    "Update checks are turned off on this PC by your administrator (SCREENCAP_NO_UPDATE_CHECK). Releases: {url}":
+        "Die Update-Suche wurde auf diesem PC von Ihrem Administrator ausgeschaltet (SCREENCAP_NO_UPDATE_CHECK). Versionen: {url}",
+    "Update from the AUR with your AUR helper (for example yay -Syu), or download the new package and run sudo pacman -U on it.":
+        "Aktualisieren Sie aus dem AUR mit Ihrem AUR-Helfer (zum Beispiel yay -Syu), oder laden Sie das neue Paket herunter und führen Sie sudo pacman -U darauf aus.",
+    "Update with Homebrew: brew update && brew upgrade {package}":
+        "Aktualisieren mit Homebrew: brew update && brew upgrade {package}",
+    "Version {version} is available":
+        "Version {version} ist verfügbar",
+    "Version {version}, built {date}":
+        "Version {version}, erstellt am {date}",
+    "Windows asks for administrator permission, because this copy is installed for everyone.":
+        "Windows fragt nach Administratorrechten, weil diese Kopie für alle installiert ist.",
+    "With the ScreenCap Docs apt repository: sudo apt update && sudo apt upgrade. Otherwise download the new .deb and install it over this one with the command below.":
+        "Mit dem apt-Repository von ScreenCap Docs: sudo apt update && sudo apt upgrade. Andernfalls laden Sie das neue .deb herunter und installieren es mit dem Befehl unten über dieses.",
+    "With the ScreenCap Docs dnf repository: sudo dnf upgrade {package}. Otherwise download the new .rpm and install it over this one with the command below (openSUSE: sudo zypper install ...).":
+        "Mit dem dnf-Repository von ScreenCap Docs: sudo dnf upgrade {package}. Andernfalls laden Sie das neue .rpm herunter und installieren es mit dem Befehl unten über dieses (openSUSE: sudo zypper install ...).",
+    "You have the latest version, v{version}.":
+        "Sie haben die neueste Version, v{version}.",
+    "You have version {version}.":
+        "Sie haben Version {version}.",
+    "{app} Help":
+        "{app}-Hilfe",
 }
 
 # Portuguese (Brazil)
@@ -2515,8 +3013,6 @@ CATALOGS['pt_BR'] = {
         "Excluir predefinição",
     "Save as Preset...":
         "Salvar como predefinição...",
-    "These apply to the next run. To keep them, save them as a preset (Save as Preset in the main window).":
-        "Valem para a próxima execução. Para mantê-las, salve-as como predefinição (Salvar como predefinição na janela principal).",
     "Merge changes closer than":
         "Combinar mudanças mais próximas que",
     "Minimum time between screenshots":
@@ -3059,4 +3555,172 @@ CATALOGS['pt_BR'] = {
         "Escreva primeiro um breve resumo e o que aconteceu.",
     "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
         "Seu navegador mostra a nova issue. Arraste o .zip para ela, confira e clique em Create.",
+    "An install or update is still running. It goes on in the background. Close this window anyway?":
+        "Uma instalação ou atualização ainda está em andamento. Ela continua em segundo plano. Fechar esta janela mesmo assim?",
+    "Automatic blurring":
+        "Desfoque automático",
+    "Checking versions...":
+        "Verificando versões...",
+    "Copied: {command}":
+        "Copiado: {command}",
+    "Copy Command":
+        "Copiar comando",
+    "Copy a command and run it in a terminal to install or update a program.":
+        "Copie um comando e execute-o em um terminal para instalar ou atualizar um programa.",
+    "Edge, Chrome, or Chromium":
+        "Edge, Chrome ou Chromium",
+    "Finished. Some programs were not changed: {names}. They may already be the newest version; the Log tab shows the details.":
+        "Concluído. Alguns programas não mudaram: {names}. Talvez já estejam na versão mais recente; a guia Registro mostra os detalhes.",
+    "Helper Programs":
+        "Programas auxiliares",
+    "Helper Programs...":
+        "Programas auxiliares...",
+    "Helper programs are installed and up to date.":
+        "Os programas auxiliares estão instalados e atualizados.",
+    "Install":
+        "Instalar",
+    "Install and update with Homebrew.":
+        "Instalação e atualização com o Homebrew.",
+    "Install and update with the system's package manager. It asks for an administrator password.":
+        "Instalação e atualização com o gerenciador de pacotes do sistema. Ele pede uma senha de administrador.",
+    "Install and update with winget, the Windows package manager. A window shows its progress, and Windows may ask for permission.":
+        "Instalação e atualização com o winget, o gerenciador de pacotes do Windows. Uma janela mostra o progresso, e o Windows pode pedir permissão.",
+    "Installed":
+        "Instalado",
+    "No package manager was found on this computer. README.md lists how to install each program.":
+        "Nenhum gerenciador de pacotes foi encontrado neste computador. O README.md explica como instalar cada programa.",
+    "Not installed":
+        "Não instalado",
+    "PDF export":
+        "Exportar para PDF",
+    "Reads the recordings (required)":
+        "Lê as gravações (obrigatório)",
+    "This copy uses its own FFmpeg (in its tools folder), which is updated with the app.":
+        "Esta cópia usa o próprio FFmpeg (na pasta tools), que é atualizado com o aplicativo.",
+    "This snap comes with its own copies of these programs. They are updated when the snap is.":
+        "Este snap traz as próprias cópias destes programas. Elas são atualizadas junto com o snap.",
+    "Update":
+        "Atualizar",
+    "Update All":
+        "Atualizar tudo",
+    "Word export":
+        "Exportar para Word",
+    "Working on {name} ({n} of {total})...":
+        "Trabalhando em {name} ({n} de {total})...",
+    "Check Again":
+        "Verificar de novo",
+    "Your administrator manages these programs, so they cannot be installed or updated from here.":
+        "O seu administrador gerencia estes programas, então eles não podem ser instalados nem atualizados por aqui.",
+    "Admin portals and web apps: ignores spinners and slow-loading pages.":
+        "Portais de administração e aplicativos web: ignora indicadores de carregamento e páginas lentas.",
+    "Filling in forms, tickets, and spreadsheets: catches small field changes and merges a whole entry being typed into one step.":
+        "Preencher formulários, chamados e planilhas: detecta pequenas mudanças nos campos e junta em uma etapa tudo o que é digitado em uma entrada.",
+    "Moving around the operating system: opening apps, browsing files, and flipping through menus. No blurring and no red boxes.":
+        "Navegar pelo sistema operacional: abrir aplicativos, explorar arquivos e percorrer menus. Sem desfoque e sem caixas vermelhas.",
+    "RDP, VNC, and virtual machine consoles: ignores compression noise and waits for a laggy screen to finish drawing.":
+        "Consoles RDP, VNC e de máquinas virtuais: ignora o ruído de compressão e espera uma tela lenta terminar de desenhar.",
+    "Recorded calls and screen shares: ignores webcam and video movement, keeps the blurring on for names and email addresses.":
+        "Chamadas gravadas e compartilhamentos de tela: ignora o movimento da webcam e de vídeos e mantém o desfoque de nomes e e-mails.",
+    "Recordings with short pauses between actions.":
+        "Gravações com pausas curtas entre as ações.",
+    "Shells and consoles: catches small text changes, merges bursts of typing.":
+        "Shells e consoles: detecta pequenas mudanças de texto e junta as rajadas de digitação.",
+    "Slide decks and click-through demos: one screenshot per slide, no red boxes, and no forced shots on slides shown for a long time.":
+        "Apresentações e demonstrações de clique: uma captura por slide, sem caixas vermelhas e sem capturas forçadas em slides mostrados por muito tempo.",
+    "The defaults. Setup wizards and settings dialogs with clear pauses between steps.":
+        "Os padrões. Assistentes de instalação e caixas de configuração com pausas claras entre as etapas.",
+    "These apply to the next run and are remembered. To keep a set of them you can switch back to, use Save as Preset in the main window.":
+        "Valem a partir da próxima execução e ficam salvos. Para guardar um conjunto ao qual possa voltar, use Salvar como predefinição na janela principal.",
+    "Your saved preset.":
+        "Sua predefinição salva.",
+    "Check for Updates":
+        "Procurar atualizações",
+    "Check for new versions automatically?\n\nOnce a day, the app asks GitHub whether a newer release is out. Nothing about this PC or your files is sent. You can change this any time in the Help menu.":
+        "Procurar novas versões automaticamente?\n\nUma vez por dia, o aplicativo pergunta ao GitHub se saiu uma versão mais nova. Nada sobre este PC ou seus arquivos é enviado. Você pode mudar isso quando quiser no menu Ajuda.",
+    "Checked. Starting the installer...":
+        "Verificado. Iniciando o instalador...",
+    "Copied the update command.":
+        "Comando de atualização copiado.",
+    "Copied the version details. Paste them into the problem report.":
+        "Detalhes da versão copiados. Cole-os no relatório do problema.",
+    "Copy":
+        "Copiar",
+    "Copy Details":
+        "Copiar detalhes",
+    "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC, and faster-whisper are separate programs with their own licenses.":
+        "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC e faster-whisper são programas separados, com licenças próprias.",
+    "Could not check for updates.\n\n{error}":
+        "Não foi possível procurar atualizações.\n\n{error}",
+    "Credits":
+        "Créditos",
+    "Download and run the new installer; it updates this copy in place and keeps your settings. With winget: winget upgrade {winget_id}":
+        "Baixe e execute o novo instalador; ele atualiza esta cópia no mesmo lugar e mantém suas configurações. Com o winget: winget upgrade {winget_id}",
+    "Download the new portable zip and replace this folder with it. Your settings and recordings are kept (they are not in the app folder).":
+        "Baixe o novo zip portátil e substitua esta pasta por ele. Suas configurações e gravações são mantidas (não ficam na pasta do aplicativo).",
+    "Downloading the installer...":
+        "Baixando o instalador...",
+    "Downloading the installer... {done} of {total} MB":
+        "Baixando o instalador... {done} de {total} MB",
+    "Finish or cancel the recording or the processing first, then click Update Now again.":
+        "Termine ou cancele primeiro a gravação ou o processamento e clique de novo em Atualizar agora.",
+    "Full release notes":
+        "Notas da versão completas",
+    "Install type":
+        "Tipo de instalação",
+    "License":
+        "Licença",
+    "Open Download":
+        "Abrir o download",
+    "Operating system":
+        "Sistema operacional",
+    "Privacy":
+        "Privacidade",
+    "Programs":
+        "Programas",
+    "Released {date}. You have version {version}.":
+        "Lançada em {date}. Você tem a versão {version}.",
+    "Remind Me Later":
+        "Lembrar mais tarde",
+    "Run the install command from the README again; it updates this copy and keeps your settings.":
+        "Execute de novo o comando de instalação do README; ele atualiza esta cópia e mantém suas configurações.",
+    "See the release notes on GitHub.":
+        "Veja as notas da versão no GitHub.",
+    "Skip This Version":
+        "Pular esta versão",
+    "Snaps update by themselves; to update now: sudo snap refresh":
+        "Os snaps se atualizam sozinhos; para atualizar agora: sudo snap refresh",
+    "System":
+        "Sistema",
+    "The update could not be installed.\n\n{error}\n\nOpen the download page instead?":
+        "Não foi possível instalar a atualização.\n\n{error}\n\nAbrir a página de download?",
+    "Turns screen recordings into step-by-step screenshot documentation. Free and open source under the MIT License. Everything runs on this computer; nothing is sent anywhere unless you ask for it (exports you share, the update check).":
+        "Transforma gravações de tela em documentação passo a passo com capturas. Gratuito e de código aberto sob a licença MIT. Tudo roda neste computador; nada é enviado a lugar nenhum a menos que você peça (exportações que compartilhar, a verificação de atualizações).",
+    "Update Available":
+        "Atualização disponível",
+    "Update Now":
+        "Atualizar agora",
+    "Update Now downloads the new installer, checks it, and installs it. This window closes while it updates, then the app opens again. Your settings, folders, and recordings are kept.":
+        "Atualizar agora baixa o novo instalador, verifica e instala. Esta janela fecha durante a atualização e depois o aplicativo abre de novo. Suas configurações, pastas e gravações são mantidas.",
+    "Update checks are turned off on this PC by your administrator (SCREENCAP_NO_UPDATE_CHECK). Releases: {url}":
+        "A verificação de atualizações foi desligada neste PC pelo seu administrador (SCREENCAP_NO_UPDATE_CHECK). Versões: {url}",
+    "Update from the AUR with your AUR helper (for example yay -Syu), or download the new package and run sudo pacman -U on it.":
+        "Atualize pelo AUR com o seu assistente de AUR (por exemplo yay -Syu), ou baixe o novo pacote e execute sudo pacman -U nele.",
+    "Update with Homebrew: brew update && brew upgrade {package}":
+        "Atualize com o Homebrew: brew update && brew upgrade {package}",
+    "Version {version} is available":
+        "A versão {version} está disponível",
+    "Version {version}, built {date}":
+        "Versão {version}, compilada em {date}",
+    "Windows asks for administrator permission, because this copy is installed for everyone.":
+        "O Windows pede permissão de administrador, porque esta cópia está instalada para todos.",
+    "With the ScreenCap Docs apt repository: sudo apt update && sudo apt upgrade. Otherwise download the new .deb and install it over this one with the command below.":
+        "Com o repositório apt do ScreenCap Docs: sudo apt update && sudo apt upgrade. Caso contrário, baixe o novo .deb e instale-o sobre este com o comando abaixo.",
+    "With the ScreenCap Docs dnf repository: sudo dnf upgrade {package}. Otherwise download the new .rpm and install it over this one with the command below (openSUSE: sudo zypper install ...).":
+        "Com o repositório dnf do ScreenCap Docs: sudo dnf upgrade {package}. Caso contrário, baixe o novo .rpm e instale-o sobre este com o comando abaixo (openSUSE: sudo zypper install ...).",
+    "You have the latest version, v{version}.":
+        "Você tem a versão mais recente, v{version}.",
+    "You have version {version}.":
+        "Você tem a versão {version}.",
+    "{app} Help":
+        "Ajuda do {app}",
 }

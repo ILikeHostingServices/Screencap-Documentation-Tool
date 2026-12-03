@@ -1,4 +1,4 @@
-README.md v1.62.0 (Last Rev: 2026-11-11)
+README.md v1.63.0 (Last Rev: 2026-12-03)
 
 # ScreenCap Docs
 
@@ -108,6 +108,8 @@ Think of it like monitoring that alerts on state changes instead of polling on a
 | `gui_editor.py` | The GUI's Steps tab (step editor). |
 | `version.py` | The release version of the tool as a whole, shown in the GUI title bar and footer and by `screencap.py --version`. |
 | `gui_help.py` | The GUI's Help menu: built-in help, the About window, the update check, and the update window (Update Now). |
+| `gui_bugreport.py`, `bugreport.py` | Help > Report a Problem: the report window, and the report itself (log with the user name taken out, the filled-in GitHub issue link, the optional screenshot, and the .zip). |
+| `gui_tools.py`, `toolsetup.py` | Help > Helper Programs: which helper programs are installed and their versions, and installing or updating them with winget, Homebrew, the Linux package manager, or pip. |
 | `updates.py` | Project links, the update check (asks GitHub for the newest release), and Update Now (downloads the installer, checks its SHA-256 checksum, and runs it silently). |
 | `presets.py` | Built-in and saved presets (named sets of settings), shared by the GUI and `--preset`. |
 | `player.py` | Opens the recording in VLC media player at a given moment. |
@@ -460,6 +462,7 @@ The **Help** menu (or F1) has:
 - **Project on GitHub** and **Release Notes**.
 - **Check for Updates...**: asks GitHub whether a newer release is out and, if so, shows what changed and how to update this copy.
 - **Check for Updates Automatically**: the first time the GUI starts it asks whether to do this; when on, it checks at most once a day, in the background. **Skip This Version** in the update window stops the reminders for that version.
+- **Helper Programs...**: each helper program (FFmpeg, Tesseract OCR, Pandoc, a browser for PDF export, VLC, and faster-whisper), whether it is installed, and its version. **Install** and **Update** use winget on Windows, Homebrew on macOS, and the package manager on Linux (it asks for an administrator password; without `pkexec`, **Copy Command** gives the command to run in a terminal). faster-whisper is updated with pip. The snap has its own copies, updated with the snap. The output goes to the Log tab, and newly installed programs are found without restarting the app.
 
 **Update Now (Windows installer).** On a copy installed with the Windows installer, the update window has an **Update Now** button. It downloads the new installer for your PC (x64 or ARM64) from this project's GitHub release, checks it against the release's `SHA256SUMS.txt` (a damaged or altered download is deleted and never run), closes the app, installs the update silently for the same scope (just you, or everyone on the PC), and opens the app again. Your settings, presets, folders, and recordings are kept. A copy installed for everyone needs administrator rights, so Windows shows its permission prompt. Other copies show the update command to copy (Homebrew, apt, dnf, the AUR, snap) or open the download (the portable zip). Snaps also update by themselves.
 

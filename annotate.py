@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # annotate.py
-# 2026-10-14
-# Version: v1.1.1
+# 2026-12-03
+# Version: v1.2.0
 #
 # PURPOSE:
 # Annotations drawn on a screenshot in the step editor: arrows, numbered
@@ -29,7 +29,6 @@ import sys
 import threading
 from pathlib import Path
 
-KINDS = ("arrow", "number", "text", "click")
 OVERLAY_DIR = "overlays"           # cached arrow/marker images, inside each output folder
 FILL = (0xE5, 0x39, 0x35)          # red, the same as the "what changed" box
 OUTLINE = (0xFF, 0xFF, 0xFF)       # white edge, so red shows on red or dark screens

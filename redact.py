@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # redact.py
-# 2026-11-04
-# Version: v1.3.0
+# 2026-12-03
+# Version: v1.4.0
 #
 # PURPOSE:
 # Finds sensitive information in screenshots so it can be blurred: reads the
@@ -80,10 +80,13 @@ def find_tesseract(explicit=None):
     if explicit:
         return explicit if Path(explicit).is_file() else None
     exe = "tesseract.exe" if os.name == "nt" else "tesseract"
-    candidates = [SCRIPT_DIR / "tools" / "tesseract" / exe]
+    portable = SCRIPT_DIR / "tools" / "tesseract" / exe
+    if portable.is_file():
+        return str(portable)
     found = shutil.which("tesseract")
     if found:
         return found
+    candidates = []
     if os.name == "nt":
         for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
                      os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs")):

@@ -21,8 +21,10 @@ import webbrowser
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+import toolsetup
 import updates
 import version
+from i18n import N_, _
 
 TOPICS = [
     ("Getting Started", """\
@@ -134,7 +136,7 @@ class HelpWindow(tk.Toplevel):
     def __init__(self, app, topic=0):
         super().__init__(app.root)
         self.app = app
-        self.title(f"{version.APP_NAME} Help")
+        self.title(_("{app} Help").format(app=version.APP_NAME))
         self.geometry("860x560")
         self.minsize(640, 400)
         self.transient(app.root)
@@ -144,7 +146,7 @@ class HelpWindow(tk.Toplevel):
         body.rowconfigure(0, weight=1)
         self.topics = ttk.Treeview(body, show="tree", selectmode="browse")
         self.topics.column("#0", width=260, stretch=False)
-        for n, (name, _) in enumerate(TOPICS):
+        for n, (name, _text) in enumerate(TOPICS):
             self.topics.insert("", "end", iid=str(n), text=name)
         self.topics.grid(row=0, column=0, sticky="ns")
         self.text = tk.Text(body, wrap="word", padx=14, pady=12, relief="flat",
@@ -158,11 +160,11 @@ class HelpWindow(tk.Toplevel):
         self.text.tag_configure("mono", font="TkFixedFont")
         bar = ttk.Frame(body)
         bar.grid(row=1, column=0, columnspan=3, sticky="ew", pady=(10, 0))
-        ttk.Button(bar, text="Online Documentation",
+        ttk.Button(bar, text=_("Online Documentation"),
                    command=lambda: app.open_url(updates.DOCS_URL)).pack(side="left")
-        ttk.Button(bar, text="Report a Problem", command=app.report_problem).pack(
+        ttk.Button(bar, text=_("Report a Problem"), command=app.report_problem).pack(
             side="left", padx=6)
-        ttk.Button(bar, text="Close", command=self.destroy).pack(side="right")
+        ttk.Button(bar, text=_("Close"), command=self.destroy).pack(side="right")
         self.topics.bind("<<TreeviewSelect>>", lambda e: self.show(
             [int(i) for i in self.topics.selection()]))
         self.bind("<Escape>", lambda e: self.destroy())
@@ -184,22 +186,16 @@ class HelpWindow(tk.Toplevel):
 
 
 # Programs the app uses: (attribute on the app, name, what it is for)
-TOOLS = (
-    ("ffmpeg", "FFmpeg", "Required: reads the recordings"),
-    ("tesseract", "Tesseract OCR", "Automatic blurring"),
-    ("pandoc", "Pandoc", "Word export"),
-    ("browser", "Edge, Chrome, or Chromium", "PDF export"),
-    ("vlc", "VLC", "Play in VLC"),
-    ("whisper_python", "faster-whisper", "Captions from narration"),
-)
+# (App attribute, name, what it is for) of each helper program
+TOOLS = tuple((t.attr, t.name, t.purpose) for t in toolsetup.TOOLS)
 
 
 def system_rows(app):
     """(label, value) pairs about this copy of the app and the computer."""
     return [
-        ("Version", f"{version.RELEASE} (built {version.RELEASE_DATE})"),
-        ("Install type", updates.install_kind_name()),
-        ("Operating system", platform.platform()),
+        (N_("Version"), f"{version.RELEASE} (built {version.RELEASE_DATE})"),
+        (N_("Install type"), updates.install_kind_name()),
+        (N_("Operating system"), platform.platform()),
         ("Python", f"{platform.python_version()} "
                    f"({'packaged' if getattr(sys, 'frozen', False) else 'installed'})"),
         ("Tk", str(tk.TkVersion)),
@@ -223,7 +219,7 @@ class AboutWindow(tk.Toplevel):
     def __init__(self, app):
         super().__init__(app.root)
         self.app = app
-        self.title(f"About {version.APP_NAME}")
+        self.title(_("About {app}").format(app=version.APP_NAME))
         self.resizable(False, False)
         self.transient(app.root)
         body = ttk.Frame(self, padding=(22, 20))
@@ -237,15 +233,16 @@ class AboutWindow(tk.Toplevel):
             ttk.Label(head, image=icon).grid(row=0, column=0, rowspan=2, sticky="w", padx=(0, 14))
         ttk.Label(head, text=version.APP_NAME, style="Title.TLabel").grid(
             row=0, column=1, sticky="sw")
-        ttk.Label(head, text=f"Version {version.RELEASE}, built {version.RELEASE_DATE}",
+        ttk.Label(head, text=_("Version {version}, built {date}").format(
+            version=version.RELEASE, date=version.RELEASE_DATE),
                   style="Muted.TLabel").grid(row=1, column=1, sticky="nw")
 
-        ttk.Label(body, wraplength=self.WIDTH, justify="left", text=(
+        ttk.Label(body, wraplength=self.WIDTH, justify="left", text=_(
             "Turns screen recordings into step-by-step screenshot documentation. Free and "
             "open source under the MIT License. Everything runs on this computer; nothing "
             "is sent anywhere unless you ask for it (exports you share, the update check).")
                   ).grid(row=1, column=0, sticky="w", pady=(14, 0))
-        ttk.Label(body, wraplength=self.WIDTH, justify="left", style="Muted.TLabel", text=(
+        ttk.Label(body, wraplength=self.WIDTH, justify="left", style="Muted.TLabel", text=_(
             "Copyright (c) 2026 ILHS Software, LLC. FFmpeg, Tesseract OCR, Pandoc, VLC, "
             "and faster-whisper are separate programs with their own licenses.")
                   ).grid(row=2, column=0, sticky="w", pady=(6, 0))
@@ -253,11 +250,11 @@ class AboutWindow(tk.Toplevel):
         links = ttk.Frame(body)
         links.grid(row=3, column=0, sticky="w", pady=(10, 0))
         for n, (text, url) in enumerate((
-                ("Project on GitHub", updates.REPO_URL),
-                ("Release Notes", updates.RELEASES_URL),
-                ("License", f"{updates.REPO_URL}/blob/main/LICENSE"),
-                ("Credits", f"{updates.REPO_URL}/blob/main/CREDITS.md"),
-                ("Privacy", f"{updates.REPO_URL}/blob/main/CODE_SIGNING_POLICY.md#privacy"))):
+                (_("Project on GitHub"), updates.REPO_URL),
+                (_("Release Notes"), updates.RELEASES_URL),
+                (_("License"), f"{updates.REPO_URL}/blob/main/LICENSE"),
+                (_("Credits"), f"{updates.REPO_URL}/blob/main/CREDITS.md"),
+                (_("Privacy"), f"{updates.REPO_URL}/blob/main/CODE_SIGNING_POLICY.md#privacy"))):
             if n:
                 ttk.Label(links, text="\u00b7", style="Muted.TLabel").pack(side="left", padx=8)
             ttk.Button(links, text=text, style="Link.TButton", takefocus=False,
@@ -265,15 +262,15 @@ class AboutWindow(tk.Toplevel):
 
         ttk.Separator(body, orient="horizontal").grid(row=4, column=0, sticky="ew", pady=16)
 
-        ttk.Label(body, text="System", style="Heading.TLabel").grid(row=5, column=0, sticky="w")
+        ttk.Label(body, text=_("System"), style="Heading.TLabel").grid(row=5, column=0, sticky="w")
         card = self.card(body, 6)
         for n, (label, value) in enumerate(system_rows(app)):
-            ttk.Label(card, text=label, style="Card.Muted.TLabel").grid(
+            ttk.Label(card, text=_(label), style="Card.Muted.TLabel").grid(
                 row=n, column=0, sticky="nw", padx=(0, 18), pady=2)
             ttk.Label(card, text=value, style="Card.TLabel", wraplength=self.WIDTH - 180,
                       justify="left").grid(row=n, column=1, columnspan=2, sticky="w", pady=2)
 
-        ttk.Label(body, text="Programs", style="Heading.TLabel").grid(
+        ttk.Label(body, text=_("Programs"), style="Heading.TLabel").grid(
             row=7, column=0, sticky="w", pady=(14, 0))
         card = self.card(body, 8)
         self.tool_rows = {}
@@ -282,10 +279,10 @@ class AboutWindow(tk.Toplevel):
             mark = ttk.Label(card, text="\u2713" if found else "\u2717",
                              style="Card.Ok.TLabel" if found else "Card.Error.TLabel")
             mark.grid(row=n, column=0, sticky="w", padx=(0, 10), pady=2)
-            ttk.Label(card, text=name, style="Card.TLabel").grid(row=n, column=1, sticky="w", pady=2)
-            ttk.Label(card, text=purpose, style="Card.Muted.TLabel").grid(
+            ttk.Label(card, text=_(name), style="Card.TLabel").grid(row=n, column=1, sticky="w", pady=2)
+            ttk.Label(card, text=_(purpose), style="Card.Muted.TLabel").grid(
                 row=n, column=2, sticky="w", padx=(18, 0), pady=2)
-            ttk.Label(card, text="Installed" if found else "Not installed",
+            ttk.Label(card, text=_("Installed") if found else _("Not installed"),
                       style="Card.Muted.TLabel" if found else "Card.Error.TLabel").grid(
                 row=n, column=3, sticky="e", padx=(18, 0), pady=2)
             self.tool_rows[name] = found
@@ -293,10 +290,13 @@ class AboutWindow(tk.Toplevel):
 
         bar = ttk.Frame(body)
         bar.grid(row=9, column=0, sticky="ew", pady=(18, 0))
-        ttk.Button(bar, text="Copy Details", command=self.copy).pack(side="left")
-        ttk.Button(bar, text="Check for Updates",
+        ttk.Button(bar, text=_("Copy Details"), command=self.copy).pack(side="left")
+        ttk.Button(bar, text=_("Helper Programs..."), command=app.show_tools).pack(
+            side="left", padx=(8, 0))
+        ttk.Button(bar, text=_("Check for Updates"),
                    command=lambda: app.check_for_updates(manual=True)).pack(side="left", padx=(8, 0))
-        ttk.Button(bar, text="Close", style="Accent.TButton", command=self.destroy).pack(side="right")
+        ttk.Button(bar, text=_("Close"), style="Accent.TButton", command=self.destroy).pack(
+            side="right")
         self.bind("<Escape>", lambda e: self.destroy())
         if hasattr(app, "theme"):
             app.theme.style_widgets(self)
@@ -311,7 +311,7 @@ class AboutWindow(tk.Toplevel):
     def copy(self):
         self.clipboard_clear()
         self.clipboard_append(details_text(self.app))
-        self.app.set_status("Copied the version details. Paste them into the problem report.")
+        self.app.set_status(_("Copied the version details. Paste them into the problem report."))
 
 
 class UpdateChecker:
@@ -327,9 +327,10 @@ class UpdateChecker:
             return
         if updates.disabled_by_policy():
             if manual:
-                messagebox.showinfo(version.APP_NAME, "Update checks are turned off on this PC "
-                                    "by your administrator (SCREENCAP_NO_UPDATE_CHECK). "
-                                    f"Releases: {updates.RELEASES_URL}", parent=self.app.root)
+                messagebox.showinfo(version.APP_NAME, _(
+                    "Update checks are turned off on this PC by your administrator "
+                    "(SCREENCAP_NO_UPDATE_CHECK). Releases: {url}").format(
+                    url=updates.RELEASES_URL), parent=self.app.root)
             return
         self.running = True
         self.app.set_update_state("checking")
@@ -351,14 +352,16 @@ class UpdateChecker:
         if isinstance(result, Exception):
             app.set_update_state("failed")
             if manual:
-                messagebox.showwarning(version.APP_NAME, f"Could not check for updates.\n\n{result}",
-                                       parent=app.root)
+                messagebox.showwarning(version.APP_NAME, _(
+                    "Could not check for updates.\n\n{error}").format(error=result),
+                    parent=app.root)
             return
         if not updates.is_newer(result["version"]):
             app.set_update_state("latest", result)
             if manual:
-                messagebox.showinfo(version.APP_NAME, f"You have the latest version, "
-                                    f"v{version.RELEASE}.", parent=app.root)
+                messagebox.showinfo(version.APP_NAME, _("You have the latest version, "
+                                                        "v{version}.").format(
+                    version=version.RELEASE), parent=app.root)
             return
         app.set_update_state("available", result)
         if not manual and app.settings_extra.get("skip_version") == result["version"]:
@@ -377,9 +380,10 @@ class UpdateChecker:
         extra = self.app.settings_extra
         if extra.get("check_updates") is None:
             choice = messagebox.askyesno(
-                version.APP_NAME, "Check for new versions automatically?\n\nOnce a day, the app "
-                "asks GitHub whether a newer release is out. Nothing about this PC or your "
-                "files is sent. You can change this any time in the Help menu.",
+                version.APP_NAME, _("Check for new versions automatically?\n\nOnce a day, the "
+                                    "app asks GitHub whether a newer release is out. Nothing "
+                                    "about this PC or your files is sent. You can change this "
+                                    "any time in the Help menu."),
                 parent=self.app.root)
             extra["check_updates"] = bool(choice)
             self.app.v_auto_update.set(bool(choice))
@@ -401,37 +405,41 @@ class UpdateDialog(tk.Toplevel):
         self.cancel = threading.Event()
         self.events = queue.Queue()
         self.busy = False
-        self.title("Update Available")
+        self.title(_("Update Available"))
         self.resizable(False, False)
         self.transient(app.root)
         body = ttk.Frame(self, padding=(22, 18))
         body.pack(fill="both", expand=True)
         body.columnconfigure(0, weight=1)
-        ttk.Label(body, text=f"Version {result['version']} is available",
+        ttk.Label(body, text=_("Version {version} is available").format(version=result["version"]),
                   style="Heading.TLabel").grid(row=0, column=0, sticky="w")
-        released = f"Released {result['published']}. " if result.get("published") else ""
-        ttk.Label(body, text=f"{released}You have version {version.RELEASE}.",
+        if result.get("published"):
+            have = _("Released {date}. You have version {version}.").format(
+                date=result["published"], version=version.RELEASE)
+        else:
+            have = _("You have version {version}.").format(version=version.RELEASE)
+        ttk.Label(body, text=have,
                   style="Muted.TLabel").grid(row=1, column=0, sticky="w", pady=(2, 10))
 
         notes = tk.Text(body, width=64, height=10, wrap="word", relief="flat",
                         padx=10, pady=8, takefocus=False, font="TkDefaultFont")
         notes.insert("1.0", updates.release_notes_excerpt(result["notes"]) or
-                     "See the release notes on GitHub.")
+                     _("See the release notes on GitHub."))
         notes.configure(state="disabled")
         notes.grid(row=2, column=0, sticky="ew")
-        ttk.Button(body, text="Full release notes", style="Link.TButton", takefocus=False,
+        ttk.Button(body, text=_("Full release notes"), style="Link.TButton", takefocus=False,
                    command=lambda: app.open_url(result["url"])).grid(row=3, column=0, sticky="w")
 
         self.installable = updates.can_install(self.kind)
         if self.installable:
-            how = ("Update Now downloads the new installer, checks it, and installs it. "
-                   "This window closes while it updates, then the app opens again. Your "
-                   "settings, folders, and recordings are kept.")
+            how = _("Update Now downloads the new installer, checks it, and installs it. "
+                    "This window closes while it updates, then the app opens again. Your "
+                    "settings, folders, and recordings are kept.")
             if updates.install_scope() == "ALLUSERS":
-                how += " Windows asks for administrator permission, because this copy is " \
-                       "installed for everyone."
+                how += " " + _("Windows asks for administrator permission, because this copy "
+                               "is installed for everyone.")
         else:
-            how = updates.how_to_update(self.kind)
+            how = updates.how_to_update(self.kind, translate=True)
         self.how = ttk.Label(body, text=how, wraplength=self.WIDTH, justify="left")
         self.how.grid(row=4, column=0, sticky="w", pady=(10, 0))
 
@@ -444,7 +452,7 @@ class UpdateDialog(tk.Toplevel):
             self.v_command = tk.StringVar(value=self.command)
             entry = ttk.Entry(row, textvariable=self.v_command, state="readonly")
             entry.grid(row=0, column=0, sticky="ew")
-            ttk.Button(row, text="Copy", command=self.copy).grid(row=0, column=1, padx=(8, 0))
+            ttk.Button(row, text=_("Copy"), command=self.copy).grid(row=0, column=1, padx=(8, 0))
 
         self.progress = ttk.Progressbar(body, maximum=1000, length=self.WIDTH)
         self.v_status = tk.StringVar()
@@ -452,16 +460,16 @@ class UpdateDialog(tk.Toplevel):
 
         btns = ttk.Frame(body)
         btns.grid(row=8, column=0, sticky="ew", pady=(16, 0))
-        self.btn_skip = ttk.Button(btns, text="Skip This Version", command=self.skip)
+        self.btn_skip = ttk.Button(btns, text=_("Skip This Version"), command=self.skip)
         self.btn_skip.pack(side="left")
         if self.installable:
-            self.btn_main = ttk.Button(btns, text="Update Now", style="Accent.TButton",
+            self.btn_main = ttk.Button(btns, text=_("Update Now"), style="Accent.TButton",
                                        command=self.update_now)
         else:
-            self.btn_main = ttk.Button(btns, text="Open Download", style="Accent.TButton",
+            self.btn_main = ttk.Button(btns, text=_("Open Download"), style="Accent.TButton",
                                        command=self.open_download)
         self.btn_main.pack(side="right")
-        self.btn_later = ttk.Button(btns, text="Remind Me Later", command=self.close)
+        self.btn_later = ttk.Button(btns, text=_("Remind Me Later"), command=self.close)
         self.btn_later.pack(side="right", padx=(0, 8))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
@@ -479,7 +487,7 @@ class UpdateDialog(tk.Toplevel):
     def copy(self):
         self.clipboard_clear()
         self.clipboard_append(self.command)
-        self.app.set_status("Copied the update command.")
+        self.app.set_status(_("Copied the update command."))
 
     def open_download(self):
         self.app.open_url(updates.download_for(self.result, self.kind))
@@ -500,8 +508,9 @@ class UpdateDialog(tk.Toplevel):
         app = self.app
         if getattr(app, "recording", None) is not None or \
                 (getattr(app, "worker", None) and app.worker.is_alive()):
-            messagebox.showinfo(version.APP_NAME, "Finish or cancel the recording or the "
-                                "processing first, then click Update Now again.", parent=self)
+            messagebox.showinfo(version.APP_NAME, _("Finish or cancel the recording or the "
+                                                    "processing first, then click Update Now "
+                                                    "again."), parent=self)
             return
         editor = getattr(app, "editor", None)
         if editor is not None and not editor.confirm_discard():
@@ -509,10 +518,10 @@ class UpdateDialog(tk.Toplevel):
         self.busy = True
         for b in (self.btn_main, self.btn_skip):
             b.configure(state="disabled")
-        self.btn_later.configure(text="Cancel")
+        self.btn_later.configure(text=_("Cancel"))
         self.progress.grid(row=6, column=0, sticky="ew", pady=(14, 0))
         self.status.grid(row=7, column=0, sticky="w", pady=(4, 0))
-        self.v_status.set("Downloading the installer...")
+        self.v_status.set(_("Downloading the installer..."))
 
         def work():
             try:
@@ -534,8 +543,9 @@ class UpdateDialog(tk.Toplevel):
                     done, total = event[1], event[2]
                     if total:
                         self.progress["value"] = 1000 * done / total
-                        self.v_status.set(f"Downloading the installer... "
-                                          f"{done / 1048576:.1f} of {total / 1048576:.1f} MB")
+                        self.v_status.set(_("Downloading the installer... {done} of {total} MB")
+                                          .format(done=f"{done / 1048576:.1f}",
+                                                  total=f"{total / 1048576:.1f}"))
                 elif event[0] == "done":
                     self.install(event[1])
                     return
@@ -547,7 +557,7 @@ class UpdateDialog(tk.Toplevel):
         self.after(100, self.poll)
 
     def install(self, path):
-        self.v_status.set("Checked. Starting the installer...")
+        self.v_status.set(_("Checked. Starting the installer..."))
         self.progress["value"] = 1000
         try:
             updates.start_installer(path)
@@ -563,9 +573,10 @@ class UpdateDialog(tk.Toplevel):
             return
         self.progress.grid_remove()
         self.status.grid_remove()
-        self.btn_later.configure(text="Remind Me Later")
+        self.btn_later.configure(text=_("Remind Me Later"))
         for b in (self.btn_main, self.btn_skip):
             b.configure(state="normal")
-        if messagebox.askyesno(version.APP_NAME, f"The update could not be installed.\n\n{exc}"
-                               "\n\nOpen the download page instead?", parent=self):
+        if messagebox.askyesno(version.APP_NAME, _("The update could not be installed.\n\n"
+                                                   "{error}\n\nOpen the download page "
+                                                   "instead?").format(error=exc), parent=self):
             self.open_download()
