@@ -50,10 +50,12 @@ import gui_help  # noqa: E402
 import gui_recorder  # noqa: E402
 import updates  # noqa: E402
 import theme  # noqa: E402
+import toolsetup  # noqa: E402
+import gui_tools  # noqa: E402
 from gui_editor import FlowBar, StepEditor  # noqa: E402
 
 APP_NAME = version.APP_NAME
-GUI_VERSION = "2.4.0"   # this file; the release version is in version.py
+GUI_VERSION = "2.11.0"   # this file (keep in step with the header); the release is in version.py
 ASSETS_DIR = apppaths.BUNDLE_DIR / "assets"
 # Unique taskbar identity so Windows shows this app's icon instead of grouping
 # the window under the generic Python (pythonw.exe) icon. Convention for every
@@ -105,7 +107,6 @@ class QueueLogHandler(logging.Handler):
 
 class App:
     name = APP_NAME
-    is_windows = os.name == "nt"
 
     def __init__(self, root):
         self.root = root
@@ -117,13 +118,8 @@ class App:
         self.recording = None     # gui_recorder.RecordingSession while recording
         self.log = sc.log
         self.temp_dir = Path(tempfile.mkdtemp(prefix="screencap_preview_"))
-        self.ffmpeg = sc.find_tool("ffmpeg")
-        self.ffprobe = sc.find_tool("ffprobe")
-        self.tesseract = redact.find_tesseract()
-        self.pandoc = export.find_pandoc()
-        self.browser = export.find_browser()
-        self.vlc = player.find_vlc()
-        self.whisper_python = transcribe.find_python()
+        toolsetup.refresh_path()    # Homebrew's folders, for a Mac app opened from the Finder
+        self.redetect_tools()       # ffmpeg, ffprobe, tesseract, pandoc, browser, vlc, ...
         self.defaults = sc.parse_args([])
         if apppaths.FROZEN or apppaths.PACKAGE_KIND:
             # Packaged app: make the default folders in Documents on first start
@@ -194,7 +190,7 @@ class App:
         self.v_dry = tk.BooleanVar(value=False)
         self.v_status = tk.StringVar(value=_("Ready"))
         self.v_auto_update = tk.BooleanVar(value=False)
-        self.v_preset_about = tk.StringVar(value=presets.describe(presets.DEFAULT))
+        self.v_preset_about = tk.StringVar(value=presets.describe(presets.DEFAULT, translate=True))
         self.v_theme = tk.StringVar(value="system")
         self.v_date_format = tk.StringVar(value="system")   # a key of region.DATE_FORMATS
         self.v_clock = tk.StringVar(value="system")         # a key of region.CLOCKS
@@ -332,6 +328,7 @@ class App:
         help_menu.add_checkbutton(label=_("Check for Updates Automatically"),
                                   variable=self.v_auto_update,
                                   command=self.on_auto_update_toggled)
+        help_menu.add_command(label=_("Helper Programs..."), command=self.show_tools)
         help_menu.add_separator()
         help_menu.add_command(label=_("About {app}").format(app=APP_NAME), command=self.show_about)
         self.help_menu = help_menu
@@ -357,6 +354,23 @@ class App:
 
     def report_problem(self):
         return gui_bugreport.ReportWindow(self)
+
+    def show_tools(self):
+        win = getattr(self, "tools_window", None)
+        if win is not None and win.winfo_exists():
+            win.lift()
+            return win
+        self.tools_window = gui_tools.ToolsWindow(self)
+        return self.tools_window
+
+    def redetect_tools(self):
+        """Look for the helper programs again (after one was installed)."""
+        for attr, path in toolsetup.find_all().items():
+            if path and path != getattr(self, attr, None) and hasattr(self, "log_text"):
+                sc.log.info("Found %s: %s", attr, path)
+            setattr(self, attr, path)
+        if hasattr(self, "lbl_whisper"):
+            self.update_whisper_label()
 
     def open_url(self, url):
         gui_help.open_url(url)
@@ -635,8 +649,9 @@ class App:
         adv.columnconfigure(0, weight=1)
         ttk.Label(adv, text=_("Advanced Settings"), style="Heading.TLabel").grid(
             row=0, column=0, sticky="w")
-        ttk.Label(adv, text=_("These apply to the next run. To keep them, save them as a preset "
-                            "(Save as Preset in the main window)."),
+        ttk.Label(adv, text=_("These apply to the next run and are remembered. To keep a set of "
+                            "them you can switch back to, use Save as Preset in the main "
+                            "window."),
                   style="Muted.TLabel", wraplength=470, justify="left").grid(
             row=1, column=0, sticky="w", pady=(2, 12))
         seconds = _("seconds")
@@ -784,7 +799,7 @@ class App:
         self.v_transcribe.set(False)
         self.v_whisper_model.set(transcribe.DEFAULT_MODEL)
         self.v_profile.set(presets.DEFAULT)
-        self.v_preset_about.set(presets.describe(presets.DEFAULT))
+        self.v_preset_about.set(presets.describe(presets.DEFAULT, translate=True))
 
     # ------------------------------------------------------------ presets
 
@@ -817,7 +832,7 @@ class App:
         for key, (var, to_form, _from_form) in self.profile_vars().items():
             var.set(to_form(values.get(key, getattr(d, key))))
         self.v_preset.set(self.preset_for_threshold())
-        self.v_preset_about.set(presets.describe(name))
+        self.v_preset_about.set(presets.describe(name, translate=True))
         self.set_status(_("Preset '{name}' applied.").format(name=name))
 
     def save_profile(self):
@@ -843,7 +858,7 @@ class App:
             return
         self.cmb_profile.configure(values=presets.names())
         self.v_profile.set(name.strip())
-        self.v_preset_about.set(presets.describe(name.strip()))
+        self.v_preset_about.set(presets.describe(name.strip(), translate=True))
         self.set_status(_("Saved preset '{name}'.").format(name=name.strip()))
 
     def delete_profile(self):
@@ -856,7 +871,7 @@ class App:
             presets.delete_user(name)
             self.cmb_profile.configure(values=presets.names())
             self.v_profile.set(presets.DEFAULT)
-            self.v_preset_about.set(presets.describe(presets.DEFAULT))
+            self.v_preset_about.set(presets.describe(presets.DEFAULT, translate=True))
             self.set_status(_("Deleted preset '{name}'.").format(name=name))
 
     def setting_vars(self):
@@ -924,7 +939,7 @@ class App:
         self.v_auto_update.set(bool(self.settings_extra.get("check_updates")))
         if self.v_theme.get() not in theme.MODES:
             self.v_theme.set("system")
-        self.v_preset_about.set(presets.describe(self.v_profile.get()))
+        self.v_preset_about.set(presets.describe(self.v_profile.get(), translate=True))
 
     def save_settings(self):
         try:
@@ -1315,8 +1330,6 @@ class App:
             self.editor_iid = None
             self.show_steps()
 
-    # --------------------------------------------------------------- steps
-
     # ----------------------------------------------------------- recording
 
     def start_recording(self):
@@ -1375,7 +1388,7 @@ class App:
     def open_selected_output(self):
         current = self.selected_video()
         if current and current[1].is_dir():
-            open_path(current[1])
+            self.open_path(current[1])
         elif current:
             messagebox.showinfo(APP_NAME, _("This video has not been processed yet."),
                                 parent=self.root)
@@ -1389,7 +1402,13 @@ class App:
         return sc.run(cmd)
 
     def open_path(self, path):
-        open_path(path)
+        """Open a file or folder in its usual program. A Linux desktop without
+        xdg-open (or a file type with no program) says so instead of failing."""
+        try:
+            open_path(path)
+        except OSError as exc:
+            messagebox.showerror(APP_NAME, _("Could not open {path}:\n{error}").format(
+                path=path, error=exc), parent=self.root)
 
     def log_error(self, text):
         sc.log.error(text)

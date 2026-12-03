@@ -26,6 +26,8 @@ import sys
 from collections import namedtuple
 from pathlib import Path
 
+import version
+
 FROZEN = bool(getattr(sys, "frozen", False))
 
 # Folder of the program itself: the .exe folder for the packaged app, the
@@ -102,8 +104,8 @@ def data_dir(docs=None):
     when that folder exists already (the name before v1.35.0), so earlier
     recordings and output stay where they are."""
     docs = docs or documents_dir()
-    old = docs / "Screencap Documentation Tool"
-    return old if old.is_dir() else docs / "ScreenCap Docs"
+    old = docs / version.OLD_APP_NAME
+    return old if old.is_dir() else docs / version.APP_NAME
 
 
 # Default home of the source/ and output/ folders
@@ -113,7 +115,7 @@ DATA_DIR = data_dir() if FROZEN or PACKAGE_KIND else APP_DIR
 # they are chosen, so the GUI applies a new choice once and otherwise keeps
 # what the user picked in the app; an empty stamp means "do not override".
 InstallerFolders = namedtuple("InstallerFolders", "source output stamp")
-INSTALLER_KEY = r"Software\ILHS\Screencap Documentation Tool"
+INSTALLER_KEY = rf"Software\ILHS\{version.OLD_APP_NAME}"
 
 
 def installer_folders():

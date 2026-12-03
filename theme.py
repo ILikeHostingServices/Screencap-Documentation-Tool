@@ -22,7 +22,6 @@ from tkinter import font as tkfont
 from tkinter import ttk
 
 MODES = ("system", "light", "dark")
-MODE_LABELS = {"system": "System", "light": "Light", "dark": "Dark"}
 
 PALETTES = {
     "light": {
