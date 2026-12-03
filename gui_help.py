@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_help.py
-# 2026-11-11
-# Version: v1.9.0
+# 2026-12-03
+# Version: v1.10.0
 #
 # PURPOSE:
 # The GUI's Help menu: a built-in help window (short guides, keyboard
@@ -121,7 +121,7 @@ F1                   This help"""),
 - No automatic blurring: install Tesseract OCR (winget install --id UB-Mannheim.TesseractOCR -e).
 - Word export unavailable: install Pandoc (winget install --id JohnMacFarlane.Pandoc -e).
 - Too many or too few screenshots: try another preset, or change Sensitivity.
-- Something else: the Log tab and screencap.log in the output folder show what happened. Help > Report a Problem opens the issue form on GitHub; Help > About can copy the details it asks for.
+- Something else: the Log tab and screencap.log in the output folder show what happened. Help > Report a Problem writes a report with the version, the system, and the end of the log (your user name taken out), saves it as a .zip, and opens the GitHub issue form with it filled in; nothing is sent until you submit the form.
 - Update check: the right end of the status bar shows whether you have the latest version; click it to check again. On a copy installed with the Windows installer, Update Now in the update window downloads, checks, and installs the new version, then opens the app again."""),
 ]
 
@@ -160,8 +160,8 @@ class HelpWindow(tk.Toplevel):
         bar.grid(row=1, column=0, columnspan=3, sticky="ew", pady=(10, 0))
         ttk.Button(bar, text="Online Documentation",
                    command=lambda: app.open_url(updates.DOCS_URL)).pack(side="left")
-        ttk.Button(bar, text="Report a Problem",
-                   command=lambda: app.open_url(updates.BUG_REPORT_URL)).pack(side="left", padx=6)
+        ttk.Button(bar, text="Report a Problem", command=app.report_problem).pack(
+            side="left", padx=6)
         ttk.Button(bar, text="Close", command=self.destroy).pack(side="right")
         self.topics.bind("<<TreeviewSelect>>", lambda e: self.show(
             [int(i) for i in self.topics.selection()]))

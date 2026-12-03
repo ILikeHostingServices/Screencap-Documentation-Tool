@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # test_gui.py
-# 2026-11-11
-# Version: v1.13.0
+# 2026-12-03
+# Version: v1.14.0
 #
 # PURPOSE:
 # Drives the real GUI window: processes a synthetic recording through the
@@ -589,8 +589,7 @@ class GuiTests(unittest.TestCase):
         for label in ("Help", "Report a Problem...", "Project on GitHub", "Check for Updates...",
                       "Check for Updates Automatically"):
             self.assertIn(label, labels)
-        self.app.help_menu.invoke(self.entry_index("Report a Problem..."))
-        self.assertEqual(opened, [updates.BUG_REPORT_URL])
+        self.report_a_problem(updates)
 
         win = self.app.show_help("Presets")
         self.pump()
@@ -610,6 +609,32 @@ class GuiTests(unittest.TestCase):
                          len(gui_help.TOOLS))      # one program per line
         about.destroy()
         self.assertEqual(self.errors, [])
+
+    def report_a_problem(self, updates):
+        """Help > Report a Problem: asks for a summary first, then saves a
+        .zip, copies the report, and opens the filled-in issue form."""
+        import gui_bugreport
+        settings = self.tmp / "report-settings"
+        with mock.patch.object(gui_bugreport.presets, "settings_dir", return_value=settings), \
+                mock.patch.object(gui_bugreport.gui_help, "open_url") as opened:
+            self.app.help_menu.invoke(self.entry_index("Report a Problem..."))
+            self.pump()
+            win = next(w for w in self.root.winfo_children()
+                       if isinstance(w, gui_bugreport.ReportWindow))
+            win.send(True)
+            self.assertFalse(opened.called)              # nothing written yet
+            win.v_summary.set("Export fails")
+            win.text_what.insert("1.0", "The PDF button does nothing.")
+            win.preview().destroy()
+            win.send(True)
+            self.pump()
+        url = opened.call_args[0][0]
+        self.assertTrue(url.startswith(updates.BUG_REPORT_URL + "&"), url)
+        self.assertIn("Export%20fails", url)
+        bundles = list((settings / "problem-reports").glob("*/*.zip"))
+        self.assertEqual(len(bundles), 1)
+        self.assertIn("The PDF button does nothing.", self.root.clipboard_get())
+        self.assertFalse(win.winfo_exists())
 
     def entry_index(self, label):
         menu = self.app.help_menu
@@ -763,10 +788,12 @@ class GuiTests(unittest.TestCase):
             self.app.save_settings()
             saved = json.loads(self.gui.SETTINGS_FILE.read_text(encoding="utf-8"))
             self.assertEqual((saved["language"], saved["capture"]), ("es", "start"))
-            # Choosing a language saves it and says it applies after a restart
+            # Choosing a language saves it and offers to restart in it now
             self.app.v_language.set("fr")
-            self.app.set_language()
+            with mock.patch.object(self.app, "restart") as restart:
+                self.app.set_language()
             self.assertIn("Français", self.dialogs[-1][1])
+            restart.assert_called_once_with()
             saved = json.loads(self.gui.SETTINGS_FILE.read_text(encoding="utf-8"))
             self.assertEqual(saved["language"], "fr")
             self.assertEqual(self.errors, [])

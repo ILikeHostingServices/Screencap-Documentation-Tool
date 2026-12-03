@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # test_i18n.py
-# 2026-11-11
-# Version: v1.0.0
+# 2026-12-03
+# Version: v1.1.0
 #
 # PURPOSE:
 # Tests for the app's languages (i18n.py and translations.py): every text the
@@ -27,7 +27,7 @@ import translations  # noqa: E402
 
 # The files whose text is wrapped in _() or N_()
 SOURCES = ("screencap_gui.pyw", "gui_recorder.py", "gui_archive.py", "gui_editor.py",
-           "region.py")
+           "gui_bugreport.py", "region.py")
 NAMES = re.compile(r"\{(\w*)\}")
 
 
