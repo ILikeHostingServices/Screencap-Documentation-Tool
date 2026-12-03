@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # translations.py
-# 2026-11-11
-# Version: v1.0.0
+# 2026-12-03
+# Version: v1.1.0
 #
 # PURPOSE:
 # The translations of the app's windows, used by i18n.py: one dictionary per
@@ -743,6 +743,42 @@ CATALOGS['es'] = {
         "22.11.2026 (día.mes.año)",
     "< Prev":
         "< Anterior",
+    "Restart now?":
+        "¿Reiniciar ahora?",
+    "Check the screenshot for passwords and other private details before you attach it.":
+        "Revise la captura en busca de contraseñas y otros datos privados antes de adjuntarla.",
+    "Could not save the report:\n{error}":
+        "No se pudo guardar el informe:\n{error}",
+    "Include a screenshot of the app window":
+        "Incluir una captura de la ventana de la aplicación",
+    "Include the app log (your user name is taken out)":
+        "Incluir el registro de la aplicación (sin su nombre de usuario)",
+    "Open on GitHub":
+        "Abrir en GitHub",
+    "Open on GitHub opens a new issue in your browser with these details filled in. Nothing is sent until you submit it there. A .zip with the full report is saved on this computer for you to attach.":
+        "Abrir en GitHub abre una nueva incidencia en su navegador con estos datos ya completados. No se envía nada hasta que usted la publique allí. Se guarda en este equipo un .zip con el informe completo para que lo adjunte.",
+    "Preview":
+        "Vista previa",
+    "Report a Problem":
+        "Informar de un problema",
+    "Save Report Only":
+        "Solo guardar el informe",
+    "Saved the problem report to {path}":
+        "Informe del problema guardado en {path}",
+    "Saved the report to {path} and copied it to the clipboard.":
+        "Informe guardado en {path} y copiado al portapapeles.",
+    "Steps to reproduce (optional)":
+        "Pasos para reproducirlo (opcional)",
+    "Summary":
+        "Resumen",
+    "The screenshot could not be taken.":
+        "No se pudo tomar la captura.",
+    "What happened, and what did you expect?":
+        "¿Qué ocurrió y qué esperaba?",
+    "Write a short summary and what happened first.":
+        "Escriba primero un breve resumen y lo que ocurrió.",
+    "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
+        "Su navegador muestra la nueva incidencia. Arrastre el .zip a ella, revísela y haga clic en Create.",
 }
 
 # French
@@ -1467,6 +1503,42 @@ CATALOGS['fr'] = {
         "22.11.2026 (jour.mois.année)",
     "< Prev":
         "< Précédente",
+    "Restart now?":
+        "Redémarrer maintenant ?",
+    "Check the screenshot for passwords and other private details before you attach it.":
+        "Vérifiez que la capture ne montre ni mot de passe ni autre donnée privée avant de la joindre.",
+    "Could not save the report:\n{error}":
+        "Impossible d'enregistrer le rapport :\n{error}",
+    "Include a screenshot of the app window":
+        "Inclure une capture de la fenêtre de l'application",
+    "Include the app log (your user name is taken out)":
+        "Inclure le journal de l'application (sans votre nom d'utilisateur)",
+    "Open on GitHub":
+        "Ouvrir sur GitHub",
+    "Open on GitHub opens a new issue in your browser with these details filled in. Nothing is sent until you submit it there. A .zip with the full report is saved on this computer for you to attach.":
+        "Ouvrir sur GitHub ouvre un nouveau ticket dans votre navigateur, avec ces informations déjà remplies. Rien n'est envoyé tant que vous ne l'avez pas publié. Un .zip contenant le rapport complet est enregistré sur cet ordinateur pour que vous le joigniez.",
+    "Preview":
+        "Aperçu",
+    "Report a Problem":
+        "Signaler un problème",
+    "Save Report Only":
+        "Enregistrer le rapport seulement",
+    "Saved the problem report to {path}":
+        "Rapport de problème enregistré dans {path}",
+    "Saved the report to {path} and copied it to the clipboard.":
+        "Rapport enregistré dans {path} et copié dans le presse-papiers.",
+    "Steps to reproduce (optional)":
+        "Étapes pour le reproduire (facultatif)",
+    "Summary":
+        "Résumé",
+    "The screenshot could not be taken.":
+        "La capture n'a pas pu être prise.",
+    "What happened, and what did you expect?":
+        "Que s'est-il passé, et qu'attendiez-vous ?",
+    "Write a short summary and what happened first.":
+        "Écrivez d'abord un court résumé et ce qui s'est passé.",
+    "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
+        "Votre navigateur affiche le nouveau ticket. Faites-y glisser le .zip, vérifiez-le, puis cliquez sur Create.",
 }
 
 # German
@@ -2191,6 +2263,42 @@ CATALOGS['de'] = {
         "22.11.2026 (Tag.Monat.Jahr)",
     "< Prev":
         "< Zurück",
+    "Restart now?":
+        "Jetzt neu starten?",
+    "Check the screenshot for passwords and other private details before you attach it.":
+        "Prüfen Sie den Screenshot vor dem Anhängen auf Passwörter und andere private Angaben.",
+    "Could not save the report:\n{error}":
+        "Der Bericht konnte nicht gespeichert werden:\n{error}",
+    "Include a screenshot of the app window":
+        "Screenshot des App-Fensters beifügen",
+    "Include the app log (your user name is taken out)":
+        "App-Protokoll beifügen (ohne Ihren Benutzernamen)",
+    "Open on GitHub":
+        "Auf GitHub öffnen",
+    "Open on GitHub opens a new issue in your browser with these details filled in. Nothing is sent until you submit it there. A .zip with the full report is saved on this computer for you to attach.":
+        "„Auf GitHub öffnen“ öffnet in Ihrem Browser ein neues Issue, in dem diese Angaben schon eingetragen sind. Gesendet wird erst, wenn Sie es dort absenden. Eine .zip-Datei mit dem vollständigen Bericht wird auf diesem Computer gespeichert, damit Sie sie anhängen können.",
+    "Preview":
+        "Vorschau",
+    "Report a Problem":
+        "Problem melden",
+    "Save Report Only":
+        "Nur Bericht speichern",
+    "Saved the problem report to {path}":
+        "Problembericht gespeichert unter {path}",
+    "Saved the report to {path} and copied it to the clipboard.":
+        "Bericht unter {path} gespeichert und in die Zwischenablage kopiert.",
+    "Steps to reproduce (optional)":
+        "Schritte zum Nachstellen (optional)",
+    "Summary":
+        "Zusammenfassung",
+    "The screenshot could not be taken.":
+        "Der Screenshot konnte nicht aufgenommen werden.",
+    "What happened, and what did you expect?":
+        "Was ist passiert, und was haben Sie erwartet?",
+    "Write a short summary and what happened first.":
+        "Schreiben Sie zuerst eine kurze Zusammenfassung und was passiert ist.",
+    "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
+        "Ihr Browser zeigt das neue Issue. Ziehen Sie die .zip-Datei hinein, prüfen Sie alles und klicken Sie dann auf Create.",
 }
 
 # Portuguese (Brazil)
@@ -2915,4 +3023,40 @@ CATALOGS['pt_BR'] = {
         "22.11.2026 (dia.mês.ano)",
     "< Prev":
         "< Anterior",
+    "Restart now?":
+        "Reiniciar agora?",
+    "Check the screenshot for passwords and other private details before you attach it.":
+        "Verifique se a captura não mostra senhas ou outros dados privados antes de anexá-la.",
+    "Could not save the report:\n{error}":
+        "Não foi possível salvar o relatório:\n{error}",
+    "Include a screenshot of the app window":
+        "Incluir uma captura da janela do aplicativo",
+    "Include the app log (your user name is taken out)":
+        "Incluir o registro do aplicativo (sem o seu nome de usuário)",
+    "Open on GitHub":
+        "Abrir no GitHub",
+    "Open on GitHub opens a new issue in your browser with these details filled in. Nothing is sent until you submit it there. A .zip with the full report is saved on this computer for you to attach.":
+        "Abrir no GitHub abre uma nova issue no seu navegador com estes dados já preenchidos. Nada é enviado até você publicá-la lá. Um .zip com o relatório completo é salvo neste computador para você anexar.",
+    "Preview":
+        "Visualizar",
+    "Report a Problem":
+        "Relatar um problema",
+    "Save Report Only":
+        "Só salvar o relatório",
+    "Saved the problem report to {path}":
+        "Relatório do problema salvo em {path}",
+    "Saved the report to {path} and copied it to the clipboard.":
+        "Relatório salvo em {path} e copiado para a área de transferência.",
+    "Steps to reproduce (optional)":
+        "Passos para reproduzir (opcional)",
+    "Summary":
+        "Resumo",
+    "The screenshot could not be taken.":
+        "Não foi possível tirar a captura.",
+    "What happened, and what did you expect?":
+        "O que aconteceu e o que você esperava?",
+    "Write a short summary and what happened first.":
+        "Escreva primeiro um breve resumo e o que aconteceu.",
+    "Your browser shows the new issue. Drag the .zip into it, check it, then click Create.":
+        "Seu navegador mostra a nova issue. Arraste o .zip para ela, confira e clique em Create.",
 }

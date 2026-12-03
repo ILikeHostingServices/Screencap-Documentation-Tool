@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # theme.py
-# 2026-10-10
-# Version: v1.1.0
+# 2026-12-03
+# Version: v1.2.0
 #
 # PURPOSE:
 # Light and dark appearance for the GUI, and "System" mode that follows the
@@ -497,10 +497,7 @@ class Theme:
                 elif isinstance(w, tk.Canvas):
                     w.configure(background=c["canvas"], highlightthickness=0)
                 elif isinstance(w, tk.Menu):
-                    w.configure(background=c["surface"], foreground=c["text"],
-                                activebackground=c["select"], activeforeground=c["select_text"],
-                                selectcolor=c["accent"], borderwidth=0, relief="flat",
-                                disabledforeground=c["disabled"])
+                    self.style_menu(w)
                 elif isinstance(w, (tk.Frame, tk.Label)):
                     w.configure(background=c["bg"])
             except tk.TclError:
@@ -514,15 +511,78 @@ class Theme:
             self._style_menu_tree(menu)
 
     def _style_menu_tree(self, menu):
-        c = self.colors
         stack = [menu]
         while stack:
             m = stack.pop()
             stack.extend(child for child in m.winfo_children() if isinstance(child, tk.Menu))
-            try:
-                m.configure(background=c["surface"], foreground=c["text"],
-                            activebackground=c["select"], activeforeground=c["select_text"],
-                            selectcolor=c["accent"], borderwidth=0, relief="flat",
-                            disabledforeground=c["disabled"])
-            except tk.TclError:
-                pass
+            self.style_menu(m)
+
+    def style_menu(self, menu):
+        """Colors for one menu, and our own check and radio marks on its
+        check and radio entries. Windows draws its built-in check mark at the
+        size the display scaling asks for but leaves room for a smaller one,
+        so at 125% and up the mark covered the start of the label. The macOS
+        menu bar is native and keeps its own marks."""
+        c = self.colors
+        try:
+            menu.configure(background=c["surface"], foreground=c["text"],
+                           activebackground=c["select"], activeforeground=c["select_text"],
+                           selectcolor=c["accent"], borderwidth=0, relief="flat",
+                           disabledforeground=c["disabled"])
+            if self.root.tk.call("tk", "windowingsystem") == "aqua":
+                return
+            end = menu.index("end")
+            marks = self._menu_marks()
+            for i in range(end + 1 if end is not None else 0):
+                kind = menu.type(i)
+                if kind in ("checkbutton", "radiobutton"):
+                    off, on = marks[kind]
+                    menu.entryconfigure(i, indicatoron=False, image=off, selectimage=on,
+                                        compound="left")
+        except tk.TclError:
+            pass
+
+    def _menu_marks(self):
+        """(unselected, selected) images for menu check and radio entries:
+        a blank of the same width keeps every label in line."""
+        name = f"ILHS.{self.name}.menu"
+        if name not in self._images:
+            size = self._indicator_size()
+            self._images[name] = {
+                kind: (self._draw_mark(size, None), self._draw_mark(size, kind))
+                for kind in ("checkbutton", "radiobutton")}
+        return self._images[name]
+
+    def _draw_mark(self, size, kind):
+        """A check mark or a dot in the text color on a transparent image,
+        with room after it before the label. kind None: blank."""
+        c = self.colors
+        img = tk.PhotoImage(width=size + max(6, size // 2), height=size)
+        if kind is None:
+            return img
+        rgb = [int(c[k].lstrip("#")[i:i + 2], 16) for k in ("text", "surface") for i in (0, 2, 4)]
+        fg, bg = rgb[:3], rgb[3:]
+        check = [(0.18, 0.52), (0.40, 0.74), (0.82, 0.28)]
+
+        def seg_dist(px, py, a, b):
+            (ax, ay), (bx, by) = a, b
+            dx, dy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+            return ((px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2) ** 0.5
+
+        for y in range(size):
+            for x in range(size):
+                cover = 0
+                for sy in (0.25, 0.75):
+                    for sx in (0.25, 0.75):
+                        ux, uy = (x + sx) / size, (y + sy) / size
+                        if kind == "radiobutton":
+                            cover += ((ux - 0.5) ** 2 + (uy - 0.5) ** 2) ** 0.5 <= 0.2
+                        else:
+                            cover += min(seg_dist(ux, uy, check[0], check[1]),
+                                         seg_dist(ux, uy, check[1], check[2])) <= 0.08
+                if cover:
+                    t = cover / 4.0
+                    img.put("#%02x%02x%02x" % tuple(round(b + (f - b) * t)
+                                                    for f, b in zip(fg, bg)), (x, y))
+        return img

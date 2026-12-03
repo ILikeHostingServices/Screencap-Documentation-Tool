@@ -455,7 +455,8 @@ An archive is a normal .zip: `video/` holds the recording and its `.events.json`
 The **Help** menu (or F1) has:
 
 - **Help** and **Keyboard Shortcuts**: short built-in guides to getting started, presets, editing, blurring, exporting, and troubleshooting. **Online Documentation** opens this README.
-- **Report a Problem...** and **Suggest an Idea...**: open the matching form on GitHub. **About** shows the version, the system, and each helper program on its own line (a green check mark when it is installed, a red cross when not, and what it is for), and can **Copy Details** (the same information as text, without any folder paths) to paste into the form.
+- **Report a Problem...**: describe what went wrong. The report gets the version, the system, and the end of the log (with your user name taken out), and, only if you tick it, a screenshot of the app window. **Open on GitHub** saves it all as a .zip on this computer, copies the report, and opens the GitHub issue form with it filled in; drag the .zip in, check it, and submit. Nothing is sent until you do. **Save Report Only** just saves the .zip.
+- **Suggest an Idea...**: opens the idea form on GitHub. **About** shows the version, the system, and each helper program on its own line (a green check mark when it is installed, a red cross when not, and what it is for), and can **Copy Details** (the same information as text, without any folder paths) to paste into the form.
 - **Project on GitHub** and **Release Notes**.
 - **Check for Updates...**: asks GitHub whether a newer release is out and, if so, shows what changed and how to update this copy.
 - **Check for Updates Automatically**: the first time the GUI starts it asks whether to do this; when on, it checks at most once a day, in the background. **Skip This Version** in the update window stops the reminders for that version.
