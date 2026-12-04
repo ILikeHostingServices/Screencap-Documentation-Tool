@@ -1,0 +1,4 @@
+# robots.txt v1.0.0 (Last Rev: 2026-12-03 23:30 EST)
+# Lets every crawler index screencap.ilhs.app.
+User-agent: *
+Allow: /
