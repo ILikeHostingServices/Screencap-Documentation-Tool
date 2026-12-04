@@ -2,11 +2,29 @@
   "base_url": "https://screencap.ilhs.app/",
   "home_title": "ScreenCap Docs: a free Steps Recorder replacement",
   "site_name": "ScreenCap Docs",
+  "tagline": "Record a task. Get the how-to guide.",
+  "copyright": "Copyright (c) 2026 ILHS Software, LLC",
+  "contact_email": "info@ilhs.app",
   "nav": [
-    { "slug": "features", "label": "Features" },
-    { "slug": "steps-recorder", "label": "Steps Recorder" },
-    { "slug": "requirements", "label": "Requirements" },
-    { "slug": "download", "label": "Download" },
-    { "slug": "for-it", "label": "For IT" }
+    {
+      "slug": "features",
+      "label": "Features"
+    },
+    {
+      "slug": "steps-recorder",
+      "label": "Steps Recorder"
+    },
+    {
+      "slug": "requirements",
+      "label": "Requirements"
+    },
+    {
+      "slug": "download",
+      "label": "Download"
+    },
+    {
+      "slug": "for-it",
+      "label": "For IT"
+    }
   ]
 }
