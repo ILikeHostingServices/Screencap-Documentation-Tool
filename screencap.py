@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # screencap.py
-# 2026-11-11
-# Version: v1.17.0
+# 2026-12-03
+# Version: v1.18.0
 #
 # PURPOSE:
 # Scans a source folder for screen recordings (.mp4, .mov, .mkv), uses FFmpeg
@@ -46,7 +46,7 @@ import workers  # noqa: E402
 from stepdoc import (INDEX_NAME, MANIFEST_NAME, ORIGINALS_DIR, Cancelled,  # noqa: E402,F401
                      UNREDACTED_DIR, UNREDACTED_INDEX, fmt_ts)
 
-VERSION = "1.17.0"
+VERSION = "1.18.0"
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv"}
 
 FFMPEG_MISSING_HELP = (
@@ -350,7 +350,11 @@ def clear_previous_output(out_dir):
     targets += [f for f in out_dir.glob("steps.*.md") if f.is_file()]
     if not targets:
         return None
-    backup = out_dir / f"previous-{time.strftime('%Y%m%d-%H%M%S')}"
+    stamp = time.strftime('%Y%m%d-%H%M%S')
+    backup, n = out_dir / f"previous-{stamp}", 1
+    while backup.exists():      # processed again within the same second
+        n += 1
+        backup = out_dir / f"previous-{stamp}-{n}"
     backup.mkdir()
     for f in targets:
         shutil.move(str(f), str(backup / f.name))

@@ -948,7 +948,7 @@ class App:
             data["capture"] = self.capture_points.get(data["capture"], "end")
             data["language"] = self.v_language.get()
             data.update(self.settings_extra)
-            SETTINGS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            apppaths.write_text_atomic(SETTINGS_FILE, json.dumps(data, indent=2))
         except OSError:
             pass  # settings are a convenience; never block the user over them
 

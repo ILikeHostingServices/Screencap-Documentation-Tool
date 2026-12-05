@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # archive.py
-# 2026-11-04
-# Version: v1.0.0
+# 2026-12-03
+# Version: v1.1.0
 #
 # PURPOSE:
 # Moves finished recordings out of the way and brings them back. Archiving
@@ -222,6 +222,9 @@ def restore_recording(zip_path, source, output):
     rel = Path(manifest["recording"])
     video_folder = _safe_target(source, rel).parent
     video_name = Path(manifest["video"])
+    if video_name.suffix.lower() not in VIDEO_EXTENSIONS or rel.suffix.lower() not in VIDEO_EXTENSIONS:
+        # Only ever a recording: an archive made elsewhere cannot drop a program here
+        raise ArchiveError(f"{zip_path.name} does not hold a recording; nothing was restored.")
     out_dir = _safe_target(output, manifest["output"]) if manifest.get("output") else None
 
     def taken(stem):

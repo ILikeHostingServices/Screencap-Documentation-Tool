@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 
+import apppaths
 import i18n
 from i18n import N_
 
@@ -93,7 +94,7 @@ def load_user():
 def _write_user(data):
     path = user_file()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    apppaths.write_text_atomic(path, json.dumps(data, indent=2))
 
 
 def all_presets():

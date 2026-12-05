@@ -25,6 +25,9 @@ Collected for v1.39.0, planned for the end of January 2027.
 - The Advanced Settings window no longer says the settings are lost unless saved as a preset: they are remembered.
 - A portable Tesseract OCR in the tools folder is used before one on the PATH, as documented.
 - Opening a file or folder on a Linux desktop without xdg-open shows a clear message.
+- Captions and edits can no longer be lost to a half-written steps.json (power loss, a full disk, or a virus scanner holding the file): steps.json, steps.md, the settings, and saved presets are written to a new file first and then swapped in.
+- Processing the same recording again within one second no longer fails on the backup folder's name.
+- Restoring an archive only ever writes a recording (.mp4, .mov, or .mkv) into the Recordings folder; an archive naming anything else is refused.
 - When recording cannot start (for example, FFmpeg lists no screen on a Mac), the main window comes back and Record works again; before, it stayed minimized until the app was restarted.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)

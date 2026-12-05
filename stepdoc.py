@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # stepdoc.py
-# 2026-11-11
-# Version: v1.9.0
+# 2026-12-03
+# Version: v1.10.0
 #
 # PURPOSE:
 # The step document for one processed recording: loads and saves steps.json,
@@ -29,6 +29,7 @@ import time
 from pathlib import Path
 
 import annotate
+import apppaths
 import clips
 import imaging
 import redact
@@ -165,9 +166,9 @@ def save(out_dir, doc):
         if current != doc["generated_md_sha256"]:
             backup_markdown(out_dir, "hand-edited")
     text = markdown(doc)
-    md_path.write_text(text, encoding="utf-8")
+    apppaths.write_text_atomic(md_path, text)
     doc["generated_md_sha256"] = hashlib.sha256(md_path.read_bytes()).hexdigest()
-    (out_dir / MANIFEST_NAME).write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    apppaths.write_text_atomic(out_dir / MANIFEST_NAME, json.dumps(doc, indent=2))
 
 
 # ---------------------------------------------------------------------------
