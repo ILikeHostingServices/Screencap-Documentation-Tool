@@ -23,6 +23,7 @@
 
 import os
 import sys
+import time
 from collections import namedtuple
 from pathlib import Path
 
@@ -149,3 +150,22 @@ def installer_folders():
 INSTALLER_FOLDERS = installer_folders()
 SOURCE_DIR = INSTALLER_FOLDERS.source if INSTALLER_FOLDERS else DATA_DIR / "source"
 OUTPUT_DIR = INSTALLER_FOLDERS.output if INSTALLER_FOLDERS else DATA_DIR / "output"
+
+
+def write_text_atomic(path, text):
+    """Write a text file so it is never left half written: a crash, a full
+    disk, or a virus scanner holding the file keeps the previous copy."""
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        for attempt in range(5):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:      # Windows: the file is open in another program
+                if attempt == 4:
+                    raise
+                time.sleep(0.2)
+    finally:
+        tmp.unlink(missing_ok=True)
