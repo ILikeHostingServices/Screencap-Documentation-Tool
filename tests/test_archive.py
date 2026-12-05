@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # test_archive.py
-# 2026-11-04
-# Version: v1.0.1
+# 2026-12-03
+# Version: v1.1.0
 #
 # PURPOSE:
 # Tests for archive.py: archiving a processed recording packs the video,
@@ -107,6 +107,20 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(archive.ArchiveError):
             archive.restore_recording(zip_path, self.source, self.output)
         self.assertFalse((self.tmp / "evil.txt").exists())
+
+    def test_an_archive_must_hold_a_recording(self):
+        zip_path = self.archive()
+        with zipfile.ZipFile(zip_path) as z:
+            items = {n: z.read(n) for n in z.namelist()}
+        manifest = json.loads(items[archive.MANIFEST])
+        manifest["video"] = "setup.exe"
+        items[archive.MANIFEST] = json.dumps(manifest).encode()
+        with zipfile.ZipFile(zip_path, "w") as z:
+            for name, data in items.items():
+                z.writestr(name, data)
+        with self.assertRaises(archive.ArchiveError):
+            archive.restore_recording(zip_path, self.source, self.output)
+        self.assertEqual(list(self.source.glob("*.exe")), [])
 
     def test_missing_video_is_an_error(self):
         self.video.unlink()
