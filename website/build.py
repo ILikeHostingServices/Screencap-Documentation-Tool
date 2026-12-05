@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # build.py
-# 2026-10-30
-# Version: v1.1.0
+# 2026-12-03
+# Version: v1.2.0
 #
 # PURPOSE:
 # Builds the website at https://screencap.ilhs.app: one page per menu link,
@@ -12,13 +12,17 @@
 # (docs/screenshots/) into one folder, then checks that every link between
 # the pages, and to their pictures and section ids, exists. Also checks that
 # site.css holds the ILHS Shared Sizing Spec token block exactly as pinned
-# in docs/shared/ilhs-sizing-tokens.css.
+# in docs/shared/ilhs-sizing-tokens.css. Copies the self-hosted fonts
+# (assets/fonts/) and the files in website/static/ (for example
+# .well-known/security.txt) as they are, and writes version.json.
 # Run by .github/workflows/package-repos.yml, which publishes the folder to
 # GitHub Pages with the apt and dnf repositories. Python 3.8+, standard
 # library only.
 #
 # INPUTS:
-#   website/site.json      Menu items and site URL.
+#   website/site.json      Menu items, site URL, and the footer's tagline,
+#                          copyright, and contact email.
+#   website/static/        Files copied to the site root unchanged.
 #   website/layout.html    The shared page frame, with {{placeholders}}.
 #   website/pages/*.html   One file per page, starting with
 #                            <!--
@@ -35,16 +39,22 @@
 #   website/assets/        site.css and site.js.
 #
 # USAGE:
-#   python3 website/build.py --out DIR [--version 1.36.1] [--allow-missing NAME ...]
+#   python3 website/build.py --out DIR [--version 1.36.1] [--released 2026-11-22]
+#                            [--allow-missing NAME ...]
 #   --version defaults to the version in version.py; the workflow passes the
-#   newest published release. --allow-missing names a file another step adds
+#   newest published release, and its publish date as --released (written to
+#   version.json; left out of the file when not given). The footer shows the
+#   build time in US Eastern (set SOURCE_DATE_EPOCH to make it repeatable).
+#   --allow-missing names a file another step adds
 #   to the same folder (the workflow needs none: the repositories are there).
 #   Preview: python3 -m http.server 8080 --directory DIR
 
 import argparse
+import datetime
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -96,6 +106,19 @@ def fill(template, values, where):
     return PLACEHOLDER_RE.sub(sub, template)
 
 
+def build_time():
+    """The build moment as 'YYYY-MM-DD HH:MM EST' (US Eastern; UTC if the system has no time zone data)."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    now = (datetime.datetime.fromtimestamp(int(epoch), datetime.timezone.utc) if epoch
+           else datetime.datetime.now(datetime.timezone.utc))
+    try:
+        from zoneinfo import ZoneInfo
+        now = now.astimezone(ZoneInfo("America/New_York"))
+    except Exception:       # Python 3.8, or no tzdata (Windows)
+        pass
+    return now.strftime("%Y-%m-%d %H:%M %Z")
+
+
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
@@ -124,6 +147,7 @@ def render(version):
     css = fingerprint(HERE / "assets" / "site.css")
     js = fingerprint(HERE / "assets" / "site.js")
 
+    built = build_time()
     out = {}
     for path in pages:
         slug = path.stem
@@ -135,9 +159,9 @@ def render(version):
         else:
             root, target = "../", f"{slug}/index.html"
         nav = "\n".join(
-            f'      <a href="{root}{item["slug"]}/"'
+            f'        <li><a href="{root}{item["slug"]}/"'
             + (' aria-current="page"' if item["slug"] == slug else "")
-            + f'>{html.escape(item["label"])}</a>'
+            + f'>{html.escape(item["label"])}</a></li>'
             for item in config["nav"])
         title = config["home_title"] if slug == "index" else f'{meta["title"]} | {config["site_name"]}'
         desc = html.escape(meta["description"], quote=True)
@@ -156,6 +180,9 @@ def render(version):
             "page": slug, "title": html.escape(title), "description": desc,
             "head_extra": head_extra, "root": root, "home": root or "./",
             "nav": nav, "content": content, "css_version": css, "js_version": js,
+            "version": version, "built": built, "tagline": html.escape(config["tagline"]),
+            "copyright": html.escape(config["copyright"]),
+            "contact_email": html.escape(config["contact_email"]),
         }, "layout.html")
     return out
 
@@ -188,7 +215,7 @@ def check_links(site, allow_missing=()):
     return problems
 
 
-def build(out, version, allow_missing=()):
+def build(out, version, allow_missing=(), released=None):
     out = Path(out)
     for rel, text in render(version).items():
         target = out / rel
@@ -197,6 +224,12 @@ def build(out, version, allow_missing=()):
     (out / "assets").mkdir(parents=True, exist_ok=True)
     for name in ("site.css", "site.js"):
         shutil.copy2(HERE / "assets" / name, out / "assets" / name)
+    shutil.copytree(HERE / "assets" / "fonts", out / "assets" / "fonts", dirs_exist_ok=True)
+    shutil.copytree(HERE / "static", out, dirs_exist_ok=True)
+    info = {"version": version}
+    if released:
+        info["released"] = released
+    (out / "version.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     shutil.copy2(ROOT / "assets" / "icon.png", out / "icon.png")
     (out / "screenshots").mkdir(exist_ok=True)
     for png in (ROOT / "docs" / "screenshots").glob("*.png"):
@@ -208,11 +241,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Build the screencap.ilhs.app pages.")
     parser.add_argument("--out", required=True, type=Path, help="folder to write the site into")
     parser.add_argument("--version", help="release the download links point at (default: version.py)")
+    parser.add_argument("--released", metavar="YYYY-MM-DD",
+                        help="publish date of that release, written to version.json")
     parser.add_argument("--allow-missing", action="append", default=[], metavar="NAME",
                         help="a linked file that another step adds to the folder")
     args = parser.parse_args(argv)
+    if args.released and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.released):
+        parser.error("--released must be YYYY-MM-DD")
     try:
-        problems = build(args.out, args.version or release_version(), args.allow_missing)
+        problems = build(args.out, args.version or release_version(), args.allow_missing, args.released)
     except BuildError as e:
         print(f"build.py: error: {e}", file=sys.stderr)
         return 2
