@@ -1,6 +1,6 @@
 # package-repos.yml
-# 2026-10-22
-# Version: v1.4.0
+# 2026-12-03
+# Version: v1.5.0
 #
 # PURPOSE:
 # Publishes the project website and the signed apt and dnf package
@@ -119,7 +119,8 @@ jobs:
         run: |
           # The download links point at the newest published release
           tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-          python3 website/build.py --out site --version "${tag#v}"
+          released=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq '.publishedAt[:10]')
+          python3 website/build.py --out site --version "${tag#v}" --released "$released"
           # ...and every file they name must be in that release
           assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
           missing=0
