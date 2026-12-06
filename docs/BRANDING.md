@@ -1,4 +1,4 @@
-BRANDING.md v1.5.0 (Last Rev: 2026-11-04)
+BRANDING.md v1.6.0 (Last Rev: 2026-12-03)
 
 # Branding
 
@@ -48,14 +48,21 @@ Every text color above meets 4.5:1 contrast on paper and sheet in both themes. S
 
 ## Type
 
-- **Website and marketing:** Familjen Grotesk 700 for headings, Source Sans 3 for text, JetBrains Mono for commands, versions, and labels (Google Fonts, with system fallbacks).
+- **Website and marketing:** Familjen Grotesk 700 for headings, Source Sans 3 for text, JetBrains Mono for commands, versions, and labels. The website self-hosts them (`website/assets/fonts/`, SIL Open Font License, copies of the ilhs.app files) and makes no third-party requests; system fonts are the fallback.
 - **The app:** the system font (Segoe UI on Windows). No web fonts in the app.
 - **Exports:** Segoe UI, then Arial and Helvetica.
 
 ## Sizes
 
-- The website follows the **ILHS Shared Sizing Spec** (v1.0.1, kept in the maintainers' internal brand notes), the source of truth for type sizes, spacing, content width, and tap targets on every ILHS website, so screencap.ilhs.app and ilhs.app match. At 1920 x 1080: 17 px body text, 56 px home headline, 44 px page titles, 32 px section headings, 1200 px content width; phones get 0.85x and 4K at 100% scaling grows to 1.25x.
+- The website follows the **ILHS Shared Sizing Spec** (v2.0.0, kept in the maintainers' internal brand notes), the source of truth for type sizes, spacing, content width, tap targets, and page chrome on every ILHS website, so screencap.ilhs.app and ilhs.app match. At 1920 x 1080: 17 px body text, 44 px home headline, 34 px page titles, 26 px section headings, 1200 px content width, a one-row 56 px header; phones get 0.85x and 4K at 100% scaling grows to 1.15x.
 - Its token block is pinned in `docs/shared/ilhs-sizing-tokens.css` and copied unchanged into the top of `website/assets/site.css`; `website/build.py` fails if the two differ. Size everything with those tokens or rem, never px for text. A change to the spec is made in the internal spec first, then the pinned copy and the stylesheet block are replaced here together.
+
+## Website chrome
+
+The header, footer, and page budgets follow the ILHS website baseline so the site feels like the rest of ilhs.app; the colors, icon, and sentence case headings stay ScreenCap Docs' own (see `website/SITE.md`).
+
+- **Header:** one row at every width, 56 px tall: the icon and "ScreenCap Docs" on the left, the menu on the right. Below 600 px the menu links sit behind a Menu button (a `<details>` element, no JavaScript). A "Skip to Content" link comes first.
+- **Footer:** the shared ILHS Site Footer for application sites, centered: the tagline and "Version X.Y.Z, built YYYY-MM-DD HH:MM EST"; the `FOSS For All` mark with the copyright; then `info@ilhs.app`, "Source code on GitHub", and Credits. Its text is in `website/layout.html` and `website/site.json`.
 
 ## Icon
 
