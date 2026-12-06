@@ -1,7 +1,7 @@
 /*
   site.css
-  2026-10-30
-  Version: v1.1.0
+  2026-12-03
+  Version: v1.2.0
 
   PURPOSE:
   The styles for every page of https://screencap.ilhs.app, built by
@@ -9,42 +9,50 @@
   pages share one cached file.
 
   Sizes follow the ILHS Shared Sizing Spec, the source of truth for type
-  sizes, spacing, and content width on every ILHS website (kept in the
-  maintainers' internal brand notes). The block below is copied from it
+  sizes, spacing, and content width on every ILHS website (v2.0.0, kept in
+  the maintainers' internal brand notes). The block below is copied from it
   unchanged, matches the pinned copy in docs/shared/ilhs-sizing-tokens.css
   (website/build.py checks), and every size here uses its tokens or rem.
 */
 
-/* ILHS Shared Sizing Spec v1.0.1 start: from ilhs-internal org/brand/SIZING.md, do not edit here */
+/* Self-hosted fonts (SIL Open Font License, files and licenses in assets/fonts/): no third-party requests. */
+@font-face { font-family: "Familjen Grotesk"; font-weight: 500; font-display: swap; src: url("fonts/familjen-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: swap; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap; src: url("fonts/source-sans-3-var.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-var.woff2") format("woff2"); }
+
+/* ILHS Shared Sizing Spec v2.0.0 start: from ilhs-internal org/brand/SIZING.md, do not edit here */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Phones 0.85x -> 1x at 800 px; 1x to 1920 px; then up to 1.25x at 3840 x 2160. */
-  font-size: max(clamp(0.85rem, 0.7rem + 0.6vw, 1rem), min(0.75rem + 0.2083vw, 0.75rem + 0.3704vh, 1.25rem));
+  /* Phones 0.85x -> 1x at 800 px; 1x to 1920 px; then up to 1.15x at 3840 x 2160. */
+  font-size: max(clamp(0.85rem, 0.7rem + 0.6vw, 1rem), min(0.85rem + 0.125vw, 0.85rem + 0.2222vh, 1.15rem));
 }
 :root {
-  --fs-small: clamp(0.8125rem, 0.7851rem + 0.112vw, 0.875rem);   /* 13 -> 14 px */
+  --fs-small: clamp(0.8125rem, 0.7851rem + 0.112vw, 0.875rem);    /* 13 -> 14 px */
   --fs-label: 0.8125rem;                                          /* 13 px */
-  --fs-nav: clamp(0.875rem, 0.8476rem + 0.112vw, 0.9375rem);     /* 14 -> 15 px */
-  --fs-body: clamp(1rem, 0.9726rem + 0.112vw, 1.0625rem);        /* 16 -> 17 px */
-  --fs-lede: clamp(1.0625rem, 1.008rem + 0.225vw, 1.1875rem);    /* 17 -> 19 px */
-  --fs-h3: clamp(1.125rem, 1.07rem + 0.225vw, 1.25rem);          /* 18 -> 20 px */
-  --fs-card: clamp(1.25rem, 1.195rem + 0.225vw, 1.375rem);       /* 20 -> 22 px */
-  --fs-h2: clamp(1.5rem, 1.281rem + 0.899vw, 2rem);              /* 24 -> 32 px */
-  --fs-h1: clamp(1.875rem, 1.492rem + 1.57vw, 2.75rem);          /* 30 -> 44 px */
-  --fs-hero: clamp(2.125rem, 1.522rem + 2.47vw, 3.5rem);         /* 34 -> 56 px */
+  --fs-nav: clamp(0.875rem, 0.8476rem + 0.112vw, 0.9375rem);      /* 14 -> 15 px */
+  --fs-body: clamp(1rem, 0.9726rem + 0.112vw, 1.0625rem);         /* 16 -> 17 px */
+  --fs-lede: clamp(1.0625rem, 1.0351rem + 0.112vw, 1.125rem);     /* 17 -> 18 px */
+  --fs-h3: clamp(1.0625rem, 1.0077rem + 0.225vw, 1.1875rem);      /* 17 -> 19 px */
+  --fs-card: clamp(1.125rem, 1.0702rem + 0.225vw, 1.25rem);       /* 18 -> 20 px */
+  --fs-h2: clamp(1.3125rem, 1.1756rem + 0.562vw, 1.625rem);       /* 21 -> 26 px */
+  --fs-h1: clamp(1.625rem, 1.4059rem + 0.899vw, 2.125rem);        /* 26 -> 34 px */
+  --fs-hero: clamp(1.875rem, 1.4916rem + 1.573vw, 2.75rem);       /* 30 -> 44 px */
 
   --wrap-max: 75rem;                                              /* 1200 px with gutters */
-  --measure: 42rem;                                              /* 672 px reading width */
-  --gutter: clamp(1rem, 0.3427rem + 2.7vw, 2.5rem);              /* 16 -> 40 px */
-  --section-pad: clamp(2.5rem, 1.404rem + 4.49vw, 5rem);         /* 40 -> 80 px */
-  --hero-pad: clamp(2.5rem, 0.9663rem + 6.29vw, 6rem);           /* 40 -> 96 px */
-  --card-pad: clamp(1rem, 0.5618rem + 1.8vw, 2rem);              /* 16 -> 32 px */
-  --inset-pad: clamp(0.875rem, 0.6011rem + 1.12vw, 1.5rem);      /* 14 -> 24 px */
-  --gap: clamp(0.75rem, 0.4213rem + 1.35vw, 1.5rem);             /* 12 -> 24 px */
-  --tap: max(2.75rem, 44px);
+  --measure: 42rem;                                               /* 672 px reading width */
+  --gutter: clamp(1rem, 0.5618rem + 1.798vw, 2rem);               /* 16 -> 32 px */
+  --section-pad: clamp(2rem, 1.3427rem + 2.697vw, 3.5rem);        /* 32 -> 56 px */
+  --hero-pad: clamp(2rem, 1.1236rem + 3.596vw, 4rem);             /* 32 -> 64 px */
+  --card-pad: clamp(1rem, 0.7809rem + 0.899vw, 1.5rem);           /* 16 -> 24 px */
+  --inset-pad: clamp(0.75rem, 0.5309rem + 0.899vw, 1.25rem);      /* 12 -> 20 px */
+  --gap: clamp(0.75rem, 0.5309rem + 0.899vw, 1.25rem);            /* 12 -> 20 px */
+  --tap: max(2.75rem, 44px);                                      /* buttons, fields, menu items */
+  --tap-inline: max(1.5rem, 24px);                                /* text links in lines and footers */
+  --header-h: max(3.5rem, 56px);                                  /* one-row site header */
 }
-/* ILHS Shared Sizing Spec v1.0.1 end */
+/* ILHS Shared Sizing Spec v2.0.0 end */
 
 /* Layout: a "how-to guide" page. The hero is step 1 of a real guide; features are numbered steps, the way the tool's own output reads.
    Colors and type follow docs/BRANDING.md: brand-blue for buttons, links, and accents; click-red only for what the product draws. */
@@ -84,13 +92,31 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
 p { margin: 0; }
 
-header.top { border-bottom: 1px solid var(--rule); background: var(--sheet); }
-header.top .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 0.875rem; }
-.brand { display: inline-flex; align-items: center; min-height: var(--tap); gap: 0.625rem; font-family: var(--display); font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
-.brand img { width: 1.875rem; height: 1.875rem; margin: 0.375rem; }
-nav { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: var(--fs-nav); }
-nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 0.5rem; color: var(--muted); text-decoration: none; }
+.skip { position: absolute; left: -9999px; top: 0.5rem; background: var(--blue); color: var(--on-blue); padding: 0.5rem 0.875rem; border-radius: 8px; font-weight: 600; z-index: 10; }
+.skip:focus { left: 1rem; }
+
+/* Header: one row, var(--header-h) tall at every width (sizing spec page budget). Below 600 px the menu
+   links move into a Menu button (a <details> element, so it works without JavaScript). */
+header.top { position: relative; border-bottom: 1px solid var(--rule); background: var(--sheet); }
+header.top .wrap { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header-h); padding-block: 0.25rem; }
+.brand { display: inline-flex; align-items: center; flex: none; min-height: var(--tap); gap: 0.5rem; font-family: var(--display); font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
+.brand img { width: 1.75rem; height: 1.75rem; display: block; }
+nav ul { list-style: none; display: flex; flex-wrap: nowrap; gap: 0 0.25rem; margin: 0; padding: 0; font-size: var(--fs-nav); }
+nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 0.5rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
 nav a:hover { color: var(--ink); }
+.menu { display: none; }
+.menu summary { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 0.75rem; border: 1px solid var(--rule); border-radius: 8px; font: 600 var(--fs-nav) var(--body); color: var(--ink); cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; width: 0.45em; height: 0.45em; margin-left: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); }
+.menu[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.menu nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: var(--sheet); border-bottom: 1px solid var(--rule); padding: 0.25rem var(--gutter) 0.5rem; }
+.menu nav ul { flex-direction: column; }
+.menu nav a { display: flex; }
+.menu nav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--blue); }
+@media (max-width: 599px) {
+  .nav-wide { display: none; }
+  .menu { display: block; }
+}
 
 .hero { padding-block: var(--hero-pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: center; }
 .eyebrow { font: 600 var(--fs-label)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; }
@@ -173,9 +199,23 @@ td:first-child { color: var(--muted); width: 40%; }
 .cmd button { min-width: var(--tap); min-height: var(--tap); font: 600 var(--fs-label) var(--body); border: 0; border-left: 1px solid var(--rule); background: none; color: var(--blue); padding: 0 0.875rem; cursor: pointer; }
 .pill { display: inline-block; font: 600 var(--fs-label) var(--mono); padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue); vertical-align: middle; }
 
-footer { border-top: 1px solid var(--rule); padding-block: 2rem; color: var(--muted); font-size: var(--fs-small); }
-footer a { display: inline-flex; align-items: center; min-height: var(--tap); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+/* Footer: the shared ILHS Site Footer for application sites (sizing spec v2, "Site Footer"). Centered lines,
+   top to bottom: the app's tagline and version; the FOSS For All mark with the copyright; contact and source.
+   From 600 px the last two join, so the desktop footer is two lines. At most 120 px tall on desktop and 200 px on phones. */
+footer { border-top: 1px solid var(--rule); padding-block: 1rem 1.25rem; font-size: var(--fs-small); color: var(--muted); }
+footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center; }
+.foot-site, .foot-brand, .foot-contact { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1rem; }
+footer a { color: var(--muted); display: inline-flex; align-items: center; min-height: var(--tap-inline); text-decoration: underline; }
+footer a:hover { color: var(--ink); }
+.foot-site > *, .foot-brand > *, .foot-contact > * { white-space: nowrap; }   /* each item wraps as a whole */
+.foot-site em { font-style: italic; }
+.foot-tag { font: 700 var(--fs-label) var(--mono); color: var(--blue); letter-spacing: .04em; }
+@media (min-width: 600px) {
+  .foot-lower { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1rem; }
+}
+@media (max-width: 599px) {
+  .foot-site { flex-direction: column; }   /* the tagline above the version, so no line runs to the screen edges */
+}
 
 @media (max-width: 899px) {
   .pkgs table, .pkgs tbody, .pkgs tr, .pkgs td { display: block; min-width: 0; width: auto !important; }
@@ -210,7 +250,7 @@ a.zoom { display: block; }
 @media (prefers-reduced-motion: no-preference) { .btn { transition: filter .15s; } .btn:hover { filter: brightness(1.06); } }
 
 /* Multi-page additions */
-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+nav a[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
 .page-head { padding-block: var(--section-pad) 0.5rem; }
 .page-head h1 { font-size: var(--fs-h1); max-width: 14em; font-weight: 700; letter-spacing: -.01em; }
 .page-head .lede { margin-top: 0.875rem; font-size: var(--fs-lede); line-height: 1.5; color: var(--muted); max-width: var(--measure); }

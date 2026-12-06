@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 #
 # test_website.py
-# 2026-10-30
-# Version: v1.2.0
+# 2026-12-03
+# Version: v1.3.0
 #
 # PURPOSE:
 # Tests for the website build (website/build.py): every menu page is built
 # with the shared header, the links between pages and to their pictures
 # exist, the download links name the release asked for, and the addresses
-# of the old single-page site still lead somewhere.
+# of the old single-page site still lead somewhere. Also the ILHS website
+# baseline: the shared header and footer, self-hosted fonts and no
+# third-party requests, security.txt, and version.json.
 
 import importlib.util
+import json
 import re
 import tempfile
 import unittest
@@ -31,7 +34,7 @@ class WebsiteTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.site = Path(cls.tmp.name)
-        cls.problems = build.build(cls.site, "9.8.7", ADDED_BY_WORKFLOW)
+        cls.problems = build.build(cls.site, "9.8.7", ADDED_BY_WORKFLOW, "2026-11-22")
 
     @classmethod
     def tearDownClass(cls):
@@ -104,6 +107,39 @@ class WebsiteTests(unittest.TestCase):
                                                encoding="utf-8")
             with self.assertRaises(build.BuildError):
                 build.check_sizing()
+
+    def test_shared_header_and_footer(self):
+        for rel in ("index.html", "download/index.html", "404.html"):
+            text = self.page(rel)
+            self.assertIn('<a class="skip" href="#main">Skip to Content</a>', text)
+            self.assertIn('<main id="main">', text)
+            self.assertIn("<summary>Menu</summary>", text)     # phones: menu button, one header row
+            self.assertIn("Version 9.8.7, built ", text)
+            self.assertRegex(text, r"built \d{4}-\d{2}-\d{2} \d{2}:\d{2} [A-Z]{3,4}<")
+            self.assertIn('<strong class="foot-tag">FOSS For All</strong>', text)
+            self.assertIn("Copyright (c) 2026 ILHS Software, LLC", text)
+            self.assertIn('href="mailto:info@ilhs.app">info@ilhs.app</a>', text)
+            self.assertIn(">Source code on GitHub</a>", text)
+
+    def test_nothing_loads_from_a_third_party(self):
+        # fonts are self-hosted; links to other sites are plain links, never resources
+        for page in self.site.rglob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"<(?:link rel=\"(?:stylesheet|preload|icon)\"|script|img|iframe)[^>]*(?:href|src)=\"(?:https?:)?//",
+                                page.name)
+        css = (self.site / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertNotIn("googleapis", css)
+        self.assertNotRegex(css, r"url\((?:https?:)?//")
+        for font in re.findall(r'url\("(fonts/[^"]+)"\)', css):
+            self.assertTrue((self.site / "assets" / font).is_file(), font)
+
+    def test_security_txt_robots_and_version_file(self):
+        txt = self.page(".well-known/security.txt")
+        self.assertIn("Canonical: https://screencap.ilhs.app/.well-known/security.txt", txt)
+        self.assertRegex(txt, r"Expires: 20\d\d-\d\d-\d\dT")
+        self.assertIn("User-agent: *", self.page("robots.txt"))
+        self.assertEqual(json.loads(self.page("version.json")),
+                         {"version": "9.8.7", "released": "2026-11-22"})
 
     def test_bad_version_or_page_is_an_error(self):
         with self.assertRaises(build.BuildError):
