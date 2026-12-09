@@ -29,7 +29,7 @@ Collected for v1.39.0, planned for the end of January 2027.
 - Processing the same recording again within one second no longer fails on the backup folder's name.
 - Restoring an archive only ever writes a recording (.mp4, .mov, or .mkv) into the Recordings folder; an archive naming anything else is refused.
 - When recording cannot start (for example, FFmpeg lists no screen on a Mac), the main window comes back and Record works again; before, it stayed minimized until the app was restarted.
-- The message saying speech recognition is not installed now shows in the chosen language.
+- The messages saying speech recognition is not installed, or why recording could not start or stopped (for example, a Linux desktop using Wayland), now show in the chosen language.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)
 

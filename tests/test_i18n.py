@@ -28,7 +28,8 @@ import translations  # noqa: E402
 # The files whose text is wrapped in _() or N_()
 SOURCES = ("screencap_gui.pyw", "gui_recorder.py", "gui_archive.py", "gui_editor.py",
            "gui_bugreport.py", "gui_tools.py", "toolsetup.py", "presets.py",
-           "gui_help.py", "updates.py", "region.py", "transcribe.py")
+           "gui_help.py", "updates.py", "region.py", "transcribe.py",
+           "recorder.py")
 NAMES = re.compile(r"\{(\w*)\}")
 
 
