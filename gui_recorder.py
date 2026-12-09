@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_recorder.py
-# 2026-12-03
-# Version: v1.5.0
+# 2026-12-09
+# Version: v1.5.1
 #
 # PURPOSE:
 # The GUI side of the built-in recorder (recorder.py): the Record window
@@ -37,6 +37,14 @@ MODES = [("screen", N_("Whole screen")), ("window", N_("One window (click it aft
          ("area", N_("An area (draw it after Start)"))]
 START_DELAY_MS = 600     # lets the main window finish minimizing first
 DOT_ON, DOT_OFF = "#E53935", "#F8A5A3"   # the blinking red dot
+
+
+def error_text(exc):
+    """A recording error in the app's language (RecorderError knows its
+    English template; other errors come from the system as they are)."""
+    if isinstance(exc, recorder.RecorderError):
+        return exc.translated()
+    return str(exc)
 
 
 def platform_note():
@@ -360,7 +368,7 @@ class RecordingSession:
     def open(self):
         reason = recorder.unsupported_reason()
         if reason:
-            messagebox.showinfo(version.APP_NAME, reason, parent=self.app.root)
+            messagebox.showinfo(version.APP_NAME, _(reason), parent=self.app.root)
             return False
         if not self.app.ffmpeg:
             self.app.check_ffmpeg()
@@ -402,7 +410,7 @@ class RecordingSession:
         except (recorder.RecorderError, OSError) as exc:
             # Without this the main window stayed minimized and the app went on
             # thinking it was recording, so Record did nothing until a restart
-            self._fail(str(exc))
+            self._fail(error_text(exc))
             return
         self.bar = RecordingBar(app.root, self.stop, self.discard)
         recorder.hide_from_capture(self.bar.winfo_id())
@@ -413,7 +421,7 @@ class RecordingSession:
             self.rec.start()
             self.rec.set_ignore_window(self.bar.winfo_id(), self.bar.rect())
         except (recorder.RecorderError, OSError) as exc:
-            self._fail(str(exc))
+            self._fail(error_text(exc))
             return
         self.started = time.monotonic()
         self.job = self.app.root.after(200, self._tick)
@@ -423,7 +431,7 @@ class RecordingSession:
         try:
             state = rec.keep_going()
         except recorder.RecorderError as exc:
-            self._fail(str(exc))
+            self._fail(error_text(exc))
             return
         if state == "paused":
             self.bar.set_paused()
@@ -456,7 +464,7 @@ class RecordingSession:
             try:
                 result["path"] = self.rec.stop()
             except (recorder.RecorderError, OSError) as exc:
-                result["error"] = str(exc)
+                result["error"] = error_text(exc)
         worker = threading.Thread(target=work, daemon=True)
         worker.start()
         self._wait(worker, result)

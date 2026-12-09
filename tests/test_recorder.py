@@ -44,6 +44,26 @@ except ImportError:   # Python without Tcl/Tk
     tk = None
 
 
+class ErrorTextTests(unittest.TestCase):
+    def tearDown(self):
+        import i18n
+        i18n.set_language("en")
+
+    def test_errors_are_english_for_the_log_and_translated_for_the_window(self):
+        import i18n
+        exc = recorder.RecorderError(recorder.N_("FFmpeg could not be started: {error}"),
+                                     error="denied")
+        self.assertEqual(str(exc), "FFmpeg could not be started: denied")
+        i18n.set_language("de")
+        self.assertEqual(exc.translated(), "FFmpeg konnte nicht gestartet werden: denied")
+        self.assertEqual(str(exc), "FFmpeg could not be started: denied")
+
+    def test_a_message_without_values_keeps_its_braces(self):
+        exc = recorder.RecorderError("Odd {text}")
+        self.assertEqual(str(exc), "Odd {text}")
+        self.assertEqual(exc.translated(), "Odd {text}")
+
+
 class EventLogTests(unittest.TestCase):
     def feed(self, log, samples):
         for t, x, y, buttons, keys in samples:
