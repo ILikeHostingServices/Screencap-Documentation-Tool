@@ -1032,7 +1032,7 @@ class App:
                 cli += ["--redact-pattern", rx]
         if self.v_transcribe.get() and not self.v_dry.get():
             if not transcribe.find_python():
-                raise ValueError(transcribe.WHISPER_MISSING_HELP + "\n\n"
+                raise ValueError(_(transcribe.WHISPER_MISSING_HELP) + "\n\n"
                                  + _("Or untick Captions from narration."))
             cli += ["--transcribe", "--whisper-model", self.whisper_model()]
         if self.v_force.get():
