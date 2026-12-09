@@ -1,7 +1,7 @@
 /*
   site.css
-  2026-12-03
-  Version: v1.2.0
+  2026-12-09
+  Version: v1.3.0
 
   PURPOSE:
   The styles for every page of https://screencap.ilhs.app, built by
@@ -86,6 +86,11 @@ html {
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: var(--fs-body); line-height: 1.6; }
+/* The footer stays at the bottom of the window on short pages instead of
+   following the content up the screen: the page is at least as tall as the
+   window and the main content takes up the room that is left. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
 a { color: var(--blue); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .wrap { max-width: var(--wrap-max); margin: 0 auto; padding-inline: var(--gutter); }
