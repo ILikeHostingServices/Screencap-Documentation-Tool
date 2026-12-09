@@ -29,6 +29,8 @@ Collected for v1.39.0, planned for the end of January 2027.
 - Processing the same recording again within one second no longer fails on the backup folder's name.
 - Restoring an archive only ever writes a recording (.mp4, .mov, or .mkv) into the Recordings folder; an archive naming anything else is refused.
 - When recording cannot start (for example, FFmpeg lists no screen on a Mac), the main window comes back and Record works again; before, it stayed minimized until the app was restarted.
+- A click repeated several times is described properly in the first-draft caption (Click 3 times next to "Name", Right-click 2 times on "File"); before, a repeated right-click read as one.
+- A PowerPoint export that fails part-way no longer leaves a half-written .tmp file next to it, and captions typed with Windows line ends no longer show a stray character in PowerPoint.
 - The messages saying speech recognition is not installed, or why recording could not start or stopped (for example, a Linux desktop using Wayland), now show in the chosen language.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)
