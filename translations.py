@@ -945,6 +945,8 @@ CATALOGS['es'] = {
         "Usted tiene la versión {version}.",
     "{app} Help":
         "Ayuda de {app}",
+    "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
+        "El reconocimiento de voz (faster-whisper) no está instalado, así que la narración no se puede convertir en leyendas. Es una descarga opcional de unos 450 MB. Para añadirlo, pegue de nuevo el comando de instalación con -WithWhisper en Windows, o con SCREENCAP_WITH_WHISPER=1 en Linux y macOS (vea \"Captions From Narration\" en README.md).",
 }
 
 # French
@@ -1871,6 +1873,8 @@ CATALOGS['fr'] = {
         "Vous avez la version {version}.",
     "{app} Help":
         "Aide de {app}",
+    "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
+        "La reconnaissance vocale (faster-whisper) n'est pas installée : la narration ne peut donc pas devenir des légendes. C'est un téléchargement facultatif d'environ 450 Mo. Pour l'ajouter, collez à nouveau la commande d'installation avec -WithWhisper sous Windows, ou avec SCREENCAP_WITH_WHISPER=1 sous Linux et macOS (voir « Captions From Narration » dans README.md).",
 }
 
 # German
@@ -2797,6 +2801,8 @@ CATALOGS['de'] = {
         "Sie haben Version {version}.",
     "{app} Help":
         "{app}-Hilfe",
+    "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
+        "Die Spracherkennung (faster-whisper) ist nicht installiert, daher kann die Erzählung nicht in Beschriftungen umgewandelt werden. Sie ist ein optionaler Download von etwa 450 MB. Zum Hinzufügen fügen Sie den Installationsbefehl erneut ein, unter Windows mit -WithWhisper, unter Linux und macOS mit SCREENCAP_WITH_WHISPER=1 (siehe „Captions From Narration“ in README.md).",
 }
 
 # Portuguese (Brazil)
@@ -3723,4 +3729,6 @@ CATALOGS['pt_BR'] = {
         "Você tem a versão {version}.",
     "{app} Help":
         "Ajuda do {app}",
+    "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
+        "O reconhecimento de fala (faster-whisper) não está instalado, então a narração não pode virar legendas. É um download opcional de cerca de 450 MB. Para adicioná-lo, cole o comando de instalação de novo com -WithWhisper no Windows, ou com SCREENCAP_WITH_WHISPER=1 no Linux e no macOS (veja \"Captions From Narration\" no README.md).",
 }

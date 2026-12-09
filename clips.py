@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # clips.py
-# 2026-10-12
-# Version: v1.0.0
+# 2026-12-09
+# Version: v1.0.1
 #
 # PURPOSE:
 # Short animated GIF clips of single steps, for actions a still picture
@@ -161,9 +161,11 @@ def render_clips(out_dir, doc, ffmpeg, run, crop_of, redaction_boxes, blur_graph
         step["clip_key"] = key
         step["clip_file"] = f"{CLIP_DIR}/{name}"
         keep.add(name)
-    for step in doc["steps"] + doc.get("deleted_steps", []):
-        if not wanted(step) or (step in doc.get("deleted_steps", [])):
+    for step in doc["steps"]:
+        if not wanted(step):
             step.pop("clip_file", None)
+    for step in doc.get("deleted_steps", []):
+        step.pop("clip_file", None)
     if folder.is_dir():
         for f in folder.glob("*.gif"):
             if f.name not in keep:

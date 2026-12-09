@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # transcribe.py
-# 2026-10-17
-# Version: v1.2.2
+# 2026-12-09
+# Version: v1.2.3
 #
 # PURPOSE:
 # Turns spoken narration in a recording into first-draft captions. FFmpeg
@@ -24,6 +24,7 @@ from pathlib import Path
 
 import apppaths
 import stepdoc
+from i18n import N_
 
 # The worker ships with the program; whisper-env is made by the installer
 # next to the program (Python install) or, for the packaged app, may be
@@ -37,7 +38,7 @@ DEFAULT_MODEL = "base"
 MODELS = ("tiny", "base", "small", "medium", "tiny.en", "base.en", "small.en", "medium.en")
 EXIT_NOT_INSTALLED = 3
 
-WHISPER_MISSING_HELP = (
+WHISPER_MISSING_HELP = N_(
     "Speech recognition (faster-whisper) is not installed, so narration cannot be "
     "turned into captions. It is an optional download of about 450 MB. To add it, "
     "paste the install command again with -WithWhisper on Windows, or with "

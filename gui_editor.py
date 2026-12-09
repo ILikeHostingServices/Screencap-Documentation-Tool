@@ -1411,7 +1411,7 @@ class StepEditor(ttk.Frame):
         parent = self.winfo_toplevel()
         python = transcribe.find_python()
         if not python:
-            messagebox.showinfo(self.app.name, transcribe.WHISPER_MISSING_HELP, parent=parent)
+            messagebox.showinfo(self.app.name, _(transcribe.WHISPER_MISSING_HELP), parent=parent)
             return
         video = self.source_video()
         if video is None:
