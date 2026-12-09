@@ -947,6 +947,30 @@ CATALOGS['es'] = {
         "Ayuda de {app}",
     "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
         "El reconocimiento de voz (faster-whisper) no está instalado, así que la narración no se puede convertir en leyendas. Es una descarga opcional de unos 450 MB. Para añadirlo, pegue de nuevo el comando de instalación con -WithWhisper en Windows, o con SCREENCAP_WITH_WHISPER=1 en Linux y macOS (vea \"Captions From Narration\" en README.md).",
+    "Recording needs an X11 desktop session; this one uses Wayland, where other programs may not capture the screen. Log out and choose an \"on Xorg\" or \"X11\" session at the login screen, or record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) and put the file in the Recordings folder.":
+        "Grabar requiere una sesión de escritorio X11; esta usa Wayland, donde otros programas no pueden capturar la pantalla. Cierre la sesión y elija una sesión \"on Xorg\" o \"X11\" en la pantalla de inicio, o grabe con la grabadora de su escritorio (GNOME: Ctrl+Mayús+Alt+R) y ponga el archivo en la carpeta Grabaciones.",
+    "No X11 display was found (the DISPLAY variable is not set).":
+        "No se encontró ninguna pantalla X11 (la variable DISPLAY no está definida).",
+    "The X11 library (libX11) was not found.":
+        "No se encontró la biblioteca X11 (libX11).",
+    "The area to record is too small or off the screen.":
+        "El área que se va a grabar es demasiado pequeña o está fuera de la pantalla.",
+    "FFmpeg was not found.":
+        "No se encontró FFmpeg.",
+    "FFmpeg did not report when the recording started, so clicks cannot be placed in it. FFmpeg said:\n{output}":
+        "FFmpeg no indicó cuándo empezó la grabación, así que los clics no se pueden situar en ella. FFmpeg dijo:\n{output}",
+    "The parts of the recording could not be joined. FFmpeg said:\n{output}":
+        "No se pudieron unir las partes de la grabación. FFmpeg dijo:\n{output}",
+    "No screen to record was found (FFmpeg lists no \"Capture screen\" device).":
+        "No se encontró ninguna pantalla para grabar (FFmpeg no muestra ningún dispositivo \"Capture screen\").",
+    "FFmpeg could not be started: {error}":
+        "No se pudo iniciar FFmpeg: {error}",
+    "The recording stopped by itself. FFmpeg said:\n{output}":
+        "La grabación se detuvo sola. FFmpeg dijo:\n{output}",
+    "The recording could not be made. FFmpeg said:\n{output}":
+        "No se pudo hacer la grabación. FFmpeg dijo:\n{output}",
+    "FFmpeg could not be started again: {error}":
+        "No se pudo volver a iniciar FFmpeg: {error}",
 }
 
 # French
@@ -1875,6 +1899,30 @@ CATALOGS['fr'] = {
         "Aide de {app}",
     "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
         "La reconnaissance vocale (faster-whisper) n'est pas installée : la narration ne peut donc pas devenir des légendes. C'est un téléchargement facultatif d'environ 450 Mo. Pour l'ajouter, collez à nouveau la commande d'installation avec -WithWhisper sous Windows, ou avec SCREENCAP_WITH_WHISPER=1 sous Linux et macOS (voir « Captions From Narration » dans README.md).",
+    "Recording needs an X11 desktop session; this one uses Wayland, where other programs may not capture the screen. Log out and choose an \"on Xorg\" or \"X11\" session at the login screen, or record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) and put the file in the Recordings folder.":
+        "L'enregistrement nécessite une session de bureau X11 ; celle-ci utilise Wayland, où les autres programmes ne peuvent pas capturer l'écran. Déconnectez-vous et choisissez une session « on Xorg » ou « X11 » à l'écran de connexion, ou enregistrez avec l'enregistreur de votre bureau (GNOME : Ctrl+Maj+Alt+R) et placez le fichier dans le dossier Enregistrements.",
+    "No X11 display was found (the DISPLAY variable is not set).":
+        "Aucun affichage X11 n'a été trouvé (la variable DISPLAY n'est pas définie).",
+    "The X11 library (libX11) was not found.":
+        "La bibliothèque X11 (libX11) est introuvable.",
+    "The area to record is too small or off the screen.":
+        "La zone à enregistrer est trop petite ou en dehors de l'écran.",
+    "FFmpeg was not found.":
+        "FFmpeg est introuvable.",
+    "FFmpeg did not report when the recording started, so clicks cannot be placed in it. FFmpeg said:\n{output}":
+        "FFmpeg n'a pas indiqué quand l'enregistrement a commencé : les clics ne peuvent donc pas y être placés. FFmpeg a dit :\n{output}",
+    "The parts of the recording could not be joined. FFmpeg said:\n{output}":
+        "Les parties de l'enregistrement n'ont pas pu être assemblées. FFmpeg a dit :\n{output}",
+    "No screen to record was found (FFmpeg lists no \"Capture screen\" device).":
+        "Aucun écran à enregistrer n'a été trouvé (FFmpeg n'indique aucun périphérique « Capture screen »).",
+    "FFmpeg could not be started: {error}":
+        "FFmpeg n'a pas pu être lancé : {error}",
+    "The recording stopped by itself. FFmpeg said:\n{output}":
+        "L'enregistrement s'est arrêté tout seul. FFmpeg a dit :\n{output}",
+    "The recording could not be made. FFmpeg said:\n{output}":
+        "L'enregistrement n'a pas pu être réalisé. FFmpeg a dit :\n{output}",
+    "FFmpeg could not be started again: {error}":
+        "FFmpeg n'a pas pu être relancé : {error}",
 }
 
 # German
@@ -2803,6 +2851,30 @@ CATALOGS['de'] = {
         "{app}-Hilfe",
     "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
         "Die Spracherkennung (faster-whisper) ist nicht installiert, daher kann die Erzählung nicht in Beschriftungen umgewandelt werden. Sie ist ein optionaler Download von etwa 450 MB. Zum Hinzufügen fügen Sie den Installationsbefehl erneut ein, unter Windows mit -WithWhisper, unter Linux und macOS mit SCREENCAP_WITH_WHISPER=1 (siehe „Captions From Narration“ in README.md).",
+    "Recording needs an X11 desktop session; this one uses Wayland, where other programs may not capture the screen. Log out and choose an \"on Xorg\" or \"X11\" session at the login screen, or record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) and put the file in the Recordings folder.":
+        "Für die Aufnahme ist eine X11-Desktopsitzung nötig; diese verwendet Wayland, wo andere Programme den Bildschirm nicht aufnehmen dürfen. Melden Sie sich ab und wählen Sie auf dem Anmeldebildschirm eine Sitzung „on Xorg“ oder „X11“, oder nehmen Sie mit dem Rekorder Ihres Desktops auf (GNOME: Strg+Umschalt+Alt+R) und legen Sie die Datei in den Aufnahmeordner.",
+    "No X11 display was found (the DISPLAY variable is not set).":
+        "Es wurde keine X11-Anzeige gefunden (die Variable DISPLAY ist nicht gesetzt).",
+    "The X11 library (libX11) was not found.":
+        "Die X11-Bibliothek (libX11) wurde nicht gefunden.",
+    "The area to record is too small or off the screen.":
+        "Der aufzunehmende Bereich ist zu klein oder liegt außerhalb des Bildschirms.",
+    "FFmpeg was not found.":
+        "FFmpeg wurde nicht gefunden.",
+    "FFmpeg did not report when the recording started, so clicks cannot be placed in it. FFmpeg said:\n{output}":
+        "FFmpeg hat nicht gemeldet, wann die Aufnahme begann, daher können die Klicks nicht zugeordnet werden. FFmpeg meldete:\n{output}",
+    "The parts of the recording could not be joined. FFmpeg said:\n{output}":
+        "Die Teile der Aufnahme konnten nicht zusammengefügt werden. FFmpeg meldete:\n{output}",
+    "No screen to record was found (FFmpeg lists no \"Capture screen\" device).":
+        "Es wurde kein aufzunehmender Bildschirm gefunden (FFmpeg listet kein Gerät „Capture screen“).",
+    "FFmpeg could not be started: {error}":
+        "FFmpeg konnte nicht gestartet werden: {error}",
+    "The recording stopped by itself. FFmpeg said:\n{output}":
+        "Die Aufnahme hat von selbst aufgehört. FFmpeg meldete:\n{output}",
+    "The recording could not be made. FFmpeg said:\n{output}":
+        "Die Aufnahme konnte nicht erstellt werden. FFmpeg meldete:\n{output}",
+    "FFmpeg could not be started again: {error}":
+        "FFmpeg konnte nicht erneut gestartet werden: {error}",
 }
 
 # Portuguese (Brazil)
@@ -3731,4 +3803,28 @@ CATALOGS['pt_BR'] = {
         "Ajuda do {app}",
     "Speech recognition (faster-whisper) is not installed, so narration cannot be turned into captions. It is an optional download of about 450 MB. To add it, paste the install command again with -WithWhisper on Windows, or with SCREENCAP_WITH_WHISPER=1 on Linux and macOS (see \"Captions From Narration\" in README.md).":
         "O reconhecimento de fala (faster-whisper) não está instalado, então a narração não pode virar legendas. É um download opcional de cerca de 450 MB. Para adicioná-lo, cole o comando de instalação de novo com -WithWhisper no Windows, ou com SCREENCAP_WITH_WHISPER=1 no Linux e no macOS (veja \"Captions From Narration\" no README.md).",
+    "Recording needs an X11 desktop session; this one uses Wayland, where other programs may not capture the screen. Log out and choose an \"on Xorg\" or \"X11\" session at the login screen, or record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) and put the file in the Recordings folder.":
+        "Gravar requer uma sessão de desktop X11; esta usa Wayland, onde outros programas não podem capturar a tela. Saia da sessão e escolha uma sessão \"on Xorg\" ou \"X11\" na tela de login, ou grave com o gravador do seu desktop (GNOME: Ctrl+Shift+Alt+R) e coloque o arquivo na pasta Gravações.",
+    "No X11 display was found (the DISPLAY variable is not set).":
+        "Nenhuma tela X11 foi encontrada (a variável DISPLAY não está definida).",
+    "The X11 library (libX11) was not found.":
+        "A biblioteca X11 (libX11) não foi encontrada.",
+    "The area to record is too small or off the screen.":
+        "A área a gravar é pequena demais ou está fora da tela.",
+    "FFmpeg was not found.":
+        "O FFmpeg não foi encontrado.",
+    "FFmpeg did not report when the recording started, so clicks cannot be placed in it. FFmpeg said:\n{output}":
+        "O FFmpeg não informou quando a gravação começou, então os cliques não podem ser posicionados nela. O FFmpeg disse:\n{output}",
+    "The parts of the recording could not be joined. FFmpeg said:\n{output}":
+        "As partes da gravação não puderam ser unidas. O FFmpeg disse:\n{output}",
+    "No screen to record was found (FFmpeg lists no \"Capture screen\" device).":
+        "Nenhuma tela para gravar foi encontrada (o FFmpeg não lista nenhum dispositivo \"Capture screen\").",
+    "FFmpeg could not be started: {error}":
+        "Não foi possível iniciar o FFmpeg: {error}",
+    "The recording stopped by itself. FFmpeg said:\n{output}":
+        "A gravação parou sozinha. O FFmpeg disse:\n{output}",
+    "The recording could not be made. FFmpeg said:\n{output}":
+        "Não foi possível fazer a gravação. O FFmpeg disse:\n{output}",
+    "FFmpeg could not be started again: {error}":
+        "Não foi possível iniciar o FFmpeg de novo: {error}",
 }

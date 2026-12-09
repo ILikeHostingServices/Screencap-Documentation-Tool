@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # recorder.py
-# 2026-11-22
-# Version: v1.3.1
+# 2026-12-09
+# Version: v1.3.2
 #
 # PURPOSE:
 # The built-in screen recorder. FFmpeg records the screen (and, if chosen,
@@ -69,6 +69,8 @@ import threading
 import time
 from pathlib import Path
 
+from i18n import N_, _
+
 EVENTS_SUFFIX = ".events.json"
 EVENTS_FORMAT = 1
 FPS = 15
@@ -100,7 +102,17 @@ def keys_disabled_by_policy():
 
 
 class RecorderError(Exception):
-    """A problem worth showing to the user as-is."""
+    """A problem worth showing to the user as-is. The message is English
+    (for the log), marked with N_; values fill its {names}. translated()
+    gives it in the app's language."""
+
+    def __init__(self, message, **values):
+        self.template, self.values = message, values
+        super().__init__(message.format(**values) if values else message)
+
+    def translated(self):
+        text = _(self.template)
+        return text.format(**self.values) if self.values else text
 
 
 def load_library(name, soname):
@@ -130,15 +142,15 @@ def unsupported_reason():
     if plat == "linux":
         if os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland" or (
                 os.environ.get("WAYLAND_DISPLAY") and not os.environ.get("DISPLAY")):
-            return ("Recording needs an X11 desktop session; this one uses Wayland, "
-                    "where other programs may not capture the screen. Log out and "
-                    "choose an \"on Xorg\" or \"X11\" session at the login screen, or "
-                    "record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) "
-                    "and put the file in the Recordings folder.")
+            return N_("Recording needs an X11 desktop session; this one uses Wayland, "
+                      "where other programs may not capture the screen. Log out and "
+                      "choose an \"on Xorg\" or \"X11\" session at the login screen, or "
+                      "record with your desktop's own recorder (GNOME: Ctrl+Shift+Alt+R) "
+                      "and put the file in the Recordings folder.")
         if not os.environ.get("DISPLAY"):
-            return "No X11 display was found (the DISPLAY variable is not set)."
+            return N_("No X11 display was found (the DISPLAY variable is not set).")
         if load_library("X11", "libX11.so.6") is None:
-            return "The X11 library (libX11) was not found."
+            return N_("The X11 library (libX11) was not found.")
     return None
 
 
@@ -258,7 +270,7 @@ def fit_area(area, screen):
     x1, y1 = min(x + w, sx + sw), min(y + h, sy + sh)
     w, h = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
     if w < MIN_AREA or h < MIN_AREA:
-        raise RecorderError("The area to record is too small or off the screen.")
+        raise RecorderError(N_("The area to record is too small or off the screen."))
     return [x0, y0, w, h]
 
 
@@ -307,8 +319,8 @@ def command(ffmpeg, dest, encoder, microphone=None, display=None, screen_index=N
                 sounds.append(f"{len(sounds) + 1}:a:0")
     elif plat == "macos":
         if screen_index is None:
-            raise RecorderError("No screen to record was found (FFmpeg lists no "
-                                "\"Capture screen\" device).")
+            raise RecorderError(N_("No screen to record was found (FFmpeg lists no "
+                                   "\"Capture screen\" device)."))
         source = f"{screen_index}:{microphone}" if microphone else f"{screen_index}:none"
         cmd += clock + ["-f", "avfoundation", "-framerate", "30", "-capture_cursor", "1",
                         "-i", source]
@@ -505,6 +517,8 @@ class MacInput:
 
     def poll(self):
         ev = self.cg.CGEventCreate(None)
+        if not ev:      # CFRelease(NULL) would crash the app
+            raise RecorderError("The mouse position could not be read.")
         p = self.cg.CGEventGetLocation(ev)
         self.cf.CFRelease(ev)
         state = 1   # kCGEventSourceStateHIDSystemState
@@ -694,7 +708,7 @@ class X11RecordInput(X11Input):
         def on_data(_closure, data):
             try:
                 d = data.contents
-                if d.category == 0 and d.data_len >= 2:      # XRecordFromServer
+                if d.category == 0 and d.data_len >= 8:      # XRecordFromServer, 32 bytes
                     raw = ctypes.string_at(d.data, 32)
                     kind, detail = raw[0] & 0x7F, raw[1]
                     x = int.from_bytes(raw[20:22], sys.byteorder, signed=True)
@@ -900,7 +914,7 @@ class Recorder:
         if reason:
             raise RecorderError(reason)
         if not self.ffmpeg:
-            raise RecorderError("FFmpeg was not found.")
+            raise RecorderError(N_("FFmpeg was not found."))
         self.dest.parent.mkdir(parents=True, exist_ok=True)
         screen_index = None
         if platform_name() == "macos":
@@ -919,7 +933,7 @@ class Recorder:
             self._launch()
         except OSError as exc:
             self._finish(2)   # stop reading clicks and keys again
-            raise RecorderError(f"FFmpeg could not be started: {exc}") from exc
+            raise RecorderError(N_("FFmpeg could not be started: {error}"), error=exc) from exc
 
     def _full_screen(self):
         """The whole screen's rectangle, in the units of clicks."""
@@ -994,12 +1008,12 @@ class Recorder:
                                "end": self._capture_lost or now, "size": self._size})
             self.started_wall = None
             if not lost:
-                raise RecorderError("The recording stopped by itself. FFmpeg said:\n" +
-                                    self.error_text())
+                raise RecorderError(N_("The recording stopped by itself. FFmpeg said:\n{output}"),
+                                    output=self.error_text())
             self.part_path = self._next_part_path()
         elif not lost:
-            raise RecorderError("The recording stopped by itself. FFmpeg said:\n" +
-                                self.error_text())
+            raise RecorderError(N_("The recording stopped by itself. FFmpeg said:\n{output}"),
+                                output=self.error_text())
         else:
             _unlink(self.part_path if self.part_path != self.dest else None)
         if self.paused_since is None:
@@ -1011,7 +1025,8 @@ class Recorder:
             try:
                 self._launch()
             except OSError as exc:
-                raise RecorderError(f"FFmpeg could not be started again: {exc}") from exc
+                raise RecorderError(N_("FFmpeg could not be started again: {error}"),
+                                    error=exc) from exc
         return "paused"
 
     def set_ignore_window(self, window_id, rect=None):
@@ -1035,11 +1050,11 @@ class Recorder:
             _unlink(self.part_path)     # a try that never got past the secure desktop
         if not self.parts:
             if not self.dest.is_file() or self.dest.stat().st_size == 0:
-                raise RecorderError("The recording could not be made. FFmpeg said:\n" +
-                                    self.error_text())
-            raise RecorderError("FFmpeg did not report when the recording started, so "
-                                "clicks cannot be placed in it. FFmpeg said:\n" +
-                                self.error_text())
+                raise RecorderError(N_("The recording could not be made. FFmpeg said:\n{output}"),
+                                    output=self.error_text())
+            raise RecorderError(N_("FFmpeg did not report when the recording started, so "
+                                   "clicks cannot be placed in it. FFmpeg said:\n{output}"),
+                                output=self.error_text())
         # Parts of the same screen size become one video; a part after the
         # screen size changed starts a video of its own
         groups = []
@@ -1075,8 +1090,9 @@ class Recorder:
                     "-safe", "0", "-i", str(listing), "-c", "copy", "-f", "matroska", str(out)])
         _unlink(listing)
         if res.returncode != 0 or not out.is_file():
-            raise RecorderError("The parts of the recording could not be joined. FFmpeg "
-                                f"said:\n{(res.stderr or '').strip()[-500:]}")
+            raise RecorderError(N_("The parts of the recording could not be joined. "
+                                   "FFmpeg said:\n{output}"),
+                                output=(res.stderr or "").strip()[-500:])
         for p in group:
             _unlink(p["path"])
 
