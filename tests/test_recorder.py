@@ -277,6 +277,20 @@ def ocr_line(*words, y=100, h=20):
     return out
 
 
+class RepeatedClickWordingTests(unittest.TestCase):
+    def test_repeated_clicks_read_naturally(self):
+        click = {"type": "click", "button": "left", "x": 1, "y": 1}
+        self.assertEqual(actions.describe(dict(click, count=2), "Open"), 'Double-click "Open"')
+        self.assertEqual(actions.describe(dict(click, count=3), "Line"),
+                         'Click 3 times on "Line"')
+        self.assertEqual(actions.describe(dict(click, count=3, near="Name")),
+                         'Click 3 times next to "Name"')
+        self.assertEqual(actions.describe(dict(click, count=3)),
+                         "Click 3 times on the marked spot")
+        right = dict(click, button="right", count=2)
+        self.assertEqual(actions.describe(right, "File"), 'Right-click 2 times on "File"')
+
+
 class ActionTests(unittest.TestCase):
     def steps(self):
         return [{"time": 3.0, "still_from": 0.0, "still_to": 3.5, "caption": ""},

@@ -94,6 +94,23 @@ def validate_with_sdk(test, *paths):
     test.assertEqual(res.returncode, 0, res.stdout)
 
 
+class WriterEdgeTests(unittest.TestCase):
+    def test_windows_line_ends_make_clean_paragraphs(self):
+        xml = pptxwriter.paragraphs("one\r\ntwo", 12)
+        self.assertEqual(xml.count("<a:p>"), 2)
+        self.assertNotIn("\r", xml)
+
+    def test_a_failed_write_leaves_no_partial_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deck = pptxwriter.Deck()
+            deck.media["image1.png"] = Path(tmp) / "missing.png"
+            deck.add_slide([], ["image1.png"])
+            dest = Path(tmp) / "out.pptx"
+            with self.assertRaises(OSError):
+                deck.write(dest)
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), [])
+
+
 class PictureSizeTests(unittest.TestCase):
     @unittest.skipUnless(FFMPEG, "FFmpeg is not installed")
     def test_png_gif_and_jpeg_sizes(self):

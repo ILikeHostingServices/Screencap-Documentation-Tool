@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # actions.py
-# 2026-10-25
-# Version: v1.3.0
+# 2026-12-09
+# Version: v1.3.1
 #
 # PURPOSE:
 # Uses the clicks and keys noted by the built-in recorder (recorder.py) to
@@ -218,15 +218,18 @@ def safe_label(text, extra_patterns=()):
 def describe(event, label=None):
     kind = event["type"]
     if kind == "click":
-        verb = "Double-click" if event.get("count", 1) == 2 and event["button"] == "left" \
-            else VERBS.get(event["button"], "Click")
-        if event.get("count", 1) > 2:
-            verb = f"{verb} {event['count']} times on"
+        n = event.get("count", 1)
+        verb = VERBS.get(event["button"], "Click")
+        on = ""
+        if n == 2 and event["button"] == "left":
+            verb = "Double-click"
+        elif n >= 2:      # "Click 3 times on "Next"", "Right-click 2 times next to ..."
+            verb, on = f"{verb} {n} times", " on"
         if label:
-            return f'{verb} "{label}"'
+            return f'{verb}{on} "{label}"'
         if event.get("near"):
             return f'{verb} next to "{event["near"]}"'
-        return f"{verb} the marked spot"
+        return f"{verb}{on} the marked spot"
     if kind == "drag":
         return f'Drag "{label}" to where the arrow points' if label else \
             "Drag from the marked spot to where the arrow points"
