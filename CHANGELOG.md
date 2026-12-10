@@ -1,4 +1,4 @@
-CHANGELOG.md v1.57.0 (Last Rev: 2026-12-03)
+CHANGELOG.md v1.57.1 (Last Rev: 2026-12-10)
 
 # Changelog
 
@@ -20,7 +20,7 @@ Collected for v1.39.0, planned for the end of January 2027.
 - The update check, the update window, the About window, the Help window's buttons, and the descriptions of the built-in presets are translated too.
 
 **Fixed**
-- **Delete...** in the Archived Recordings window works again; it stopped with an error and deleted nothing (since v1.38.0). The message after a failed restore had the same problem.
+- **Delete...** in the Archived Recordings window works again; it stopped with an error and deleted nothing (since v1.38.0; also fixed early in v1.38.1). The message after a failed restore had the same problem.
 - Times on a 24-hour clock keep their leading zero (09:05, not 9:05).
 - Check marks in menus (View > System Theme, for example) no longer cover the start of the label on Windows at 125% display scaling and up.
 - On a small window, or in a language with longer words, the "Whole recording" switches, the picture tools, and the sidebar's buttons and links wrap onto more rows instead of being cut off or running into each other, and the window's smallest size fits what the language needs.
@@ -34,6 +34,14 @@ Collected for v1.39.0, planned for the end of January 2027.
 - A click repeated several times is described properly in the first-draft caption (Click 3 times next to "Name", Right-click 2 times on "File"); before, a repeated right-click read as one.
 - A PowerPoint export that fails part-way no longer leaves a half-written .tmp file next to it, and captions typed with Windows line ends no longer show a stray character in PowerPoint.
 - More messages now show in the chosen language: speech recognition not installed, why recording could not start or stopped (for example, a Linux desktop using Wayland), Pandoc, the PDF browser, VLC, or a font missing, and a logo, Word template, or screenshot that cannot be found.
+
+## v1.38.1 - Deleting archives works again (2026-12-10)
+
+A bug fix release: only fixes, no new features.
+
+**Fixed**
+- **Delete...** in the Archived Recordings window stopped with an error and deleted nothing. It now deletes the selected archives, and says so if one cannot be deleted (for example, when another program has it open).
+- When restoring an archive failed, the message saying so could not be shown.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)
 
