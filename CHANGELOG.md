@@ -20,6 +20,8 @@ Collected for v1.39.0, planned for the end of January 2027.
 - The update check, the update window, the About window, the Help window's buttons, and the descriptions of the built-in presets are translated too.
 
 **Fixed**
+- **Delete...** in the Archived Recordings window works again; it stopped with an error and deleted nothing (since v1.38.0). The message after a failed restore had the same problem.
+- Times on a 24-hour clock keep their leading zero (09:05, not 9:05).
 - Check marks in menus (View > System Theme, for example) no longer cover the start of the label on Windows at 125% display scaling and up.
 - On a small window, or in a language with longer words, the "Whole recording" switches, the picture tools, and the sidebar's buttons and links wrap onto more rows instead of being cut off or running into each other, and the window's smallest size fits what the language needs.
 - The Advanced Settings window no longer says the settings are lost unless saved as a preset: they are remembered.
