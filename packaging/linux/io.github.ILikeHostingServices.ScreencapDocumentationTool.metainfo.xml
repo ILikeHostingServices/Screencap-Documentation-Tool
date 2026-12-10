@@ -65,6 +65,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.38.1" date="2026-12-10">
+      <description>
+        <p>Bug fix: Delete in the Archived Recordings window works again, and a failed restore shows its message.</p>
+      </description>
+    </release>
     <release version="1.38.0" date="2026-11-22">
       <description>
         <p>Archive finished recordings to one .zip and restore them, record one window or an area instead of the whole screen, record the computer's sound, choose how dates and times are written, and use the app in Spanish, French, German, or Portuguese (Brazil).</p>
