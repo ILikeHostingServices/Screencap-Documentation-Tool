@@ -29,7 +29,7 @@ import translations  # noqa: E402
 SOURCES = ("screencap_gui.pyw", "gui_recorder.py", "gui_archive.py", "gui_editor.py",
            "gui_bugreport.py", "gui_tools.py", "toolsetup.py", "presets.py",
            "gui_help.py", "updates.py", "region.py", "transcribe.py",
-           "recorder.py")
+           "recorder.py", "export.py", "annotate.py", "player.py")
 NAMES = re.compile(r"\{(\w*)\}")
 
 
@@ -109,6 +109,25 @@ class TranslationTests(unittest.TestCase):
                 mock.patch.object(i18n, "_windows_ui_language", return_value=None), \
                 mock.patch.object(i18n, "_mac_language", return_value=None):
             self.assertEqual(i18n.system_language(), "en")
+
+
+class UserErrorTests(unittest.TestCase):
+    def tearDown(self):
+        i18n.set_language("en")
+
+    def test_export_errors_are_shown_in_the_chosen_language(self):
+        import export
+        with self.assertRaises(RuntimeError) as cm:
+            export.check_template("report.dotx")
+        self.assertIn("not found", str(cm.exception))
+        i18n.set_language("fr")
+        self.assertEqual(i18n.error_text(cm.exception),
+                         "Le modèle Word report.dotx est introuvable. Choisissez-le à "
+                         "nouveau dans Logo et modèle, ou retirez-le.")
+
+    def test_other_errors_are_shown_as_they_are(self):
+        i18n.set_language("de")
+        self.assertEqual(i18n.error_text(OSError("disk full")), "disk full")
 
 
 class InstallerTests(unittest.TestCase):

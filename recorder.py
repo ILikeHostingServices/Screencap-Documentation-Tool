@@ -69,7 +69,7 @@ import threading
 import time
 from pathlib import Path
 
-from i18n import N_, _
+from i18n import N_, UserError
 
 EVENTS_SUFFIX = ".events.json"
 EVENTS_FORMAT = 1
@@ -101,18 +101,8 @@ def keys_disabled_by_policy():
     return os.environ.get("SCREENCAP_NO_KEYS", "").strip().lower() in ("1", "true", "yes")
 
 
-class RecorderError(Exception):
-    """A problem worth showing to the user as-is. The message is English
-    (for the log), marked with N_; values fill its {names}. translated()
-    gives it in the app's language."""
-
-    def __init__(self, message, **values):
-        self.template, self.values = message, values
-        super().__init__(message.format(**values) if values else message)
-
-    def translated(self):
-        text = _(self.template)
-        return text.format(**self.values) if self.values else text
+class RecorderError(UserError):
+    """A problem worth showing to the user as-is (see i18n.UserError)."""
 
 
 def load_library(name, soname):

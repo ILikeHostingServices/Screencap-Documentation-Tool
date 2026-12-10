@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # annotate.py
-# 2026-12-03
-# Version: v1.2.0
+# 2026-12-10
+# Version: v1.2.1
 #
 # PURPOSE:
 # Annotations drawn on a screenshot in the step editor: arrows, numbered
@@ -29,6 +29,8 @@ import sys
 import threading
 from pathlib import Path
 
+from i18n import N_, UserError
+
 OVERLAY_DIR = "overlays"           # cached arrow/marker images, inside each output folder
 FILL = (0xE5, 0x39, 0x35)          # red, the same as the "what changed" box
 OUTLINE = (0xFF, 0xFF, 0xFF)       # white edge, so red shows on red or dark screens
@@ -36,7 +38,7 @@ TEXT_COLOR = "white"
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
-FONT_MISSING_HELP = (
+FONT_MISSING_HELP = N_(
     "No font was found for annotation text and numbers. Install DejaVu Sans "
     "(Linux: sudo apt install fonts-dejavu-core), or set SCREENCAP_FONT to the "
     "path of a .ttf font file.")
@@ -426,7 +428,7 @@ def filters(step, width, height, work_dir, font=None):
     if any(a["kind"] in ("number", "text") for a in anns):
         font = font or find_font()
         if not font:
-            raise RuntimeError(FONT_MISSING_HELP)
+            raise UserError(FONT_MISSING_HELP)
         texts = text_filters(anns, width, font)
     return image, texts
 

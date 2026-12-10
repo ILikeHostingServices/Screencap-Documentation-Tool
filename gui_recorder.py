@@ -27,7 +27,7 @@ from tkinter import messagebox, ttk
 
 import recorder
 import version
-from i18n import N_, _
+from i18n import N_, _, error_text
 
 NO_MIC = N_("No microphone")   # saved as is; shown translated
 KEYS_KEY, PROCESS_KEY, MIC_KEY = "record_keys", "record_process", "record_microphone"
@@ -37,14 +37,6 @@ MODES = [("screen", N_("Whole screen")), ("window", N_("One window (click it aft
          ("area", N_("An area (draw it after Start)"))]
 START_DELAY_MS = 600     # lets the main window finish minimizing first
 DOT_ON, DOT_OFF = "#E53935", "#F8A5A3"   # the blinking red dot
-
-
-def error_text(exc):
-    """A recording error in the app's language (RecorderError knows its
-    English template; other errors come from the system as they are)."""
-    if isinstance(exc, recorder.RecorderError):
-        return exc.translated()
-    return str(exc)
 
 
 def platform_note():
