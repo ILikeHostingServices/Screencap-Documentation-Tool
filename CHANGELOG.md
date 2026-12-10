@@ -1,8 +1,16 @@
-CHANGELOG.md v1.56.0 (Last Rev: 2026-11-22)
+CHANGELOG.md v1.56.1 (Last Rev: 2026-12-10)
 
 # Changelog
 
 Every release of ScreenCap Docs (called Screencap Documentation Tool until v1.35.0), newest first. Each version is a git tag (Major.Minor.Patch), and the same notes appear on the GitHub Releases page.
+
+## v1.38.1 - Deleting archives works again (2026-12-10)
+
+A bug fix release: only fixes, no new features.
+
+**Fixed**
+- **Delete...** in the Archived Recordings window stopped with an error and deleted nothing. It now deletes the selected archives, and says so if one cannot be deleted (for example, when another program has it open).
+- When restoring an archive failed, the message saying so could not be shown.
 
 ## v1.38.0 - Archives, recording one window or an area, and five languages (2026-11-22)
 
