@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # export.py
-# 2026-11-11
-# Version: v1.6.0
+# 2026-12-10
+# Version: v1.6.1
 #
 # PURPOSE:
 # Turns a recording's saved steps into a finished document: a single
@@ -25,14 +25,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
-
 import logging
+from pathlib import Path
 
 import clips
 import pptxwriter
 import region
 import stepdoc
+from i18n import N_, UserError
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 EXPORT_DIR = "export"
@@ -43,12 +43,12 @@ LOGO_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
 LOGO_HEIGHT = 56          # px in HTML and PDF
 LOGO_WORD_WIDTH = "1.6in"
 
-PANDOC_MISSING_HELP = (
+PANDOC_MISSING_HELP = N_(
     "Pandoc was not found, so Word export is unavailable. Install it with:\n"
     "  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n"
     "  Linux:       sudo apt install pandoc\n"
     "  macOS:       brew install pandoc")
-BROWSER_MISSING_HELP = (
+BROWSER_MISSING_HELP = N_(
     "No Microsoft Edge, Google Chrome, or Chromium was found, so PDF export is "
     "unavailable. Windows 11 includes Edge; on Linux install Chromium, or open "
     "the HTML export in any browser and print it to PDF.")
@@ -121,8 +121,8 @@ def image_path(out_dir, step, unredacted):
     folder = Path(out_dir) / stepdoc.UNREDACTED_DIR if unredacted else Path(out_dir)
     path = folder / step["file"]
     if not path.is_file():
-        raise RuntimeError(f"Screenshot {path.name} is missing. Save the steps in the "
-                           "Steps tab (or reprocess) and export again.")
+        raise UserError(N_("Screenshot {name} is missing. Save the steps in the Steps "
+                           "tab (or reprocess) and export again."), name=path.name)
     return path
 
 
@@ -133,10 +133,11 @@ def check_logo(logo):
         return None
     logo = Path(logo)
     if not logo.is_file():
-        raise RuntimeError(f"The logo {logo} was not found. Choose it again under "
-                           "Logo and Template, or clear it.")
+        raise UserError(N_("The logo {path} was not found. Choose it again under Logo "
+                           "and Template, or clear it."), path=logo)
     if logo.suffix.lower() not in LOGO_TYPES:
-        raise RuntimeError(f"The logo must be a PNG, JPG, GIF, or SVG picture, not {logo.name}.")
+        raise UserError(N_("The logo must be a PNG, JPG, GIF, or SVG picture, not {name}."),
+                        name=logo.name)
     return logo
 
 
@@ -145,10 +146,11 @@ def check_template(template):
         return None
     template = Path(template)
     if not template.is_file():
-        raise RuntimeError(f"The Word template {template} was not found. Choose it again "
-                           "under Logo and Template, or clear it.")
+        raise UserError(N_("The Word template {path} was not found. Choose it again under "
+                           "Logo and Template, or clear it."), path=template)
     if template.suffix.lower() != ".docx":
-        raise RuntimeError(f"The Word template must be a .docx file, not {template.name}.")
+        raise UserError(N_("The Word template must be a .docx file, not {name}."),
+                        name=template.name)
     return template
 
 
@@ -157,7 +159,7 @@ def create_template(dest, pandoc=None):
     the styles, add a logo to the page header) and then use for exports."""
     pandoc = pandoc or find_pandoc()
     if not pandoc:
-        raise RuntimeError(PANDOC_MISSING_HELP)
+        raise UserError(PANDOC_MISSING_HELP)
     dest = Path(dest)
     with tempfile.TemporaryDirectory(prefix="screencap_template_") as tmp:
         tmp_file = Path(tmp) / "template.docx"
@@ -329,8 +331,9 @@ def export(out_dir, doc, fmt, unredacted=False, pandoc=None, browser=None, logo=
     logo = check_logo(logo)
     template = check_template(template) if fmt == "docx" else None
     if unredacted and not (out_dir / stepdoc.UNREDACTED_DIR).is_dir():
-        raise RuntimeError("There are no unblurred screenshots for this recording "
-                           "(blurring is off, so the normal export already shows everything).")
+        raise UserError(N_("There are no unblurred screenshots for this recording "
+                           "(blurring is off, so the normal export already shows "
+                           "everything)."))
     dest_dir = out_dir / EXPORT_DIR
     dest_dir.mkdir(exist_ok=True)
     stem = safe_name(metadata(doc)["title"]) + ("-UNREDACTED" if unredacted else "")
@@ -341,7 +344,7 @@ def export(out_dir, doc, fmt, unredacted=False, pandoc=None, browser=None, logo=
     elif fmt == "docx":
         pandoc = pandoc or find_pandoc()
         if not pandoc:
-            raise RuntimeError(PANDOC_MISSING_HELP)
+            raise UserError(PANDOC_MISSING_HELP)
         with tempfile.TemporaryDirectory(prefix="screencap_export_") as tmp:
             md = Path(tmp) / "steps.md"
             md.write_text(build_markdown(out_dir, doc, unredacted, logo=logo), encoding="utf-8")
@@ -356,7 +359,7 @@ def export(out_dir, doc, fmt, unredacted=False, pandoc=None, browser=None, logo=
     elif fmt == "pdf":
         browser = browser or find_browser()
         if not browser:
-            raise RuntimeError(BROWSER_MISSING_HELP)
+            raise UserError(BROWSER_MISSING_HELP)
         with tempfile.TemporaryDirectory(prefix="screencap_export_") as tmp:
             page = Path(tmp) / "steps.html"
             page.write_text(build_html(out_dir, doc, unredacted, logo=logo), encoding="utf-8")
@@ -372,7 +375,7 @@ def export(out_dir, doc, fmt, unredacted=False, pandoc=None, browser=None, logo=
                 cmd.insert(1, "--no-sandbox")
             _run(cmd, "The browser", timeout=180)
             if not dest.is_file():
-                raise RuntimeError("The browser did not produce a PDF.")
+                raise UserError(N_("The browser did not produce a PDF."))
     else:
         raise ValueError(f"Unknown export format: {fmt}")
     return dest

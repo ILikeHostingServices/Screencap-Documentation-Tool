@@ -33,7 +33,7 @@ import export
 import player
 import redact
 import stepdoc
-from i18n import _
+from i18n import _, error_text
 import transcribe
 
 
@@ -729,7 +729,7 @@ class StepEditor(ttk.Frame):
             if "error" in result:
                 self.app.log_error(f"Export failed: {result['error']}")
                 messagebox.showerror(self.app.name,
-                                     _("Export failed:\n{error}").format(error=result["error"]),
+                                     _("Export failed:\n{error}").format(error=error_text(result["error"])),
                                      parent=parent)
                 return
             self.app.set_status(_("Exported {name}").format(name=result["path"].name))
@@ -832,7 +832,7 @@ class StepEditor(ttk.Frame):
         try:
             dest = export.create_template(path, pandoc=self.app.pandoc)
         except Exception as exc:
-            messagebox.showerror(self.app.name, str(exc), parent=win)
+            messagebox.showerror(self.app.name, error_text(exc), parent=win)
             return None
         self.v_template.set(str(dest))
         self.set_branding(TEMPLATE_KEY, dest)
@@ -1333,7 +1333,7 @@ class StepEditor(ttk.Frame):
         if "error" in result:
             self.app.log_error(f"Saving steps failed: {result['error']}")
             messagebox.showerror(self.app.name,
-                                 _("Saving failed:\n{error}").format(error=result["error"]),
+                                 _("Saving failed:\n{error}").format(error=error_text(result["error"])),
                                  parent=self.winfo_toplevel())
             return False
         if getattr(self, "edits", 0) != result["edits"]:
@@ -1385,7 +1385,7 @@ class StepEditor(ttk.Frame):
         if step is None:
             return
         if not self.app.vlc:
-            messagebox.showinfo(self.app.name, player.VLC_MISSING_HELP,
+            messagebox.showinfo(self.app.name, _(player.VLC_MISSING_HELP),
                                 parent=self.winfo_toplevel())
             return
         video = self.source_video()
