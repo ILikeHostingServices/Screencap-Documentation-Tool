@@ -743,6 +743,8 @@ CATALOGS['es'] = {
         "22.11.2026 (día.mes.año)",
     "< Prev":
         "< Anterior",
+    "Some archives were not deleted:":
+        "Algunos archivos no se eliminaron:",
 }
 
 # French
@@ -1467,6 +1469,8 @@ CATALOGS['fr'] = {
         "22.11.2026 (jour.mois.année)",
     "< Prev":
         "< Précédente",
+    "Some archives were not deleted:":
+        "Certaines archives n'ont pas été supprimées :",
 }
 
 # German
@@ -2191,6 +2195,8 @@ CATALOGS['de'] = {
         "22.11.2026 (Tag.Monat.Jahr)",
     "< Prev":
         "< Zurück",
+    "Some archives were not deleted:":
+        "Einige Archive wurden nicht gelöscht:",
 }
 
 # Portuguese (Brazil)
@@ -2915,4 +2921,6 @@ CATALOGS['pt_BR'] = {
         "22.11.2026 (dia.mês.ano)",
     "< Prev":
         "< Anterior",
+    "Some archives were not deleted:":
+        "Alguns arquivos não foram excluídos:",
 }

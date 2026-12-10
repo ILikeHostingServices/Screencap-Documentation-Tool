@@ -712,6 +712,18 @@ class GuiTests(unittest.TestCase):
         rows = {self.app.tree.item(i, "text"): self.app.tree.set(i, "status")
                 for i in self.app.tree.get_children()}
         self.assertEqual(rows, {"Keep.mp4": "Done", "Old.mp4": "Done"})
+
+        # archive it again, then delete the archive for good
+        rows = {self.app.tree.item(i, "text"): i for i in self.app.tree.get_children()}
+        self.app.tree.selection_set(rows["Old.mp4"])
+        self.pump()
+        gui_archive.archive_selected(self.app)
+        self.wait_for_worker()
+        win.load()
+        win.tree.selection_set(win.tree.get_children()[0])
+        win.delete()
+        self.assertEqual(win.tree.get_children(), ())
+        self.assertEqual(list(win.folder().glob("*.zip")), [])
         win.destroy()
         self.assertEqual(self.errors, [])
 
