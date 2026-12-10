@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_archive.py
-# 2026-11-11
-# Version: v1.2.0
+# 2026-12-10
+# Version: v1.2.1
 #
 # PURPOSE:
 # The GUI side of archive.py: File > Archive Selected Recordings (also on
@@ -223,18 +223,26 @@ class ArchiveWindow(tk.Toplevel):
         self.app.refresh_videos()
         self.app.set_status(_("Restored {n} recording(s).").format(n=len(restored)))
         if failed:
-            messagebox.showerror(self.version.APP_NAME, _("Some archives were not restored:")
-                                 + "\n\n" + "\n".join(failed), parent=self)
+            messagebox.showerror(version.APP_NAME, _("Some archives were not restored:")
+                                 + "\n\n" + "\n".join(failed),
+                                 parent=self if self.winfo_exists() else self.app.root)
 
     def delete(self):
         paths = self.selected()
         if not paths:
             return
         if not messagebox.askyesno(
-                self.version.APP_NAME,
+                version.APP_NAME,
                 _("Delete {n} archive(s) for good?\n\nThe recordings, screenshots, and captions "
                   "in them cannot be brought back.").format(n=len(paths)), icon="warning", parent=self):
             return
+        failed = []
         for p in paths:
-            p.unlink(missing_ok=True)
+            try:
+                p.unlink(missing_ok=True)
+            except OSError as exc:      # open in another program, or no permission
+                failed.append(f"{p.name}: {exc}")
         self.load()
+        if failed:
+            messagebox.showerror(version.APP_NAME, _("Some archives were not deleted:")
+                                 + "\n\n" + "\n".join(failed), parent=self)

@@ -39,6 +39,13 @@ class RegionTests(unittest.TestCase):
         self.assertEqual(region.format_datetime(WHEN), "2026-11-22 2:05 PM")
         self.assertEqual(region.format_datetime(WHEN, seconds=True), "2026-11-22 2:05:09 PM")
 
+    def test_morning_hours_keep_their_zero_only_on_a_24_hour_clock(self):
+        morning = time.struct_time((2026, 11, 22, 9, 5, 0, 6, 326, 0))
+        region.configure("iso", "24")
+        self.assertEqual(region.format_datetime(morning), "2026-11-22 09:05")
+        region.configure("iso", "12")
+        self.assertEqual(region.format_datetime(morning), "2026-11-22 9:05 AM")
+
     def test_windows_pictures_become_strftime_patterns(self):
         self.assertEqual(region.windows_to_strftime("M/d/yyyy"), "%m/%d/%Y")
         self.assertEqual(region.windows_to_strftime("dd.MM.yyyy"), "%d.%m.%Y")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # region.py
-# 2026-11-11
-# Version: v1.0.0
+# 2026-12-10
+# Version: v1.0.1
 #
 # PURPOSE:
 # How dates and times are written in what the app shows and makes: the
@@ -173,7 +173,10 @@ def format_date(t=None):
 def format_datetime(t=None, seconds=False):
     """Date and time in the chosen formats."""
     st = time.localtime(t) if t is None or isinstance(t, (int, float)) else t
-    return _strip_hour_zero(time.strftime(f"{date_pattern()} {time_pattern(seconds)}", st))
+    clock = time_pattern(seconds)
+    text = time.strftime(f"{date_pattern()} {clock}", st)
+    # 2:05 PM, but 09:05 on a 24-hour clock (that one keeps its zero)
+    return _strip_hour_zero(text) if "%I" in clock else text
 
 
 def format_stored(text, seconds=False):
