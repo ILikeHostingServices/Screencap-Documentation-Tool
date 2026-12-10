@@ -971,6 +971,28 @@ CATALOGS['es'] = {
         "No se pudo hacer la grabación. FFmpeg dijo:\n{output}",
     "FFmpeg could not be started again: {error}":
         "No se pudo volver a iniciar FFmpeg: {error}",
+    "Pandoc was not found, so Word export is unavailable. Install it with:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc":
+        "No se encontró Pandoc, así que la exportación a Word no está disponible. Instálelo con:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc",
+    "No Microsoft Edge, Google Chrome, or Chromium was found, so PDF export is unavailable. Windows 11 includes Edge; on Linux install Chromium, or open the HTML export in any browser and print it to PDF.":
+        "No se encontró Microsoft Edge, Google Chrome ni Chromium, así que la exportación a PDF no está disponible. Windows 11 incluye Edge; en Linux instale Chromium, o abra la exportación HTML en cualquier navegador e imprímala en PDF.",
+    "Screenshot {name} is missing. Save the steps in the Steps tab (or reprocess) and export again.":
+        "Falta la captura {name}. Guarde los pasos en la pestaña Pasos (o vuelva a procesar) y exporte de nuevo.",
+    "The logo {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "No se encontró el logotipo {path}. Vuelva a elegirlo en Logotipo y plantilla, o quítelo.",
+    "The logo must be a PNG, JPG, GIF, or SVG picture, not {name}.":
+        "El logotipo debe ser una imagen PNG, JPG, GIF o SVG, no {name}.",
+    "The Word template {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "No se encontró la plantilla de Word {path}. Vuelva a elegirla en Logotipo y plantilla, o quítela.",
+    "The Word template must be a .docx file, not {name}.":
+        "La plantilla de Word debe ser un archivo .docx, no {name}.",
+    "There are no unblurred screenshots for this recording (blurring is off, so the normal export already shows everything).":
+        "No hay capturas sin difuminar para esta grabación (el difuminado está desactivado, así que la exportación normal ya lo muestra todo).",
+    "The browser did not produce a PDF.":
+        "El navegador no generó ningún PDF.",
+    "No font was found for annotation text and numbers. Install DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), or set SCREENCAP_FONT to the path of a .ttf font file.":
+        "No se encontró ninguna fuente para el texto y los números de las anotaciones. Instale DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), o defina SCREENCAP_FONT con la ruta de un archivo de fuente .ttf.",
+    "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
+        "No se encontró el reproductor VLC. Instálelo desde https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
 }
 
 # French
@@ -1923,6 +1945,28 @@ CATALOGS['fr'] = {
         "L'enregistrement n'a pas pu être réalisé. FFmpeg a dit :\n{output}",
     "FFmpeg could not be started again: {error}":
         "FFmpeg n'a pas pu être relancé : {error}",
+    "Pandoc was not found, so Word export is unavailable. Install it with:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc":
+        "Pandoc est introuvable : l'exportation Word n'est donc pas disponible. Installez-le avec :\n  Windows 11 :  winget install --id JohnMacFarlane.Pandoc -e\n  Linux :       sudo apt install pandoc\n  macOS :       brew install pandoc",
+    "No Microsoft Edge, Google Chrome, or Chromium was found, so PDF export is unavailable. Windows 11 includes Edge; on Linux install Chromium, or open the HTML export in any browser and print it to PDF.":
+        "Ni Microsoft Edge, ni Google Chrome, ni Chromium n'a été trouvé : l'exportation PDF n'est donc pas disponible. Windows 11 inclut Edge ; sous Linux, installez Chromium, ou ouvrez l'exportation HTML dans un navigateur et imprimez-la en PDF.",
+    "Screenshot {name} is missing. Save the steps in the Steps tab (or reprocess) and export again.":
+        "La capture {name} est manquante. Enregistrez les étapes dans l'onglet Étapes (ou retraitez) et exportez à nouveau.",
+    "The logo {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "Le logo {path} est introuvable. Choisissez-le à nouveau dans Logo et modèle, ou retirez-le.",
+    "The logo must be a PNG, JPG, GIF, or SVG picture, not {name}.":
+        "Le logo doit être une image PNG, JPG, GIF ou SVG, pas {name}.",
+    "The Word template {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "Le modèle Word {path} est introuvable. Choisissez-le à nouveau dans Logo et modèle, ou retirez-le.",
+    "The Word template must be a .docx file, not {name}.":
+        "Le modèle Word doit être un fichier .docx, pas {name}.",
+    "There are no unblurred screenshots for this recording (blurring is off, so the normal export already shows everything).":
+        "Il n'y a pas de captures non floutées pour cet enregistrement (le floutage est désactivé : l'exportation normale montre déjà tout).",
+    "The browser did not produce a PDF.":
+        "Le navigateur n'a pas produit de PDF.",
+    "No font was found for annotation text and numbers. Install DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), or set SCREENCAP_FONT to the path of a .ttf font file.":
+        "Aucune police n'a été trouvée pour le texte et les numéros des annotations. Installez DejaVu Sans (Linux : sudo apt install fonts-dejavu-core), ou définissez SCREENCAP_FONT sur le chemin d'un fichier de police .ttf.",
+    "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
+        "Le lecteur VLC est introuvable. Installez-le depuis https://www.videolan.org/ (Windows : winget install --id VideoLAN.VLC -e).",
 }
 
 # German
@@ -2875,6 +2919,28 @@ CATALOGS['de'] = {
         "Die Aufnahme konnte nicht erstellt werden. FFmpeg meldete:\n{output}",
     "FFmpeg could not be started again: {error}":
         "FFmpeg konnte nicht erneut gestartet werden: {error}",
+    "Pandoc was not found, so Word export is unavailable. Install it with:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc":
+        "Pandoc wurde nicht gefunden, daher ist der Word-Export nicht verfügbar. Installieren Sie es mit:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc",
+    "No Microsoft Edge, Google Chrome, or Chromium was found, so PDF export is unavailable. Windows 11 includes Edge; on Linux install Chromium, or open the HTML export in any browser and print it to PDF.":
+        "Weder Microsoft Edge noch Google Chrome noch Chromium wurde gefunden, daher ist der PDF-Export nicht verfügbar. Windows 11 enthält Edge; unter Linux installieren Sie Chromium, oder öffnen Sie den HTML-Export in einem Browser und drucken Sie ihn als PDF.",
+    "Screenshot {name} is missing. Save the steps in the Steps tab (or reprocess) and export again.":
+        "Der Screenshot {name} fehlt. Speichern Sie die Schritte im Tab Schritte (oder verarbeiten Sie neu) und exportieren Sie erneut.",
+    "The logo {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "Das Logo {path} wurde nicht gefunden. Wählen Sie es unter Logo und Vorlage erneut aus, oder entfernen Sie es.",
+    "The logo must be a PNG, JPG, GIF, or SVG picture, not {name}.":
+        "Das Logo muss ein PNG-, JPG-, GIF- oder SVG-Bild sein, nicht {name}.",
+    "The Word template {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "Die Word-Vorlage {path} wurde nicht gefunden. Wählen Sie sie unter Logo und Vorlage erneut aus, oder entfernen Sie sie.",
+    "The Word template must be a .docx file, not {name}.":
+        "Die Word-Vorlage muss eine .docx-Datei sein, nicht {name}.",
+    "There are no unblurred screenshots for this recording (blurring is off, so the normal export already shows everything).":
+        "Für diese Aufnahme gibt es keine unverschwommenen Screenshots (das Weichzeichnen ist aus, der normale Export zeigt also bereits alles).",
+    "The browser did not produce a PDF.":
+        "Der Browser hat kein PDF erstellt.",
+    "No font was found for annotation text and numbers. Install DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), or set SCREENCAP_FONT to the path of a .ttf font file.":
+        "Für Text und Nummern der Anmerkungen wurde keine Schriftart gefunden. Installieren Sie DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), oder setzen Sie SCREENCAP_FONT auf den Pfad einer .ttf-Schriftdatei.",
+    "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
+        "Der VLC Media Player wurde nicht gefunden. Installieren Sie ihn von https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
 }
 
 # Portuguese (Brazil)
@@ -3827,4 +3893,26 @@ CATALOGS['pt_BR'] = {
         "Não foi possível fazer a gravação. O FFmpeg disse:\n{output}",
     "FFmpeg could not be started again: {error}":
         "Não foi possível iniciar o FFmpeg de novo: {error}",
+    "Pandoc was not found, so Word export is unavailable. Install it with:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc":
+        "O Pandoc não foi encontrado, então a exportação para Word não está disponível. Instale-o com:\n  Windows 11:  winget install --id JohnMacFarlane.Pandoc -e\n  Linux:       sudo apt install pandoc\n  macOS:       brew install pandoc",
+    "No Microsoft Edge, Google Chrome, or Chromium was found, so PDF export is unavailable. Windows 11 includes Edge; on Linux install Chromium, or open the HTML export in any browser and print it to PDF.":
+        "Nenhum Microsoft Edge, Google Chrome ou Chromium foi encontrado, então a exportação para PDF não está disponível. O Windows 11 inclui o Edge; no Linux instale o Chromium, ou abra a exportação HTML em qualquer navegador e imprima em PDF.",
+    "Screenshot {name} is missing. Save the steps in the Steps tab (or reprocess) and export again.":
+        "A captura {name} está faltando. Salve as etapas na aba Etapas (ou processe de novo) e exporte novamente.",
+    "The logo {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "O logotipo {path} não foi encontrado. Escolha-o de novo em Logotipo e modelo, ou remova-o.",
+    "The logo must be a PNG, JPG, GIF, or SVG picture, not {name}.":
+        "O logotipo deve ser uma imagem PNG, JPG, GIF ou SVG, não {name}.",
+    "The Word template {path} was not found. Choose it again under Logo and Template, or clear it.":
+        "O modelo do Word {path} não foi encontrado. Escolha-o de novo em Logotipo e modelo, ou remova-o.",
+    "The Word template must be a .docx file, not {name}.":
+        "O modelo do Word deve ser um arquivo .docx, não {name}.",
+    "There are no unblurred screenshots for this recording (blurring is off, so the normal export already shows everything).":
+        "Não há capturas sem desfoque para esta gravação (o desfoque está desligado, então a exportação normal já mostra tudo).",
+    "The browser did not produce a PDF.":
+        "O navegador não gerou um PDF.",
+    "No font was found for annotation text and numbers. Install DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), or set SCREENCAP_FONT to the path of a .ttf font file.":
+        "Nenhuma fonte foi encontrada para o texto e os números das anotações. Instale a DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), ou defina SCREENCAP_FONT com o caminho de um arquivo de fonte .ttf.",
+    "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
+        "O VLC media player não foi encontrado. Instale-o em https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
 }

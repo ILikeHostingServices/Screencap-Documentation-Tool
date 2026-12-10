@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 #
 # i18n.py
-# 2026-11-11
-# Version: v1.0.0
+# 2026-12-10
+# Version: v1.1.0
 #
 # PURPOSE:
 # The language of the app's windows: English, Spanish, French, German, or
 # Portuguese (Brazil). The system's own language is used unless one is
-# chosen in View > Language (it applies the next time the app starts).
+# chosen in View > Language (the app offers to restart in it).
 # Text that is not translated yet stays in English.
 #
 # In the code, user-facing text is wrapped in _(): _("Process All"), or
@@ -115,6 +115,27 @@ def gettext(text):
 
 
 _ = gettext
+
+
+class UserError(RuntimeError):
+    """A problem worth showing to the user as-is. The message is English
+    (for logs and the command line), marked with N_; values fill its
+    {names}. translated() gives it in the app's language; error_text()
+    does that for any exception."""
+
+    def __init__(self, message, **values):
+        self.template, self.values = message, values
+        super().__init__(message.format(**values) if values else message)
+
+    def translated(self):
+        text = gettext(self.template)
+        return text.format(**self.values) if self.values else text
+
+
+def error_text(exc):
+    """An exception's message for a window: translated when it is a
+    UserError, otherwise as the system or program gave it."""
+    return exc.translated() if isinstance(exc, UserError) else str(exc)
 
 
 def N_(text):
