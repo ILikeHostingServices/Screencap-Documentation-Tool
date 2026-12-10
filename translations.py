@@ -993,6 +993,8 @@ CATALOGS['es'] = {
         "No se encontró ninguna fuente para el texto y los números de las anotaciones. Instale DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), o defina SCREENCAP_FONT con la ruta de un archivo de fuente .ttf.",
     "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
         "No se encontró el reproductor VLC. Instálelo desde https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
+    "Some archives were not deleted:":
+        "Algunos archivos no se eliminaron:",
 }
 
 # French
@@ -1967,6 +1969,8 @@ CATALOGS['fr'] = {
         "Aucune police n'a été trouvée pour le texte et les numéros des annotations. Installez DejaVu Sans (Linux : sudo apt install fonts-dejavu-core), ou définissez SCREENCAP_FONT sur le chemin d'un fichier de police .ttf.",
     "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
         "Le lecteur VLC est introuvable. Installez-le depuis https://www.videolan.org/ (Windows : winget install --id VideoLAN.VLC -e).",
+    "Some archives were not deleted:":
+        "Certaines archives n'ont pas été supprimées :",
 }
 
 # German
@@ -2941,6 +2945,8 @@ CATALOGS['de'] = {
         "Für Text und Nummern der Anmerkungen wurde keine Schriftart gefunden. Installieren Sie DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), oder setzen Sie SCREENCAP_FONT auf den Pfad einer .ttf-Schriftdatei.",
     "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
         "Der VLC Media Player wurde nicht gefunden. Installieren Sie ihn von https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
+    "Some archives were not deleted:":
+        "Einige Archive wurden nicht gelöscht:",
 }
 
 # Portuguese (Brazil)
@@ -3915,4 +3921,6 @@ CATALOGS['pt_BR'] = {
         "Nenhuma fonte foi encontrada para o texto e os números das anotações. Instale a DejaVu Sans (Linux: sudo apt install fonts-dejavu-core), ou defina SCREENCAP_FONT com o caminho de um arquivo de fonte .ttf.",
     "VLC media player was not found. Install it from https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).":
         "O VLC media player não foi encontrado. Instale-o em https://www.videolan.org/ (Windows: winget install --id VideoLAN.VLC -e).",
+    "Some archives were not deleted:":
+        "Alguns arquivos não foram excluídos:",
 }
