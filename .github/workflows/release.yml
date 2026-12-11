@@ -1,6 +1,6 @@
 # release.yml
-# 2026-11-04
-# Version: v1.10.0
+# 2026-12-11
+# Version: v1.11.0
 #
 # PURPOSE:
 # 1. Creates any annotated version tag listed in .github/releases/manifest.txt
@@ -11,7 +11,11 @@
 # 3. Builds the packaged Windows app for the newest release (when that
 #    version includes packaging/screencap.spec) and attaches the files,
 #    unless they are attached already (see build-windows.yml).
-# 4. Then publishes that release to winget (see winget.yml).
+# 4. Then publishes that release to winget (see winget.yml), only when the
+#    repository variable WINGET_SUBMIT is "true". It is left unset until the
+#    first winget pull request is approved: each new version pushed to a
+#    pull request still under review sends it back to the start of the
+#    moderators' review. Run Publish to winget by hand to submit anyway.
 # 5. Builds the Linux packages for the newest release (when that version
 #    includes packaging/linux/) and attaches them, unless they are
 #    attached already; then updates the AUR and the Snap Store when their
@@ -154,7 +158,8 @@ jobs:
   winget:
     name: Publish to winget
     needs: [publish, windows]
-    if: needs.publish.outputs.build_tag != ''
+    # Held until the first listing is approved (see step 4 above)
+    if: needs.publish.outputs.build_tag != '' && vars.WINGET_SUBMIT == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/winget.yml
