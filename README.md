@@ -1,4 +1,4 @@
-README.md v1.63.0 (Last Rev: 2026-12-03)
+README.md v1.63.1 (Last Rev: 2026-12-23)
 
 # ScreenCap Docs
 
@@ -159,7 +159,7 @@ Think of it like monitoring that alerts on state changes instead of polling on a
 | `.github/workflows/build-macos.yml` | Installs and tests the Homebrew formula on a real Mac for every pull request. |
 | `.github/workflows/package-repos.yml` | Builds the signed apt and dnf repositories from the newest releases, installs from them on Debian, Ubuntu, Fedora, Rocky Linux, and openSUSE, and publishes them on GitHub Pages. Run by each release. |
 | `.github/workflows/build-linux.yml` | Builds the Linux packages and tests each one on its distributions, attaches them to releases, and updates the AUR and the Snap Store. |
-| `.github/workflows/winget.yml` | Tests installing each release through winget and submits it to the Windows Package Manager catalog. |
+| `.github/workflows/winget.yml` | Tests installing each release through winget and submits it to the Windows Package Manager catalog. Releases skip the submission until the first listing is approved (repository variable `WINGET_SUBMIT`, see `release.yml`). |
 | `source/` | Default folder for your recordings. |
 | `output/` | Default folder for results, one subfolder per recording. |
 | `tools/ffmpeg/bin/` | Optional spot for a portable `ffmpeg.exe` and `ffprobe.exe` (see [Portable FFmpeg](#portable-ffmpeg-no-admin-rights)). |
