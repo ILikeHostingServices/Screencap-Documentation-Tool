@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # install.sh
-# 2026-10-16
-# Version: v1.6.0
+# 2026-12-24
+# Version: v1.6.1
 #
 # PURPOSE:
 # One-step Linux and macOS installer for ScreenCap Docs.
@@ -19,7 +19,8 @@
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/ILikeHostingServices/Screencap-Documentation-Tool/HEAD/install.sh)"
 #
 # Optional environment variables:
-#   SCREENCAP_DIR  install folder (overrides the defaults above)
+#   SCREENCAP_DIR  install folder (overrides the defaults above); a new or
+#                  empty folder, or an earlier install of this tool
 #   SCREENCAP_REF  branch, tag, or commit to install (default: the newest
 #                  release; HEAD = the newest code on the default branch)
 #   SCREENCAP_WITH_WHISPER=1  also install the optional speech recognition for
@@ -176,6 +177,24 @@ verify_prerequisites() {
 # Download and install
 # ---------------------------------------------------------------------------
 
+# The installer sets permissions on everything in the install folder, so it
+# refuses one that holds other files. A folder with only what an uninstall
+# leaves behind (recordings, screenshots, speech recognition) is fine.
+check_install_dir() {
+    [ -d "$INSTALL_DIR" ] || return 0
+    [ -f "$INSTALL_DIR/screencap.py" ] && return 0
+    local other
+    other="$(find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 \
+        ! -name source ! -name output ! -name whisper-env ! -name .DS_Store)"
+    [ -z "$other" ] || die "$INSTALL_DIR already holds other files. Set SCREENCAP_DIR to a new or empty folder."
+}
+
+# Run a command on everything in the install folder except source/ and
+# output/: an update must not change who owns or can read your recordings.
+program_files() {
+    find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 ! -name source ! -name output -exec "$@" {} +
+}
+
 download_and_copy() {
     if [ -z "$REF" ]; then
         # The newest published release (tested), not untested code
@@ -195,12 +214,18 @@ download_and_copy() {
 
     step "Installing to $INSTALL_DIR"
     mkdir -p "$INSTALL_DIR"
+    chmod u=rwx,go=rx "$INSTALL_DIR"
     # Copy over the top: nothing is deleted, so recordings and screenshots
     # already in source/ and output/ survive an update.
     cp -R "$TMP_DIR/." "$INSTALL_DIR/"
-    chmod -R u=rwX,go=rX "$INSTALL_DIR"
+    program_files chmod -R u=rwX,go=rX
     chmod 755 "$INSTALL_DIR/screencap.py" "$INSTALL_DIR/screencap_gui.pyw" "$INSTALL_DIR/install.sh"
-    mkdir -p "$INSTALL_DIR/source" "$INSTALL_DIR/output"
+    local folder
+    for folder in source output; do
+        [ -d "$INSTALL_DIR/$folder" ] && continue
+        mkdir "$INSTALL_DIR/$folder"
+        chmod 755 "$INSTALL_DIR/$folder"
+    done
 }
 
 install_whisper() {
@@ -240,14 +265,23 @@ install_linux() {
     INSTALL_DIR="${SCREENCAP_DIR:-/opt/Screencap-Documentation-Tool}"
     local owner="${SUDO_USER:-root}"
 
+    check_install_dir
     linux_install_packages
     verify_prerequisites
     download_and_copy
 
     # Program files stay root-owned; the default source/ and output/ folders
     # belong to the user who ran sudo so they can be written without root.
-    chown -R root:root "$INSTALL_DIR"
-    chown -R "$owner": "$INSTALL_DIR/source" "$INSTALL_DIR/output"
+    # Folders that already belong to a user are left as they are, so an
+    # update from a root shell does not take them away.
+    chown root:root "$INSTALL_DIR"
+    program_files chown -R root:root
+    local folder
+    for folder in "$INSTALL_DIR/source" "$INSTALL_DIR/output"; do
+        if [ "$(stat -c %u "$folder")" = 0 ]; then
+            chown -R "$owner": "$folder"
+        fi
+    done
     install_whisper
 
     step "Adding commands: screencap, screencap-gui"
@@ -274,6 +308,7 @@ install_macos() {
     [ "$(id -u)" -ne 0 ] || die "Do not use sudo on macOS. Homebrew refuses to run as root; run the command as your normal user."
     INSTALL_DIR="${SCREENCAP_DIR:-$HOME/Applications/Screencap-Documentation-Tool}"
 
+    check_install_dir
     macos_install_packages
     verify_prerequisites
     download_and_copy
