@@ -11,8 +11,8 @@
     -Scope machine installs for all users and must be run as Administrator.
 
 .NOTES
-    Version: v1.4.0
-    Last Edit Date: 2026-10-02
+    Version: v1.4.1
+    Last Edit Date: 2026-12-24
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\Install-Prerequisites.ps1
@@ -49,6 +49,15 @@ function Test-MachinePath([string]$Name) {
     return $false
 }
 
+function Test-Python3Command {
+    # Windows 11 has a placeholder python.exe that only prints "Python was not
+    # found". Windows PowerShell 5.1 turns that message into a script-ending
+    # error under 'Stop', so relax it here.
+    if (-not (Test-Command 'python')) { return $false }
+    $ErrorActionPreference = 'Continue'
+    return [bool]((& python --version 2>&1 | Out-String) -match 'Python 3')
+}
+
 function Test-MachinePython {
     # winget's machine-scope Python lands in C:\Program Files\Python3xx, and the
     # all-users py launcher lives in C:\Windows
@@ -81,7 +90,7 @@ if ($Scope -eq 'machine') {
     $scopeArgs = @('--scope', 'machine')
 } else {
     $packages = @(
-        @{ Name = 'Python 3'; Check = { (Test-Command 'py') -or ((Test-Command 'python') -and ((& python --version 2>&1) -match 'Python 3')) }; Id = 'Python.Python.3.12' },
+        @{ Name = 'Python 3'; Check = { (Test-Command 'py') -or (Test-Python3Command) }; Id = 'Python.Python.3.12' },
         @{ Name = 'FFmpeg'; Check = { (Test-Command 'ffmpeg') -and (Test-Command 'ffprobe') }; Id = 'Gyan.FFmpeg' }
     )
     $scopeArgs = @()  # winget's default for these packages is the current user
@@ -149,8 +158,12 @@ if (Test-Pandoc) {
 
 # The GUI needs Tkinter, which the python.org / winget installer includes by default
 if ((-not $failed) -and (Test-Command 'py')) {
+    # A missing Tkinter prints a traceback; see Test-Python3Command
+    $ErrorActionPreference = 'Continue'
     & py -3 -c "import tkinter" 2>$null
-    if ($LASTEXITCODE -eq 0) {
+    $tkinterOk = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = 'Stop'
+    if ($tkinterOk) {
         Write-Host '[OK]      Tkinter (needed for the GUI) is available.' -ForegroundColor Green
     } else {
         Write-Host '[WARN]    Tkinter is missing, so the GUI will not start. Re-run the Python installer, choose Modify, and tick "tcl/tk and IDLE". The command line version still works.' -ForegroundColor Red

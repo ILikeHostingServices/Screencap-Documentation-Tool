@@ -19,8 +19,8 @@
     install folder).
 
 .NOTES
-    Version: v1.5.0
-    Last Edit Date: 2026-10-16
+    Version: v1.5.1
+    Last Edit Date: 2026-12-24
 
 .EXAMPLE
     & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ILikeHostingServices/Screencap-Documentation-Tool/HEAD/install.ps1)))
@@ -37,7 +37,7 @@
 
 [CmdletBinding()]
 param(
-    # Where the tool is installed
+    # Where the tool is installed: a new or empty folder, or an earlier install
     [string]$InstallDir = 'C:\DATA\Tools\Screencap-Documentation-Tool',
     # Branch, tag, or commit to install. Empty = the newest release (tested and
     # published); HEAD = the newest code on the default branch.
@@ -123,6 +123,14 @@ if (-not $Ref) {
         Write-Host '    Could not look up the newest release, so the newest code on the default branch is installed instead.' -ForegroundColor Yellow
         $Ref = 'HEAD'
     }
+}
+
+# The installer limits who can change everything in the install folder, so it
+# refuses one that holds other files. A folder with only what an uninstall
+# leaves behind (recordings, screenshots, speech recognition) is fine.
+if ((Test-Path $InstallDir) -and -not (Test-Path (Join-Path $InstallDir 'screencap.py'))) {
+    $other = Get-ChildItem -Path $InstallDir -Force | Where-Object { @('source', 'output', 'whisper-env') -notcontains $_.Name }
+    if ($other) { throw "$InstallDir already holds other files. Use -InstallDir with a new or empty folder." }
 }
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("screencap-install-" + [guid]::NewGuid().ToString('N'))
