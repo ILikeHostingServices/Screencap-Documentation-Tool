@@ -1,9 +1,10 @@
-README.md v1.62.1 (Last Rev: 2026-12-11)
+README.md v1.62.2 (Last Rev: 2026-12-30)
 
 # ScreenCap Docs
 
 [![Snap Store](https://img.shields.io/badge/snap-screencap--documentation--tool-82BEA0?logo=snapcraft&logoColor=white)](#linux)
 [![Download for Windows and Linux](https://img.shields.io/github/v/release/ILikeHostingServices/Screencap-Documentation-Tool?label=download&logo=github)](https://github.com/ILikeHostingServices/Screencap-Documentation-Tool/releases/latest)
+[![winget](https://img.shields.io/winget/v/ILHS.ScreencapDocumentationTool)](#windows-11)
 [![Homebrew](https://img.shields.io/badge/homebrew-ilikehostingservices%2Ftap-FBB040?logo=homebrew&logoColor=white)](#macos)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ILikeHostingServices/Screencap-Documentation-Tool/badge)](https://scorecard.dev/viewer/?uri=github.com/ILikeHostingServices/Screencap-Documentation-Tool)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15607/badge)](https://www.bestpractices.dev/projects/15607)
@@ -157,7 +158,7 @@ Think of it like monitoring that alerts on state changes instead of polling on a
 | `.github/workflows/build-macos.yml` | Installs and tests the Homebrew formula on a real Mac for every pull request. |
 | `.github/workflows/package-repos.yml` | Builds the signed apt and dnf repositories from the newest releases, installs from them on Debian, Ubuntu, Fedora, Rocky Linux, and openSUSE, and publishes them on GitHub Pages. Run by each release. |
 | `.github/workflows/build-linux.yml` | Builds the Linux packages and tests each one on its distributions, attaches them to releases, and updates the AUR and the Snap Store. |
-| `.github/workflows/winget.yml` | Tests installing each release through winget and submits it to the Windows Package Manager catalog. Releases skip the submission until the first listing is approved (repository variable `WINGET_SUBMIT`, see `release.yml`). |
+| `.github/workflows/winget.yml` | Tests installing each release through winget and submits it to the Windows Package Manager catalog. Releases submit only when the repository variable `WINGET_SUBMIT` is `true` (see `release.yml`). |
 | `source/` | Default folder for your recordings. |
 | `output/` | Default folder for results, one subfolder per recording. |
 | `tools/ffmpeg/bin/` | Optional spot for a portable `ffmpeg.exe` and `ffprobe.exe` (see [Portable FFmpeg](#portable-ffmpeg-no-admin-rights)). |
@@ -196,7 +197,7 @@ Power users and developers who want to run from the Python source can use the [i
 
 ### Windows 11
 
-Download the setup from the [latest release](https://github.com/ILikeHostingServices/Screencap-Documentation-Tool/releases/latest). It has Python built in and installs like any other Windows app, with an entry in **Settings > Apps**. (winget: `winget install --id ILHS.ScreencapDocumentationTool -e`, once the listing is approved.)
+Download the setup from the [latest release](https://github.com/ILikeHostingServices/Screencap-Documentation-Tool/releases/latest). It has Python built in and installs like any other Windows app, with an entry in **Settings > Apps**. Or install it with winget: `winget install --id ILHS.ScreencapDocumentationTool -e`.
 
 The Windows programs are not code signed. See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) for how to check a download and how the programs are built.
 
