@@ -33,9 +33,25 @@ description: Download ScreenCap Docs for Windows, Linux, or macOS. Free and open
           </div>
 
           <div class="way">
-            <h3>Windows Package Manager (winget) <span class="pill">In review</span></h3>
-            <div class="cmd"><code>winget install --id ILHS.ScreencapDocumentationTool -e</code><button type="button" data-copy>Copy</button></div>
-            <p>This command works once Microsoft approves the package. winget installs FFmpeg along with it.</p>
+            <h3>Windows Package Manager (winget) <span class="pill ok">Available</span></h3>
+            <p>winget is built into Windows 11, and installs FFmpeg along with the app.</p>
+            <ol class="steps">
+              <li>
+                <p>Right-click <strong>Start</strong> and choose <strong>Terminal</strong>.</p>
+              </li>
+              <li>
+                <p>Paste this and press Enter. If winget asks you to agree to its source terms, type <strong>Y</strong>.</p>
+                <div class="cmd"><code>winget install --id ILHS.ScreencapDocumentationTool -e</code><button type="button" data-copy>Copy</button></div>
+              </li>
+              <li>
+                <p>Open <strong>ScreenCap Docs</strong> from the Start menu.</p>
+              </li>
+            </ol>
+            <p>winget does not add the two optional helpers: Tesseract OCR (automatic blurring) and Pandoc (Word export). Without Tesseract, nothing is blurred automatically. To add them, run these, then restart ScreenCap Docs:</p>
+            <div class="cmd"><code>winget install --id UB-Mannheim.TesseractOCR -e
+winget install --id JohnMacFarlane.Pandoc -e</code><button type="button" data-copy>Copy</button></div>
+            <p>To update later, run this. A new release can take a few days to reach winget.</p>
+            <div class="cmd"><code>winget upgrade --id ILHS.ScreencapDocumentationTool -e</code><button type="button" data-copy>Copy</button></div>
           </div>
 
           <div class="way">
