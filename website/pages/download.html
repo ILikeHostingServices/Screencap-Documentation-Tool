@@ -47,6 +47,9 @@ description: Download ScreenCap Docs for Windows, Linux, or macOS. Free and open
                 <p>Open <strong>ScreenCap Docs</strong> from the Start menu.</p>
               </li>
             </ol>
+            <p>winget does not add the two optional helpers: Tesseract OCR (automatic blurring) and Pandoc (Word export). Without Tesseract, nothing is blurred automatically. To add them, run these, then restart ScreenCap Docs:</p>
+            <div class="cmd"><code>winget install --id UB-Mannheim.TesseractOCR -e
+winget install --id JohnMacFarlane.Pandoc -e</code><button type="button" data-copy>Copy</button></div>
             <p>To update later, run this. A new release can take a few days to reach winget.</p>
             <div class="cmd"><code>winget upgrade --id ILHS.ScreencapDocumentationTool -e</code><button type="button" data-copy>Copy</button></div>
           </div>

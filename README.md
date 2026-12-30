@@ -1,4 +1,4 @@
-README.md v1.63.2 (Last Rev: 2026-12-29)
+README.md v1.63.3 (Last Rev: 2026-12-30)
 
 # ScreenCap Docs
 
@@ -199,7 +199,7 @@ Power users and developers who want to run from the Python source can use the [i
 
 ### Windows 11
 
-Download the setup from the [latest release](https://github.com/ILikeHostingServices/Screencap-Documentation-Tool/releases/latest). It has Python built in and installs like any other Windows app, with an entry in **Settings > Apps**. Or install it with winget: `winget install --id ILHS.ScreencapDocumentationTool -e`.
+Download the setup from the [latest release](https://github.com/ILikeHostingServices/Screencap-Documentation-Tool/releases/latest). It has Python built in and installs like any other Windows app, with an entry in **Settings > Apps**. Or install it with winget: `winget install --id ILHS.ScreencapDocumentationTool -e`; this adds FFmpeg, but not the optional Tesseract OCR (automatic blurring) or Pandoc (Word export), which you install with `winget install --id UB-Mannheim.TesseractOCR -e` and `winget install --id JohnMacFarlane.Pandoc -e`.
 
 The Windows programs are not code signed. See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) for how to check a download and how the programs are built.
 
