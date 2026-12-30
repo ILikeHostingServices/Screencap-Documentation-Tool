@@ -1,4 +1,4 @@
-ROADMAP.md v1.10.0 (Last Rev: 2026-11-11)
+ROADMAP.md v1.11.0 (Last Rev: 2026-12-30)
 
 # Roadmap
 
@@ -11,8 +11,8 @@ What ScreenCap Docs plans to do over the next year, what it will not do, and ide
 | Recording | Choose what to record, like the Windows Snipping Tool: the whole screen, one window, or a region you draw; and record system sound, switchable on and off (v1.38.0). |
 | Languages | Choose the app's language and region: date format, 12 or 24 hour time, and the installer in the same language: Spanish, French, German, and Portuguese (Brazil) (v1.38.0). Next: the Help guide and exported documents, and more languages when someone offers to check a translation. |
 | Releases | One release every 4 weeks, collected under "Unreleased" in `CHANGELOG.md`; bug fixes ship in between as bug fix releases (v1.38.1, v1.38.2, and so on; see `CONTRIBUTING.md`). v1.38.0 is planned for 2026-11-22. |
-| Distribution | Publish the Microsoft Store listing, finish the winget listing, publish to the AUR once account sign-ups reopen, and evaluate Flathub. |
-| Website | Keep https://screencap.ilhs.app current with each release, and replace its screenshots with ones taken on a clean Windows 11 PC. |
+| Distribution | Publish the Microsoft Store listing, publish to the AUR once account sign-ups reopen, and evaluate Flathub. |
+| Website | Keep https://screencap.ilhs.app current with each release, move it from GitHub Pages to Cloudflare in planned stages, and replace its screenshots with ones taken on a clean Windows 11 PC. |
 | Trust | Reapply for free code signing for the Windows programs; attach an SBOM to every compiled download, snaps included; keep the OpenSSF Best Practices and Baseline results current. |
 | Quality | Keep statement coverage at 80% or more on Windows and Linux combined, and every bug fix with a test. |
 
