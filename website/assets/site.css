@@ -162,6 +162,7 @@ section > .wrap > .sub { margin-top: 0.625rem; color: var(--muted); max-width: v
 .feature li + li { margin-top: 0.25rem; }
 .shot { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--sheet); }
 .shot img { display: block; width: 100%; height: auto; }
+.shot.narrow { max-width: 24rem; }
 
 .compare { margin-top: 1.75rem; overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
 table { border-collapse: collapse; width: 100%; min-width: 35rem; font-size: var(--fs-body); }
