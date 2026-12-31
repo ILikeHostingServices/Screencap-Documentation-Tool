@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # apppaths.py
-# 2026-10-16
-# Version: v1.4.0
+# 2026-12-03
+# Version: v1.5.0
 #
 # PURPOSE:
 # Where the tool's files live. The same code runs two ways:
@@ -23,8 +23,11 @@
 
 import os
 import sys
+import time
 from collections import namedtuple
 from pathlib import Path
+
+import version
 
 FROZEN = bool(getattr(sys, "frozen", False))
 
@@ -83,13 +86,27 @@ def package_kind():
 PACKAGE_KIND = package_kind()
 
 
+def relaunch_command(argv=None):
+    """The command that starts this copy of the app again, with the same
+    arguments: the app itself when it is built, else this Python with the
+    same script (pythonw.exe on Windows, so no console window opens)."""
+    argv = list(sys.argv if argv is None else argv)
+    if FROZEN:
+        return [sys.executable] + argv[1:]
+    exe = Path(sys.executable)
+    if os.name == "nt" and exe.name.lower() == "python.exe" and \
+            exe.with_name("pythonw.exe").is_file():
+        exe = exe.with_name("pythonw.exe")
+    return [str(exe), str(Path(argv[0]).resolve())] + argv[1:]
+
+
 def data_dir(docs=None):
     """Documents/ScreenCap Docs, or Documents/Screencap Documentation Tool
     when that folder exists already (the name before v1.35.0), so earlier
     recordings and output stay where they are."""
     docs = docs or documents_dir()
-    old = docs / "Screencap Documentation Tool"
-    return old if old.is_dir() else docs / "ScreenCap Docs"
+    old = docs / version.OLD_APP_NAME
+    return old if old.is_dir() else docs / version.APP_NAME
 
 
 # Default home of the source/ and output/ folders
@@ -99,7 +116,7 @@ DATA_DIR = data_dir() if FROZEN or PACKAGE_KIND else APP_DIR
 # they are chosen, so the GUI applies a new choice once and otherwise keeps
 # what the user picked in the app; an empty stamp means "do not override".
 InstallerFolders = namedtuple("InstallerFolders", "source output stamp")
-INSTALLER_KEY = r"Software\ILHS\Screencap Documentation Tool"
+INSTALLER_KEY = rf"Software\ILHS\{version.OLD_APP_NAME}"
 
 
 def installer_folders():
@@ -133,3 +150,22 @@ def installer_folders():
 INSTALLER_FOLDERS = installer_folders()
 SOURCE_DIR = INSTALLER_FOLDERS.source if INSTALLER_FOLDERS else DATA_DIR / "source"
 OUTPUT_DIR = INSTALLER_FOLDERS.output if INSTALLER_FOLDERS else DATA_DIR / "output"
+
+
+def write_text_atomic(path, text):
+    """Write a text file so it is never left half written: a crash, a full
+    disk, or a virus scanner holding the file keeps the previous copy."""
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        for attempt in range(5):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:      # Windows: the file is open in another program
+                if attempt == 4:
+                    raise
+                time.sleep(0.2)
+    finally:
+        tmp.unlink(missing_ok=True)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # test_screencap.py
-# 2026-11-04
-# Version: v1.16.0
+# 2026-12-03
+# Version: v1.17.0
 #
 # PURPOSE:
 # End-to-end tests for the detection engine and step document. Each run
@@ -22,6 +22,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from helpers import FFMPEG, FFPROBE, ROOT, make_video  # noqa: E402
@@ -254,6 +255,24 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(len(backups), 1)
         old = json.loads((backups[0] / "steps.json").read_text(encoding="utf-8"))
         self.assertEqual(old["steps"][0]["caption"], "keep me")
+        # Twice within the same second: a second backup folder, not a crash
+        (out / "steps.md").write_text("again", encoding="utf-8")
+        with mock.patch.object(sc.time, "strftime", return_value="20261205-120000"):
+            first = sc.clear_previous_output(out)
+            (out / "steps.md").write_text("again", encoding="utf-8")
+            second = sc.clear_previous_output(out)
+        self.assertNotEqual(first, second)
+
+    def test_saving_never_leaves_a_half_written_steps_json(self):
+        out = self.process("atomic")
+        before = (out / "steps.json").read_text(encoding="utf-8")
+        doc = stepdoc.load(out)
+        with mock.patch.object(stepdoc.apppaths.os, "replace", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                stepdoc.save(out, doc)
+        self.assertEqual((out / "steps.json").read_text(encoding="utf-8"), before)
+        stepdoc.save(out, doc)                    # and a normal save still works
+        self.assertEqual(list(out.glob(".*.tmp")), [])      # nothing left behind
 
     def test_crop_applies_to_screenshots_not_originals(self):
         out = self.process("crop", "--crop", "250:150:701:401")

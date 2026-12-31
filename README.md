@@ -1,4 +1,4 @@
-README.md v1.62.2 (Last Rev: 2026-12-30)
+README.md v1.63.3 (Last Rev: 2026-12-30)
 
 # ScreenCap Docs
 
@@ -53,7 +53,7 @@ You can run it from a desktop GUI or from the command line. Both use the same en
 | ![The exported HTML document: title, version, date, author, and each step with its screenshot and caption](docs/screenshots/06-export-html.png) | ![A PowerPoint presentation of the steps: one slide per step with its screenshot and caption](docs/screenshots/07-powerpoint.png) |
 | Export the steps as one HTML, Word, or PDF document. | Or as a PowerPoint presentation, one slide per step. |
 
-The screenshots show real tasks recorded with the built-in recorder, with made-up sample data, in three different programs: a new employee's onboarding form in a web browser and his entry in a staff directory in LibreOffice Calc (Gordon Freeman at the Black Mesa Research Facility), and a federal tax portal login saved in KeePassXC (the fictional accounting firm Harris & Thompson Inc). Half-Life and Black Mesa belong to Valve Corporation, which has no part in this project; see [CREDITS.md](CREDITS.md). `packaging/screenshots/make_screenshots.sh` makes them again (see [Files](#files)).
+The screenshots come from real tasks recorded with the built-in recorder, with made-up sample data, in three different programs: a new employee's onboarding form in a web browser and his entry in a staff directory in LibreOffice Calc (Gordon Freeman at the Black Mesa Research Facility), and a federal tax portal login saved in KeePassXC (the fictional accounting firm Harris & Thompson Inc). Half-Life and Black Mesa belong to Valve Corporation, which has no part in this project; see [CREDITS.md](CREDITS.md). `packaging/screenshots/make_screenshots.sh` makes them again (see [Files](#files)).
 
 ### Coming From Steps Recorder
 
@@ -109,6 +109,8 @@ Think of it like monitoring that alerts on state changes instead of polling on a
 | `gui_editor.py` | The GUI's Steps tab (step editor). |
 | `version.py` | The release version of the tool as a whole, shown in the GUI title bar and footer and by `screencap.py --version`. |
 | `gui_help.py` | The GUI's Help menu: built-in help, the About window, the update check, and the update window (Update Now). |
+| `gui_bugreport.py`, `bugreport.py` | Help > Report a Problem: the report window, and the report itself (log with the user name taken out, the filled-in GitHub issue link, the optional screenshot, and the .zip). |
+| `gui_tools.py`, `toolsetup.py` | Help > Helper Programs: which helper programs are installed and their versions, and installing or updating them with winget, Homebrew, the Linux package manager, or pip. |
 | `updates.py` | Project links, the update check (asks GitHub for the newest release), and Update Now (downloads the installer, checks its SHA-256 checksum, and runs it silently). |
 | `presets.py` | Built-in and saved presets (named sets of settings), shared by the GUI and `--preset`. |
 | `player.py` | Opens the recording in VLC media player at a given moment. |
@@ -456,10 +458,12 @@ An archive is a normal .zip: `video/` holds the recording and its `.events.json`
 The **Help** menu (or F1) has:
 
 - **Help** and **Keyboard Shortcuts**: short built-in guides to getting started, presets, editing, blurring, exporting, and troubleshooting. **Online Documentation** opens this README.
-- **Report a Problem...** and **Suggest an Idea...**: open the matching form on GitHub. **About** shows the version, the system, and each helper program on its own line (a green check mark when it is installed, a red cross when not, and what it is for), and can **Copy Details** (the same information as text, without any folder paths) to paste into the form.
+- **Report a Problem...**: describe what went wrong. The report gets the version, the system, and the end of the log (with your user name taken out), and, only if you tick it, a screenshot of the app window. **Open on GitHub** saves it all as a .zip on this computer, copies the report, and opens the GitHub issue form with it filled in; drag the .zip in, check it, and submit. Nothing is sent until you do. **Save Report Only** just saves the .zip.
+- **Suggest an Idea...**: opens the idea form on GitHub. **About** shows the version, the system, and each helper program on its own line (a green check mark when it is installed, a red cross when not, and what it is for), and can **Copy Details** (the same information as text, without any folder paths) to paste into the form.
 - **Project on GitHub** and **Release Notes**.
 - **Check for Updates...**: asks GitHub whether a newer release is out and, if so, shows what changed and how to update this copy.
 - **Check for Updates Automatically**: the first time the GUI starts it asks whether to do this; when on, it checks at most once a day, in the background. **Skip This Version** in the update window stops the reminders for that version.
+- **Helper Programs...**: each helper program (FFmpeg, Tesseract OCR, Pandoc, a browser for PDF export, VLC, and faster-whisper), whether it is installed, and its version. **Install** and **Update** use winget on Windows, Homebrew on macOS, and the package manager on Linux (it asks for an administrator password; without `pkexec`, **Copy Command** gives the command to run in a terminal). faster-whisper is updated with pip. The snap has its own copies, updated with the snap. The output goes to the Log tab, and newly installed programs are found without restarting the app.
 
 **Update Now (Windows installer).** On a copy installed with the Windows installer, the update window has an **Update Now** button. It downloads the new installer for your PC (x64 or ARM64) from this project's GitHub release, checks it against the release's `SHA256SUMS.txt` (a damaged or altered download is deleted and never run), closes the app, installs the update silently for the same scope (just you, or everyone on the PC), and opens the app again. Your settings, presets, folders, and recordings are kept. A copy installed for everyone needs administrator rights, so Windows shows its permission prompt. Other copies show the update command to copy (Homebrew, apt, dnf, the AUR, snap) or open the download (the portable zip). Snaps also update by themselves.
 

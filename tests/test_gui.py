@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # test_gui.py
-# 2026-11-11
-# Version: v1.13.0
+# 2026-12-03
+# Version: v1.14.0
 #
 # PURPOSE:
 # Drives the real GUI window: processes a synthetic recording through the
@@ -16,6 +16,7 @@
 # app in Spanish. Skipped when Tkinter or a
 # display is not available (on Linux CI it runs under xvfb-run).
 
+import gc
 import json
 import os
 import re
@@ -122,6 +123,12 @@ class GuiTests(unittest.TestCase):
                 self.root.destroy()
             except tk.TclError:
                 pass
+        # Free this test's Tk interpreter here, on the main thread. Left to the
+        # garbage collector, it can be freed later from a worker thread of
+        # another test, and Tcl then aborts the whole run ("async handler
+        # deleted by the wrong thread").
+        self.app = self.root = None
+        gc.collect()
 
     def bring_to_front(self):
         """Windows only lets the foreground app take the keyboard (the
@@ -471,6 +478,18 @@ class GuiTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     @unittest.skipUnless(os.name == "nt" or recorder_ready(), "this desktop cannot be recorded")
+    def test_a_recorder_that_cannot_start_gives_the_window_back(self):
+        import gui_recorder
+        session = gui_recorder.RecordingSession(self.app)
+        with mock.patch.object(gui_recorder.recorder, "Recorder",
+                               side_effect=gui_recorder.recorder.RecorderError("no screen")):
+            session.begin(None, False, False)
+        self.pump()
+        self.assertIsNone(self.app.recording)                # Record works again
+        self.assertNotEqual(self.root.state(), "iconic")
+        self.assertIn("no screen", self.dialogs[-1][1])
+        self.assertEqual(self.errors, [])
+
     def test_record_an_area_drawn_with_the_mouse(self):
         gr = self.gui.gui_recorder
         source = self.tmp / "area-source"
@@ -589,8 +608,7 @@ class GuiTests(unittest.TestCase):
         for label in ("Help", "Report a Problem...", "Project on GitHub", "Check for Updates...",
                       "Check for Updates Automatically"):
             self.assertIn(label, labels)
-        self.app.help_menu.invoke(self.entry_index("Report a Problem..."))
-        self.assertEqual(opened, [updates.BUG_REPORT_URL])
+        self.report_a_problem(updates)
 
         win = self.app.show_help("Presets")
         self.pump()
@@ -609,6 +627,59 @@ class GuiTests(unittest.TestCase):
         self.assertEqual(len([line for line in copied.splitlines() if line.startswith("  ")]),
                          len(gui_help.TOOLS))      # one program per line
         about.destroy()
+        self.assertEqual(self.errors, [])
+
+    def report_a_problem(self, updates):
+        """Help > Report a Problem: asks for a summary first, then saves a
+        .zip, copies the report, and opens the filled-in issue form."""
+        import gui_bugreport
+        settings = self.tmp / "report-settings"
+        with mock.patch.object(gui_bugreport.presets, "settings_dir", return_value=settings), \
+                mock.patch.object(gui_bugreport.gui_help, "open_url") as opened:
+            self.app.help_menu.invoke(self.entry_index("Report a Problem..."))
+            self.pump()
+            win = next(w for w in self.root.winfo_children()
+                       if isinstance(w, gui_bugreport.ReportWindow))
+            win.send(True)
+            self.assertFalse(opened.called)              # nothing written yet
+            win.v_summary.set("Export fails")
+            win.text_what.insert("1.0", "The PDF button does nothing.")
+            win.preview().destroy()
+            win.send(True)
+            self.pump()
+        url = opened.call_args[0][0]
+        self.assertTrue(url.startswith(updates.BUG_REPORT_URL + "&"), url)
+        self.assertIn("Export%20fails", url)
+        bundles = list((settings / "problem-reports").glob("*/*.zip"))
+        self.assertEqual(len(bundles), 1)
+        self.assertIn("The PDF button does nothing.", self.root.clipboard_get())
+        self.assertFalse(win.winfo_exists())
+
+    def test_helper_programs_window(self):
+        """Help > Helper Programs: versions are read, and Update All runs the
+        update of every installed program and logs what it printed."""
+        import gui_tools
+        fake = lambda tool, mgr, installed, **k: ["fake-update", tool.attr]  # noqa: E731
+        with mock.patch.object(gui_tools.toolsetup, "command", side_effect=fake), \
+                mock.patch.object(gui_tools.toolsetup, "run", return_value=(0, "all good")) as run:
+            self.app.help_menu.invoke(self.entry_index("Helper Programs..."))
+            win = self.app.tools_window
+            end = time.monotonic() + 30
+            while win.status.get() and time.monotonic() < end:
+                self.pump(0.1)
+            mark, state, button = win.rows["ffmpeg"]
+            self.assertRegex(state.cget("text"), r"\d")          # FFmpeg's version
+            self.assertEqual(str(button.cget("text")), "Update")
+            self.assertIs(self.app.show_tools(), win)            # one window at a time
+            win.update_all()
+            end = time.monotonic() + 30
+            while win.busy and time.monotonic() < end:
+                self.pump(0.1)
+            self.pump()
+        installed = [t.attr for t in gui_tools.toolsetup.TOOLS if getattr(self.app, t.attr)]
+        self.assertEqual([c.args[0][1] for c in run.call_args_list], installed)
+        self.assertIn("all good", self.app.log_text.get("1.0", "end"))
+        win.close()
         self.assertEqual(self.errors, [])
 
     def entry_index(self, label):
@@ -712,6 +783,18 @@ class GuiTests(unittest.TestCase):
         rows = {self.app.tree.item(i, "text"): self.app.tree.set(i, "status")
                 for i in self.app.tree.get_children()}
         self.assertEqual(rows, {"Keep.mp4": "Done", "Old.mp4": "Done"})
+
+        # archive it again, then delete the archive for good
+        rows = {self.app.tree.item(i, "text"): i for i in self.app.tree.get_children()}
+        self.app.tree.selection_set(rows["Old.mp4"])
+        self.pump()
+        gui_archive.archive_selected(self.app)
+        self.wait_for_worker()
+        win.load()
+        win.tree.selection_set(win.tree.get_children()[0])
+        win.delete()
+        self.assertEqual(win.tree.get_children(), ())
+        self.assertEqual(list(win.folder().glob("*.zip")), [])
         win.destroy()
         self.assertEqual(self.errors, [])
 
@@ -763,10 +846,12 @@ class GuiTests(unittest.TestCase):
             self.app.save_settings()
             saved = json.loads(self.gui.SETTINGS_FILE.read_text(encoding="utf-8"))
             self.assertEqual((saved["language"], saved["capture"]), ("es", "start"))
-            # Choosing a language saves it and says it applies after a restart
+            # Choosing a language saves it and offers to restart in it now
             self.app.v_language.set("fr")
-            self.app.set_language()
+            with mock.patch.object(self.app, "restart") as restart:
+                self.app.set_language()
             self.assertIn("Français", self.dialogs[-1][1])
+            restart.assert_called_once_with()
             saved = json.loads(self.gui.SETTINGS_FILE.read_text(encoding="utf-8"))
             self.assertEqual(saved["language"], "fr")
             self.assertEqual(self.errors, [])

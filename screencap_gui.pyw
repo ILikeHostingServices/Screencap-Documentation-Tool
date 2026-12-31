@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # screencap_gui.pyw
-# 2026-11-11
-# Version: v2.10.0
+# 2026-12-03
+# Version: v2.11.0
 #
 # PURPOSE:
 # Desktop GUI for screencap.py. Pick source/output folders, tune detection
@@ -45,14 +45,17 @@ import region  # noqa: E402
 import screencap as sc  # noqa: E402
 import transcribe  # noqa: E402
 import gui_archive  # noqa: E402
+import gui_bugreport  # noqa: E402
 import gui_help  # noqa: E402
 import gui_recorder  # noqa: E402
 import updates  # noqa: E402
 import theme  # noqa: E402
-from gui_editor import StepEditor  # noqa: E402
+import toolsetup  # noqa: E402
+import gui_tools  # noqa: E402
+from gui_editor import FlowBar, StepEditor  # noqa: E402
 
 APP_NAME = version.APP_NAME
-GUI_VERSION = "2.4.0"   # this file; the release version is in version.py
+GUI_VERSION = "2.11.0"   # this file (keep in step with the header); the release is in version.py
 ASSETS_DIR = apppaths.BUNDLE_DIR / "assets"
 # Unique taskbar identity so Windows shows this app's icon instead of grouping
 # the window under the generic Python (pythonw.exe) icon. Convention for every
@@ -104,7 +107,6 @@ class QueueLogHandler(logging.Handler):
 
 class App:
     name = APP_NAME
-    is_windows = os.name == "nt"
 
     def __init__(self, root):
         self.root = root
@@ -116,13 +118,8 @@ class App:
         self.recording = None     # gui_recorder.RecordingSession while recording
         self.log = sc.log
         self.temp_dir = Path(tempfile.mkdtemp(prefix="screencap_preview_"))
-        self.ffmpeg = sc.find_tool("ffmpeg")
-        self.ffprobe = sc.find_tool("ffprobe")
-        self.tesseract = redact.find_tesseract()
-        self.pandoc = export.find_pandoc()
-        self.browser = export.find_browser()
-        self.vlc = player.find_vlc()
-        self.whisper_python = transcribe.find_python()
+        toolsetup.refresh_path()    # Homebrew's folders, for a Mac app opened from the Finder
+        self.redetect_tools()       # ffmpeg, ffprobe, tesseract, pandoc, browser, vlc, ...
         self.defaults = sc.parse_args([])
         if apppaths.FROZEN or apppaths.PACKAGE_KIND:
             # Packaged app: make the default folders in Documents on first start
@@ -157,6 +154,7 @@ class App:
         self.load_settings()
         self.theme.apply()
         self.refresh_videos()
+        self.fit_min_size()
         self.check_ffmpeg()
         self.poll_job = self.root.after(100, self.poll_queue)
         self.update_job = self.root.after(2500, self.updater.startup)
@@ -192,7 +190,7 @@ class App:
         self.v_dry = tk.BooleanVar(value=False)
         self.v_status = tk.StringVar(value=_("Ready"))
         self.v_auto_update = tk.BooleanVar(value=False)
-        self.v_preset_about = tk.StringVar(value=presets.describe(presets.DEFAULT))
+        self.v_preset_about = tk.StringVar(value=presets.describe(presets.DEFAULT, translate=True))
         self.v_theme = tk.StringVar(value="system")
         self.v_date_format = tk.StringVar(value="system")   # a key of region.DATE_FORMATS
         self.v_clock = tk.StringVar(value="system")         # a key of region.CLOCKS
@@ -317,7 +315,7 @@ class App:
                               command=lambda: self.open_url(updates.DOCS_URL))
         help_menu.add_separator()
         help_menu.add_command(label=_("Report a Problem..."),
-                              command=lambda: self.open_url(updates.BUG_REPORT_URL))
+                              command=self.report_problem)
         help_menu.add_command(label=_("Suggest an Idea..."),
                               command=lambda: self.open_url(updates.IDEA_URL))
         help_menu.add_command(label=_("Project on GitHub"),
@@ -330,6 +328,7 @@ class App:
         help_menu.add_checkbutton(label=_("Check for Updates Automatically"),
                                   variable=self.v_auto_update,
                                   command=self.on_auto_update_toggled)
+        help_menu.add_command(label=_("Helper Programs..."), command=self.show_tools)
         help_menu.add_separator()
         help_menu.add_command(label=_("About {app}").format(app=APP_NAME), command=self.show_about)
         self.help_menu = help_menu
@@ -352,6 +351,26 @@ class App:
 
     def show_about(self):
         return gui_help.AboutWindow(self)
+
+    def report_problem(self):
+        return gui_bugreport.ReportWindow(self)
+
+    def show_tools(self):
+        win = getattr(self, "tools_window", None)
+        if win is not None and win.winfo_exists():
+            win.lift()
+            return win
+        self.tools_window = gui_tools.ToolsWindow(self)
+        return self.tools_window
+
+    def redetect_tools(self):
+        """Look for the helper programs again (after one was installed)."""
+        for attr, path in toolsetup.find_all().items():
+            if path and path != getattr(self, attr, None) and hasattr(self, "log_text"):
+                sc.log.info("Found %s: %s", attr, path)
+            setattr(self, attr, path)
+        if hasattr(self, "lbl_whisper"):
+            self.update_whisper_label()
 
     def open_url(self, url):
         gui_help.open_url(url)
@@ -404,7 +423,7 @@ class App:
         vids = ttk.Frame(side, style="Card.TFrame", padding=12)
         vids.grid(row=0, column=0, sticky="nsew")
         vids.columnconfigure(0, weight=1)
-        vids.rowconfigure(1, weight=1)
+        vids.rowconfigure(1, weight=1, minsize=56)   # two rows of the list at least
         head = ttk.Frame(vids, style="Card.TFrame")
         head.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
         ttk.Label(head, text=_("Recordings"), style="Card.Heading.TLabel").pack(side="left")
@@ -437,15 +456,14 @@ class App:
         for button in ("<Button-3>", "<Button-2>" if sys.platform == "darwin" else None):
             if button:
                 self.tree.bind(button, self.show_tree_menu)
-        btns = ttk.Frame(vids, style="Card.TFrame")
+        btns = FlowBar(vids, style="Card.TFrame")
         btns.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(10, 0))
-        self.btn_all = ttk.Button(btns, text=_("Process All"), style="Accent.TButton",
-                                  command=self.process_all)
-        self.btn_sel = ttk.Button(btns, text=_("Process Selected"), command=self.process_selected)
-        self.btn_cancel = ttk.Button(btns, text=_("Cancel"), command=self.cancel_run,
-                                     state="disabled")
-        for b in (self.btn_all, self.btn_sel, self.btn_cancel):
-            b.pack(side="left", padx=(0, 6))
+        self.btn_all = btns.add(ttk.Button(btns, text=_("Process All"), style="Accent.TButton",
+                                           command=self.process_all))
+        self.btn_sel = btns.add(ttk.Button(btns, text=_("Process Selected"),
+                                           command=self.process_selected))
+        self.btn_cancel = btns.add(ttk.Button(btns, text=_("Cancel"), command=self.cancel_run,
+                                              state="disabled"))
 
         self.build_settings(side).grid(row=1, column=0, sticky="ew", pady=(12, 0))
 
@@ -502,12 +520,32 @@ class App:
         elif self.update_state not in ("checking", "off"):
             self.check_for_updates(manual=True)
 
+    def fit_min_size(self):
+        """The smallest window that still shows the picture tools on one row,
+        which needs more room in languages with longer words. Never more
+        than the screen (or 1440 wide); below that the rows wrap."""
+        self.root.update_idletasks()
+        need = 430 + self.editor.natural_width() + 60
+        width = max(1180, min(need, self.root.winfo_screenwidth() - 40, 1440))
+        # Tall enough for the recordings list, its buttons, and all of the
+        # settings once the longer labels wrap; never taller than the screen
+        height = max(720, min(self.root.winfo_reqheight() - 60, self.root.winfo_screenheight() - 80))
+        self.root.minsize(width, height)
+        if self.root.winfo_width() < width or self.root.winfo_height() < height:
+            self.root.geometry(f"{max(width, self.root.winfo_width())}x"
+                               f"{max(height, self.root.winfo_height())}")
+
     def place_sash(self, body, width=470, tries=40):
         """Give the sidebar its starting width once the window has its size
         (before that, the panes have no room to divide). Wider when its text
         needs more room (longer words in another language), up to 640."""
         try:
             width = max(width, min(self.side.winfo_reqwidth(), 640))
+            # Leave the Steps tab the room it needs; the settings text wraps
+            buttons = sum(b.winfo_reqwidth() + 6 for b in (self.btn_all, self.btn_sel,
+                                                            self.btn_cancel)) + 30
+            width = max(430, buttons,
+                        min(width, body.winfo_width() - self.editor.natural_width() - 30))
             if body.winfo_width() < width + 300 and tries > 0:
                 self.sash_job = self.root.after(
                     50, lambda: self.place_sash(body, width, tries - 1))
@@ -533,8 +571,7 @@ class App:
                                           style="Card.Muted.TLabel", wraplength=380,
                                           justify="left")
         self.lbl_preset_about.grid(row=2, column=0, columnspan=3, sticky="ew", pady=(2, 8))
-        box.bind("<Configure>", lambda e: self.lbl_preset_about.configure(
-            wraplength=max(240, e.width - 30)))
+        box.bind("<Configure>", lambda e: self.fit_settings_text(e.width))
 
         ttk.Label(box, text=_("Sensitivity"), style="Card.TLabel").grid(row=3, column=0, sticky="w", **pad)
         sens = ttk.Frame(box, style="Card.TFrame")
@@ -557,26 +594,41 @@ class App:
         for text, var in ((_("Highlight what changed in each step (red box)"), self.v_highlight),
                           (_("Blur passwords, keys, IP and email addresses"), self.v_redact),
                           (_("Remove duplicate screenshots"), self.v_dedup)):
-            ttk.Checkbutton(checks, text=text, variable=var, style="Card.TCheckbutton").pack(
-                anchor="w")
-        narr = ttk.Frame(checks, style="Card.TFrame")
+            ttk.Checkbutton(checks, text=text, variable=var,
+                            style="Wrap.Card.TCheckbutton").pack(anchor="w")
+        narr = FlowBar(checks, gap=12, style="Card.TFrame")
         narr.pack(anchor="w", fill="x")
-        ttk.Checkbutton(narr, text=_("Captions from narration"), variable=self.v_transcribe,
-                        style="Card.TCheckbutton").pack(side="left")
-        ttk.Combobox(narr, textvariable=self.v_whisper_model, state="readonly",
-                     values=transcribe.MODELS, width=9).pack(side="right")
-        ttk.Label(narr, text=_("Model") if self.whisper_python else _("Model (not installed)"),
-                  style="Card.Muted.TLabel").pack(side="right", padx=(0, 6))
+        narr.add(ttk.Checkbutton(narr, text=_("Captions from narration"), variable=self.v_transcribe,
+                                 style="Card.TCheckbutton"))
+        model = narr.add(ttk.Frame(narr, style="Card.TFrame"), right=True)
+        self.lbl_whisper = ttk.Label(model, style="Card.Muted.TLabel")
+        self.lbl_whisper.pack(side="left", padx=(0, 6))
+        ttk.Combobox(model, textvariable=self.v_whisper_model, state="readonly",
+                     values=transcribe.MODELS, width=9).pack(side="left")
+        self.update_whisper_label()
 
-        links = ttk.Frame(box, style="Card.TFrame")
+        links = FlowBar(box, gap=14, row_gap=2, style="Card.TFrame")
         links.grid(row=6, column=0, columnspan=3, sticky="ew", pady=(8, 0))
-        ttk.Button(links, text=_("Advanced Settings..."), style="Card.Link.TButton",
-                   command=self.open_advanced).pack(side="left")
-        ttk.Button(links, text=_("Delete Preset"), style="Card.Link.TButton",
-                   command=self.delete_profile).pack(side="right")
-        ttk.Button(links, text=_("Save as Preset..."), style="Card.Link.TButton",
-                   command=self.save_profile).pack(side="right", padx=(0, 14))
+        for text, command, right in ((_("Advanced Settings..."), self.open_advanced, False),
+                                     (_("Save as Preset..."), self.save_profile, True),
+                                     (_("Delete Preset"), self.delete_profile, True)):
+            links.add(ttk.Button(links, text=text, style="Card.Link.TButton", command=command),
+                      right=right)
         return box
+
+    def fit_settings_text(self, width):
+        """Wrap the preset description and the long check box labels to the
+        settings card, so a narrow sidebar or a language with longer words
+        wraps them instead of cutting them off."""
+        self.lbl_preset_about.configure(wraplength=max(240, width - 30))
+        wrap = max(200, width - 60)
+        if getattr(self, "_settings_wrap", None) != wrap:
+            self._settings_wrap = wrap
+            ttk.Style(self.root).configure("Wrap.Card.TCheckbutton", wraplength=wrap)
+
+    def update_whisper_label(self):
+        self.lbl_whisper.configure(text=_("Model") if self.whisper_python
+                                   else _("Model (not installed)"))
 
     def open_advanced(self):
         """The timing and output settings, in their own window so the main
@@ -597,8 +649,9 @@ class App:
         adv.columnconfigure(0, weight=1)
         ttk.Label(adv, text=_("Advanced Settings"), style="Heading.TLabel").grid(
             row=0, column=0, sticky="w")
-        ttk.Label(adv, text=_("These apply to the next run. To keep them, save them as a preset "
-                            "(Save as Preset in the main window)."),
+        ttk.Label(adv, text=_("These apply to the next run and are remembered. To keep a set of "
+                            "them you can switch back to, use Save as Preset in the main "
+                            "window."),
                   style="Muted.TLabel", wraplength=470, justify="left").grid(
             row=1, column=0, sticky="w", pady=(2, 12))
         seconds = _("seconds")
@@ -746,7 +799,7 @@ class App:
         self.v_transcribe.set(False)
         self.v_whisper_model.set(transcribe.DEFAULT_MODEL)
         self.v_profile.set(presets.DEFAULT)
-        self.v_preset_about.set(presets.describe(presets.DEFAULT))
+        self.v_preset_about.set(presets.describe(presets.DEFAULT, translate=True))
 
     # ------------------------------------------------------------ presets
 
@@ -779,7 +832,7 @@ class App:
         for key, (var, to_form, _from_form) in self.profile_vars().items():
             var.set(to_form(values.get(key, getattr(d, key))))
         self.v_preset.set(self.preset_for_threshold())
-        self.v_preset_about.set(presets.describe(name))
+        self.v_preset_about.set(presets.describe(name, translate=True))
         self.set_status(_("Preset '{name}' applied.").format(name=name))
 
     def save_profile(self):
@@ -805,7 +858,7 @@ class App:
             return
         self.cmb_profile.configure(values=presets.names())
         self.v_profile.set(name.strip())
-        self.v_preset_about.set(presets.describe(name.strip()))
+        self.v_preset_about.set(presets.describe(name.strip(), translate=True))
         self.set_status(_("Saved preset '{name}'.").format(name=name.strip()))
 
     def delete_profile(self):
@@ -818,7 +871,7 @@ class App:
             presets.delete_user(name)
             self.cmb_profile.configure(values=presets.names())
             self.v_profile.set(presets.DEFAULT)
-            self.v_preset_about.set(presets.describe(presets.DEFAULT))
+            self.v_preset_about.set(presets.describe(presets.DEFAULT, translate=True))
             self.set_status(_("Deleted preset '{name}'.").format(name=name))
 
     def setting_vars(self):
@@ -886,7 +939,7 @@ class App:
         self.v_auto_update.set(bool(self.settings_extra.get("check_updates")))
         if self.v_theme.get() not in theme.MODES:
             self.v_theme.set("system")
-        self.v_preset_about.set(presets.describe(self.v_profile.get()))
+        self.v_preset_about.set(presets.describe(self.v_profile.get(), translate=True))
 
     def save_settings(self):
         try:
@@ -895,7 +948,7 @@ class App:
             data["capture"] = self.capture_points.get(data["capture"], "end")
             data["language"] = self.v_language.get()
             data.update(self.settings_extra)
-            SETTINGS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            apppaths.write_text_atomic(SETTINGS_FILE, json.dumps(data, indent=2))
         except OSError:
             pass  # settings are a convenience; never block the user over them
 
@@ -907,14 +960,29 @@ class App:
             code, list(self.capture_points)[0])
 
     def set_language(self):
-        """View > Language: saved now, used from the next start."""
+        """View > Language: saved now; the windows are built in the language
+        when the app starts, so offer to restart it right away."""
         self.save_settings()
         code = self.v_language.get()
         name = (_("the system language") if code == i18n.SYSTEM
                 else i18n.LANGUAGES.get(code, code))
-        messagebox.showinfo(APP_NAME, _("{app} will use {language} the next time it "
-                                        "starts.").format(app=APP_NAME, language=name),
-                            parent=self.root)
+        busy = (self.worker and self.worker.is_alive()) or self.recording is not None
+        if busy:
+            messagebox.showinfo(APP_NAME, _("{app} will use {language} the next time it "
+                                            "starts.").format(app=APP_NAME, language=name),
+                                parent=self.root)
+        elif messagebox.askyesno(APP_NAME, _("{app} will use {language} the next time it "
+                                             "starts.").format(app=APP_NAME, language=name)
+                                 + "\n\n" + _("Restart now?"), parent=self.root):
+            self.restart()
+
+    def restart(self):
+        """Close (asking about unsaved edits as usual) and start again."""
+        if self.on_close():
+            try:
+                subprocess.Popen(apppaths.relaunch_command(), close_fds=True)
+            except OSError as exc:
+                sc.log.error("Could not restart: %s", exc)
 
     def build_args(self):
         """Validate the form and turn it into a screencap args namespace."""
@@ -964,7 +1032,7 @@ class App:
                 cli += ["--redact-pattern", rx]
         if self.v_transcribe.get() and not self.v_dry.get():
             if not transcribe.find_python():
-                raise ValueError(transcribe.WHISPER_MISSING_HELP + "\n\n"
+                raise ValueError(_(transcribe.WHISPER_MISSING_HELP) + "\n\n"
                                  + _("Or untick Captions from narration."))
             cli += ["--transcribe", "--whisper-model", self.whisper_model()]
         if self.v_force.get():
@@ -1262,8 +1330,6 @@ class App:
             self.editor_iid = None
             self.show_steps()
 
-    # --------------------------------------------------------------- steps
-
     # ----------------------------------------------------------- recording
 
     def start_recording(self):
@@ -1322,7 +1388,7 @@ class App:
     def open_selected_output(self):
         current = self.selected_video()
         if current and current[1].is_dir():
-            open_path(current[1])
+            self.open_path(current[1])
         elif current:
             messagebox.showinfo(APP_NAME, _("This video has not been processed yet."),
                                 parent=self.root)
@@ -1336,7 +1402,13 @@ class App:
         return sc.run(cmd)
 
     def open_path(self, path):
-        open_path(path)
+        """Open a file or folder in its usual program. A Linux desktop without
+        xdg-open (or a file type with no program) says so instead of failing."""
+        try:
+            open_path(path)
+        except OSError as exc:
+            messagebox.showerror(APP_NAME, _("Could not open {path}:\n{error}").format(
+                path=path, error=exc), parent=self.root)
 
     def log_error(self, text):
         sc.log.error(text)
@@ -1371,14 +1443,15 @@ class App:
         self.on_close(ask=False)
 
     def on_close(self, ask=True):
+        """Close the app. False when the user chose to keep it open."""
         if ask and not self.editor.confirm_discard():
-            return
+            return False
         if self.recording is not None:
             self.recording.cancel_quietly()
         if self.worker and self.worker.is_alive():
             if ask and not messagebox.askyesno(APP_NAME, _("Processing is still running. "
                                                "Cancel it and exit?"), parent=self.root):
-                return
+                return False
             self.cancel.set()
             self.worker.join(timeout=10)
         self.save_settings()
@@ -1393,6 +1466,7 @@ class App:
                 except tk.TclError:
                     pass
         self.root.destroy()
+        return True
 
 
 def set_window_icon(root):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # updates.py
-# 2026-10-16
-# Version: v1.4.2
+# 2026-12-03
+# Version: v1.5.0
 #
 # PURPOSE:
 # Project links (repository, issues, releases, documentation) and the update
@@ -35,17 +35,16 @@ from pathlib import Path
 
 import apppaths
 import version
+import i18n
+from i18n import N_
 
 REPO = "ILikeHostingServices/Screencap-Documentation-Tool"
 REPO_URL = f"https://github.com/{REPO}"
-ISSUES_URL = f"{REPO_URL}/issues"
-NEW_ISSUE_URL = f"{REPO_URL}/issues/new/choose"
 BUG_REPORT_URL = f"{REPO_URL}/issues/new?template=bug_report.yml"
 IDEA_URL = f"{REPO_URL}/issues/new?template=feature_request.yml"
 RELEASES_URL = f"{REPO_URL}/releases"
 LATEST_URL = f"{RELEASES_URL}/latest"
 DOCS_URL = f"{REPO_URL}#readme"
-SECURITY_URL = f"{REPO_URL}/security/policy"
 LATEST_API = f"https://api.github.com/repos/{REPO}/releases/latest"
 WINGET_ID = "ILHS.ScreencapDocumentationTool"
 TIMEOUT = 10
@@ -175,32 +174,33 @@ def download_for(latest, kind=None, arch=None):
     return latest["url"]
 
 
-def how_to_update(kind=None):
-    """One or two sentences on updating this kind of install."""
-    kind = kind or install_kind()
-    if kind == "installer":
-        return ("Download and run the new installer; it updates this copy in place and "
-                f"keeps your settings. With winget: winget upgrade {WINGET_ID}")
-    if kind == "portable":
-        return ("Download the new portable zip and replace this folder with it. Your "
-                "settings and recordings are kept (they are not in the app folder).")
-    if kind == "deb":
-        return ("Download the new .deb and install it over this one: "
-                "sudo apt install ./screencap-documentation-tool_X.Y.Z-1_all.deb")
-    if kind == "rpm":
-        return ("Download the new .rpm and install it over this one: "
-                "sudo dnf install ./screencap-documentation-tool-X.Y.Z-1.noarch.rpm "
-                "(openSUSE: sudo zypper install ...)")
-    if kind == "arch":
-        return ("Update from the AUR with your AUR helper (for example yay -Syu), or "
-                "download the new package and run sudo pacman -U on it.")
-    if kind == "snap":
-        return "Snaps update by themselves; to update now: sudo snap refresh"
-    if kind == "brew":
-        return ("Update with Homebrew: brew update && brew upgrade "
-                "screencap-documentation-tool")
-    return ("Run the install command from the README again; it updates this "
-            "copy and keeps your settings.")
+HOW_TO_UPDATE = {
+    "installer": N_("Download and run the new installer; it updates this copy in place and "
+                    "keeps your settings. With winget: winget upgrade {winget_id}"),
+    "portable": N_("Download the new portable zip and replace this folder with it. Your "
+                   "settings and recordings are kept (they are not in the app folder)."),
+    "deb": N_("With the ScreenCap Docs apt repository: sudo apt update && sudo apt upgrade. "
+              "Otherwise download the new .deb and install it over this one with the "
+              "command below."),
+    "rpm": N_("With the ScreenCap Docs dnf repository: sudo dnf upgrade {package}. Otherwise "
+              "download the new .rpm and install it over this one with the command below "
+              "(openSUSE: sudo zypper install ...)."),
+    "arch": N_("Update from the AUR with your AUR helper (for example yay -Syu), or "
+               "download the new package and run sudo pacman -U on it."),
+    "snap": N_("Snaps update by themselves; to update now: sudo snap refresh"),
+    "brew": N_("Update with Homebrew: brew update && brew upgrade {package}"),
+    "python": N_("Run the install command from the README again; it updates this copy and "
+                 "keeps your settings."),
+}
+
+
+def how_to_update(kind=None, translate=False):
+    """One or two sentences on updating this kind of install; translate=True:
+    in the app's language."""
+    text = HOW_TO_UPDATE.get(kind or install_kind(), HOW_TO_UPDATE["python"])
+    if translate:
+        text = i18n.gettext(text)
+    return text.format(winget_id=WINGET_ID, package=PACKAGE_NAME)
 
 
 def release_notes_excerpt(notes, limit=900):

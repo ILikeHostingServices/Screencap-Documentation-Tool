@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # make_screenshots.sh
-# 2026-10-30
-# Version: v1.5.0
+# 2026-12-31
+# Version: v1.5.1
 #
 # PURPOSE:
 # Makes the screenshots used in the README, the Linux software center
@@ -33,8 +33,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="$ROOT/docs/screenshots"
 PY="${PYTHON:-python3}"
-# Shown in the GUI's folder boxes, so it should look like a real profile
-DEMO_HOME="${DEMO_HOME:-/home/demo}"
+# Shown in the GUI's folder boxes, so it should look like a real profile;
+# ILHS is the user name in every screenshot, the Windows test account's too
+DEMO_HOME="${DEMO_HOME:-/home/ILHS}"
 DOCS="$DEMO_HOME/Documents/ScreenCap Docs"
 if ! mkdir -p "$DOCS" 2>/dev/null; then
     DOCS="$(mktemp -d)/Documents/ScreenCap Docs"
@@ -83,7 +84,7 @@ record() {
 # A finer sensitivity than the default, so filling in each field of a form
 # is a step of its own; each cropped to the part of the screen used
 record web_demo.py 75 "Fill in the onboarding form" --crop 220:84:1160:720 -t 0.002
-record calc_demo.py 65 "Add an employee to the staff directory" --crop 0:0:1160:400 -t 0.002
+record calc_demo.py 65 "Add to the staff directory" --crop 0:0:1282:446 -t 0.002
 record keepassxc_demo.py 75 "Save a login in KeePassXC" --crop 300:120:1000:704 -t 0.002
 
 echo "Taking the GUI screenshots..."
@@ -93,6 +94,8 @@ echo "Taking the document screenshot..."
 html="$(cat "$OUT/export.path")"
 rm -f "$OUT/export.path"
 if [ -n "$CHROME" ]; then
+    # Only the first step: a second one would be cut off at the bottom edge
+    sed -i 's|</head>|<style>section.step ~ section.step, footer { display: none }</style></head>|' "$html"
     "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
         --window-size=1600,972 --screenshot="$OUT/06-export-html.png" "file://$html" >/dev/null 2>&1
 else

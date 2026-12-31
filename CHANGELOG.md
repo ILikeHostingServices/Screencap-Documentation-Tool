@@ -1,8 +1,42 @@
-CHANGELOG.md v1.56.1 (Last Rev: 2026-12-10)
+CHANGELOG.md v1.57.1 (Last Rev: 2026-12-10)
 
 # Changelog
 
 Every release of ScreenCap Docs (called Screencap Documentation Tool until v1.35.0), newest first. Each version is a git tag (Major.Minor.Patch), and the same notes appear on the GitHub Releases page.
+
+## Unreleased
+
+Collected for v1.39.0, planned for the end of January 2027.
+
+**Problem reports**
+- **Help > Report a Problem** opens a window to describe what went wrong. The report gets the version, the system, and the end of the app log, with your home folder and user name taken out, and a screenshot of the app window only if you tick it. **Open on GitHub** saves everything as a .zip on this computer, copies the report, and opens the GitHub issue form with the fields filled in. Nothing is sent until you submit it.
+
+**Helper programs**
+- **Help > Helper Programs** lists FFmpeg, Tesseract OCR, Pandoc, the browser for PDF export, VLC, and faster-whisper with their versions, and installs or updates them: winget on Windows, Homebrew on macOS, the package manager on Linux (it asks for the administrator password), and pip for faster-whisper. Newly installed programs are found without restarting the app. Administrators can turn the buttons off with `SCREENCAP_NO_TOOL_INSTALL=1`.
+- A Mac app opened from the Finder now finds programs installed with Homebrew.
+
+**Languages**
+- Changing **View > Language** offers to restart right away in the new language.
+- The update check, the update window, the About window, the Help window's buttons, and the descriptions of the built-in presets are translated too.
+
+**Fixed**
+- **Delete...** in the Archived Recordings window works again; it stopped with an error and deleted nothing (since v1.38.0; also fixed early in v1.38.1). The message after a failed restore had the same problem.
+- Times on a 24-hour clock keep their leading zero (09:05, not 9:05).
+- Updating with `install.sh` no longer makes your recordings and screenshots readable by other users, or (from a root shell) hands the `source` and `output` folders to root.
+- Both installers refuse an install folder that already holds other files, instead of changing the permissions of everything in it.
+- `Install-Prerequisites.ps1` no longer stops with an error on a PC where `python` is only the Windows placeholder, or where Tkinter is missing.
+- Check marks in menus (View > System Theme, for example) no longer cover the start of the label on Windows at 125% display scaling and up.
+- On a small window, or in a language with longer words, the "Whole recording" switches, the picture tools, and the sidebar's buttons and links wrap onto more rows instead of being cut off or running into each other, and the window's smallest size fits what the language needs.
+- The Advanced Settings window no longer says the settings are lost unless saved as a preset: they are remembered.
+- A portable Tesseract OCR in the tools folder is used before one on the PATH, as documented.
+- Opening a file or folder on a Linux desktop without xdg-open shows a clear message.
+- Captions and edits can no longer be lost to a half-written steps.json (power loss, a full disk, or a virus scanner holding the file): steps.json, steps.md, the settings, and saved presets are written to a new file first and then swapped in.
+- Processing the same recording again within one second no longer fails on the backup folder's name.
+- Restoring an archive only ever writes a recording (.mp4, .mov, or .mkv) into the Recordings folder; an archive naming anything else is refused.
+- When recording cannot start (for example, FFmpeg lists no screen on a Mac), the main window comes back and Record works again; before, it stayed minimized until the app was restarted.
+- A click repeated several times is described properly in the first-draft caption (Click 3 times next to "Name", Right-click 2 times on "File"); before, a repeated right-click read as one.
+- A PowerPoint export that fails part-way no longer leaves a half-written .tmp file next to it, and captions typed with Windows line ends no longer show a stray character in PowerPoint.
+- More messages now show in the chosen language: speech recognition not installed, why recording could not start or stopped (for example, a Linux desktop using Wayland), Pandoc, the PDF browser, VLC, or a font missing, and a logo, Word template, or screenshot that cannot be found.
 
 ## v1.38.1 - Deleting archives works again (2026-12-10)
 

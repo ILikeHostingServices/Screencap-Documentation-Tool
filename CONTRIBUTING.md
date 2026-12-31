@@ -1,4 +1,4 @@
-CONTRIBUTING.md v1.5.1 (Last Rev: 2026-11-11)
+CONTRIBUTING.md v1.5.2 (Last Rev: 2026-12-31)
 
 # Contributing
 
@@ -24,7 +24,7 @@ Every commit must carry a `Signed-off-by:` line with your name and email, which 
 
 ## What A Change Must Include
 
-- **Tests.** Every major change, new feature, and bug fix comes with tests in `tests/` that fail without the change and pass with it. Changes to the installers or packages come with a check in the matching workflow under `.github/workflows/`.
+- **Tests.** Every major change, new feature, and bug fix comes with tests in `tests/` that fail without the change and pass with it. Changes to the installers or packages come with a check in the matching workflow under `.github/workflows/`. The testing standard, including what is run before a release, is in [docs/TESTING.md](docs/TESTING.md).
 - **Documentation.** Update `README.md` for anything a person using the app or an administrator would notice.
 - **Headers.** Each file starts with its name, date, and version. Bump the file's own version when you change it (patch for fixes, minor for features).
 - **Writing rules.** Follow [docs/BRANDING.md](docs/BRANDING.md): the name is "ScreenCap Docs", plain US English, sentence case, dates as YYYY-MM-DD, versions with three parts, and no em or en dashes.

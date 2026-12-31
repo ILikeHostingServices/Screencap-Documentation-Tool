@@ -44,6 +44,26 @@ except ImportError:   # Python without Tcl/Tk
     tk = None
 
 
+class ErrorTextTests(unittest.TestCase):
+    def tearDown(self):
+        import i18n
+        i18n.set_language("en")
+
+    def test_errors_are_english_for_the_log_and_translated_for_the_window(self):
+        import i18n
+        exc = recorder.RecorderError(recorder.N_("FFmpeg could not be started: {error}"),
+                                     error="denied")
+        self.assertEqual(str(exc), "FFmpeg could not be started: denied")
+        i18n.set_language("de")
+        self.assertEqual(exc.translated(), "FFmpeg konnte nicht gestartet werden: denied")
+        self.assertEqual(str(exc), "FFmpeg could not be started: denied")
+
+    def test_a_message_without_values_keeps_its_braces(self):
+        exc = recorder.RecorderError("Odd {text}")
+        self.assertEqual(str(exc), "Odd {text}")
+        self.assertEqual(exc.translated(), "Odd {text}")
+
+
 class EventLogTests(unittest.TestCase):
     def feed(self, log, samples):
         for t, x, y, buttons, keys in samples:
@@ -255,6 +275,20 @@ def ocr_line(*words, y=100, h=20):
         out.append((w, [x, y, width, h]))
         x += width + 8
     return out
+
+
+class RepeatedClickWordingTests(unittest.TestCase):
+    def test_repeated_clicks_read_naturally(self):
+        click = {"type": "click", "button": "left", "x": 1, "y": 1}
+        self.assertEqual(actions.describe(dict(click, count=2), "Open"), 'Double-click "Open"')
+        self.assertEqual(actions.describe(dict(click, count=3), "Line"),
+                         'Click 3 times on "Line"')
+        self.assertEqual(actions.describe(dict(click, count=3, near="Name")),
+                         'Click 3 times next to "Name"')
+        self.assertEqual(actions.describe(dict(click, count=3)),
+                         "Click 3 times on the marked spot")
+        right = dict(click, button="right", count=2)
+        self.assertEqual(actions.describe(right, "File"), 'Right-click 2 times on "File"')
 
 
 class ActionTests(unittest.TestCase):

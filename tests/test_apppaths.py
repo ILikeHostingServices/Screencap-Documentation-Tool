@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 #
 # test_apppaths.py
-# 2026-10-16
-# Version: v1.1.0
+# 2026-12-03
+# Version: v1.2.0
 #
 # PURPOSE:
 # Tests for apppaths.py: the folders chosen in the Windows installer are read
 # from the registry (Windows only: elsewhere the class is not defined at all,
 # because the test run treats skipped tests as failures), and nothing is read
 # outside the packaged Windows app. The default Documents folder has the new
-# name unless one with the old name is already there.
+# name unless one with the old name is already there. Restarting (after a
+# language change) runs the same app or script again.
 
 import os
 import tempfile
@@ -28,6 +29,15 @@ class NotPackagedTests(unittest.TestCase):
     def test_no_installer_folders_outside_the_packaged_app(self):
         with mock.patch.object(apppaths, "FROZEN", False):
             self.assertIsNone(apppaths.installer_folders())
+
+    def test_relaunch_runs_the_same_script_with_the_same_arguments(self):
+        with mock.patch.object(apppaths, "FROZEN", False):
+            cmd = apppaths.relaunch_command(["screencap_gui.pyw", "--smoke-test"])
+        self.assertEqual(Path(cmd[1]), Path("screencap_gui.pyw").resolve())
+        self.assertEqual(cmd[2:], ["--smoke-test"])
+        with mock.patch.object(apppaths, "FROZEN", True):
+            self.assertEqual(apppaths.relaunch_command(["app.exe", "-x"]),
+                             [apppaths.sys.executable, "-x"])
 
     def test_documents_folder_has_the_new_name(self):
         with tempfile.TemporaryDirectory() as docs:

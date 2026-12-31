@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # pptxwriter.py
-# 2026-10-16
-# Version: v1.0.1
+# 2026-12-09
+# Version: v1.0.2
 #
 # PURPOSE:
 # Writes a PowerPoint presentation (.pptx) of a recording's steps, with the
@@ -106,8 +106,9 @@ def run(text, size, color=TEXT, bold=False):
 
 
 def paragraphs(text, size, color=TEXT, bold=False, align="l"):
-    """One paragraph per line of text."""
-    lines = str(text).split("\n") or [""]
+    """One paragraph per line of text (Windows line ends too: a stray \\r
+    would show in PowerPoint)."""
+    lines = str(text).splitlines() or [""]
     out = []
     for line in lines:
         body = run(line, size, color, bold) if line else ""
@@ -288,6 +289,15 @@ class Deck:
         dest = Path(dest)
         has_notes = any(n for _, _, n in self.slides)
         tmp = dest.with_name(dest.name + ".tmp")
+        try:
+            self._write_zip(tmp, title, author, has_notes)
+            tmp.replace(dest)
+        except BaseException:
+            tmp.unlink(missing_ok=True)     # a picture went missing, a full disk...
+            raise
+        return dest
+
+    def _write_zip(self, tmp, title, author, has_notes):
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("[Content_Types].xml", self._content_types(has_notes))
             z.writestr("_rels/.rels", (
@@ -358,8 +368,6 @@ class Deck:
                 z.writestr(f"ppt/slides/_rels/slide{i}.xml.rels", rels(items))
             for name, path in self.media.items():
                 z.write(path, f"ppt/media/{name}")
-        tmp.replace(dest)
-        return dest
 
     def _content_types(self, has_notes):
         exts = {Path(n).suffix.lower() for n in self.media}

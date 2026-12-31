@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # player.py
-# 2026-10-02
-# Version: v1.0.0
+# 2026-12-10
+# Version: v1.0.1
 #
 # PURPOSE:
 # Opens the original screen recording in VLC media player at a given moment,
@@ -14,9 +14,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+from i18n import N_
+
 LEAD_IN = 3.0   # seconds of video shown before the step's screen appeared
 
-VLC_MISSING_HELP = (
+VLC_MISSING_HELP = N_(
     "VLC media player was not found. Install it from https://www.videolan.org/ "
     "(Windows: winget install --id VideoLAN.VLC -e).")
 

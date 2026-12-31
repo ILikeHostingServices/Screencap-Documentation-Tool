@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_editor.py
-# 2026-11-11
-# Version: v2.6.0
+# 2026-12-03
+# Version: v2.7.0
 #
 # PURPOSE:
 # The "Steps" tab of the GUI: review and edit the steps of one processed
@@ -33,7 +33,7 @@ import export
 import player
 import redact
 import stepdoc
-from i18n import _
+from i18n import _, error_text
 import transcribe
 
 
@@ -55,7 +55,8 @@ class FlowBar(ttk.Frame):
         self.bind("<Configure>", lambda e: self.layout())
 
     def add(self, widget, gap=None, right=False):
-        """right=True keeps the widget at the right edge of its row."""
+        """right=True: when this widget and any right=True widgets after it
+        end a row, that group is pushed to the row's right edge."""
         self.items.append((widget, self.gap if gap is None else gap, right))
         return widget
 
@@ -63,29 +64,33 @@ class FlowBar(ttk.Frame):
         width = self.winfo_width()
         if width <= 1:
             return
-        x = y = row_h = 0
-        spots = []
+        rows, x = [[]], 0
         for widget, gap, right in self.items:
             w, h = widget.winfo_reqwidth(), widget.winfo_reqheight()
-            if x and x + gap + w > width:
-                x, y, row_h = 0, y + row_h + self.row_gap, 0
-            elif x:
+            if rows[-1] and x + gap + w > width:
+                rows.append([])
+                x = 0
+            elif rows[-1]:
                 x += gap
-            if right:
-                x = max(x, width - w)
-            spots.append((widget, x, y, h))
+            rows[-1].append([widget, x, w, h, right])
             x += w
-            row_h = max(row_h, h)
-        rows = {}
-        for widget, wx, wy, h in spots:       # center each widget in its row
-            rows.setdefault(wy, []).append(h)
-        layout = (width, tuple((wx, wy) for _, wx, wy, _ in spots))
+        spots, y = [], 0
+        for row in rows:
+            shift = width - (row[-1][1] + row[-1][2])
+            for item in reversed(row):
+                if not item[4] or shift <= 0:
+                    break
+                item[1] += shift
+            row_h = max(item[3] for item in row)
+            spots += [(widget, wx, y + (row_h - h) // 2) for widget, wx, _w, h, _r in row]
+            y += row_h + self.row_gap
+        layout = (width, tuple((wx, wy) for _, wx, wy in spots))
         if layout == self._last:
             return
         self._last = layout
-        for widget, wx, wy, h in spots:
-            widget.place(in_=self, x=wx, y=wy + (max(rows[wy]) - h) // 2)
-        height = y + row_h
+        for widget, wx, wy in spots:
+            widget.place(in_=self, x=wx, y=wy)
+        height = y - self.row_gap
         if height != self._height:     # cget("height") is a Tcl object on some Tk builds
             self._height = height
             self.configure(height=height)
@@ -140,19 +145,19 @@ class StepEditor(ttk.Frame):
             label = top.add(ttk.Label(top, textvariable=var, style=style))
             # the text changes, so the row is laid out again when it does
             label.bind("<Configure>", lambda e: top.layout(), add="+")
-        self.options_bar = top.add(ttk.Frame(top), gap=16, right=True)
-        ttk.Label(self.options_bar, text=_("Whole recording:"), style="Muted.TLabel").pack(
-            side="left", padx=(0, 8))
-        ttk.Checkbutton(self.options_bar, text=_("Blur sensitive info"), variable=self.v_redact_doc,
-                        command=self.toggle_doc_redact).pack(side="left")
-        ttk.Checkbutton(self.options_bar, text=_("Highlight changes"), variable=self.v_hl_doc,
-                        command=self.toggle_doc_highlight).pack(side="left", padx=(12, 0))
-        ttk.Checkbutton(self.options_bar, text=_("Zoomed inset"), variable=self.v_zoom_doc,
-                        command=self.toggle_doc_zoom).pack(side="left", padx=(12, 0))
+        # Each switch is its own item, so they wrap one by one on a narrow
+        # window (or in a language with longer words) instead of being cut off
+        top.add(ttk.Label(top, text=_("Whole recording:"), style="Muted.TLabel"),
+                gap=16, right=True)
+        for text, var, cmd in ((_("Blur sensitive info"), self.v_redact_doc, self.toggle_doc_redact),
+                               (_("Highlight changes"), self.v_hl_doc, self.toggle_doc_highlight),
+                               (_("Zoomed inset"), self.v_zoom_doc, self.toggle_doc_zoom)):
+            top.add(ttk.Checkbutton(top, text=text, variable=var, command=cmd), gap=12, right=True)
 
         # Left: the list of steps and reordering
         left = ttk.Frame(self)
         left.grid(row=1, column=0, sticky="ns")
+        self.left = left
         left.rowconfigure(1, weight=1)
         left.columnconfigure(0, weight=1)
         ttk.Label(left, text=_("Steps"), style="Heading.TLabel").grid(row=0, column=0, sticky="w",
@@ -323,7 +328,7 @@ class StepEditor(ttk.Frame):
         options = ttk.Frame(exp, style="Card.TFrame")
         options.grid(row=2, column=0, sticky="ew")
         ttk.Checkbutton(options, text=_("Unblurred copy"), variable=self.v_export_unredacted,
-                        style="Card.TCheckbutton").pack(side="left")
+                        style="Card.TCheckbutton").pack(side="left", padx=(0, 12))
         ttk.Button(options, text=_("Open Exports"), style="Card.Link.TButton",
                    command=self.open_export_folder).pack(side="right")
 
@@ -351,6 +356,11 @@ class StepEditor(ttk.Frame):
         actions.add(opener, gap=16)
         self.tool_menus = self.tool_menus + (open_menu,)
         actions.add(ttk.Button(actions, text=_("Play in VLC"), command=self.play))
+
+    def natural_width(self):
+        """The width at which the picture tools fit on one row."""
+        tools = sum(widget.winfo_reqwidth() + gap for widget, gap, _right in self.viewbar.items)
+        return self.left.winfo_reqwidth() + 14 + max(tools, 320) + 12
 
     def on_theme_changed(self):
         """Colors that are not styles: menus of the tool buttons and the
@@ -719,7 +729,7 @@ class StepEditor(ttk.Frame):
             if "error" in result:
                 self.app.log_error(f"Export failed: {result['error']}")
                 messagebox.showerror(self.app.name,
-                                     _("Export failed:\n{error}").format(error=result["error"]),
+                                     _("Export failed:\n{error}").format(error=error_text(result["error"])),
                                      parent=parent)
                 return
             self.app.set_status(_("Exported {name}").format(name=result["path"].name))
@@ -822,7 +832,7 @@ class StepEditor(ttk.Frame):
         try:
             dest = export.create_template(path, pandoc=self.app.pandoc)
         except Exception as exc:
-            messagebox.showerror(self.app.name, str(exc), parent=win)
+            messagebox.showerror(self.app.name, error_text(exc), parent=win)
             return None
         self.v_template.set(str(dest))
         self.set_branding(TEMPLATE_KEY, dest)
@@ -1323,7 +1333,7 @@ class StepEditor(ttk.Frame):
         if "error" in result:
             self.app.log_error(f"Saving steps failed: {result['error']}")
             messagebox.showerror(self.app.name,
-                                 _("Saving failed:\n{error}").format(error=result["error"]),
+                                 _("Saving failed:\n{error}").format(error=error_text(result["error"])),
                                  parent=self.winfo_toplevel())
             return False
         if getattr(self, "edits", 0) != result["edits"]:
@@ -1375,7 +1385,7 @@ class StepEditor(ttk.Frame):
         if step is None:
             return
         if not self.app.vlc:
-            messagebox.showinfo(self.app.name, player.VLC_MISSING_HELP,
+            messagebox.showinfo(self.app.name, _(player.VLC_MISSING_HELP),
                                 parent=self.winfo_toplevel())
             return
         video = self.source_video()
@@ -1401,7 +1411,7 @@ class StepEditor(ttk.Frame):
         parent = self.winfo_toplevel()
         python = transcribe.find_python()
         if not python:
-            messagebox.showinfo(self.app.name, transcribe.WHISPER_MISSING_HELP, parent=parent)
+            messagebox.showinfo(self.app.name, _(transcribe.WHISPER_MISSING_HELP), parent=parent)
             return
         video = self.source_video()
         if video is None:
