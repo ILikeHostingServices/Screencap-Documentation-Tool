@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 #
 # demo_common.py
-# 2026-10-26
-# Version: v1.1.0
+# 2026-12-31
+# Version: v1.2.0
 #
 # PURPOSE:
 # What the screenshot demos (keepassxc_demo.py, calc_demo.py, web_demo.py)
 # share: real mouse and keyboard input with xdotool, so the built-in
 # recorder notes real clicks and keys; waiting for a window; and a clock
 # that runs each demo's steps at fixed times after its window opened (the
-# recording is already running by then, see make_screenshots.sh).
+# recording is already running by then, see make_screenshots.sh). Between
+# clicks the pointer waits outside every crop, so no screenshot shows it
+# (the recorder draws the pointer into the video).
 #
 # The sample data is in sample_data/: two made-up companies
 # (companies.csv) and their staff (people.csv). Every name, address, and
@@ -55,11 +57,17 @@ def xdo(*a):
     subprocess.run(["xdotool", *[str(v) for v in a]], check=False)
 
 
+# The bottom-right corner of the 1600 x 972 display, outside every crop
+PARK = (1590, 960)
+
+
+def park():
+    xdo("mousemove", *PARK)
+
+
 def click(x, y):
-    # Show the pointer on the target first, as a person would move it there
-    xdo("mousemove", x, y)
-    time.sleep(0.45)
-    xdo("click", "1")
+    # One call: the pointer is on the target only for the click itself
+    xdo("mousemove", x, y, "click", "1", "mousemove", *PARK)
 
 
 def type_text(text):
@@ -78,6 +86,7 @@ def wait_window(name, timeout=30):
         out = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", name],
                              capture_output=True, text=True).stdout.split()
         if out:
+            park()
             return out[0]
         time.sleep(0.3)
     return ""

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 #
 # calc_demo.py
-# 2026-10-26
-# Version: v1.1.0
+# 2026-12-31
+# Version: v1.2.0
 #
 # PURPOSE:
 # One of the example tasks in the store screenshots: adding the new
 # employee Gordon Freeman to a made-up staff directory spreadsheet in
 # LibreOffice Calc, sorting it by last name, and saving it. Writes the
 # spreadsheet (three made-up colleagues) into the demo home folder, opens
-# it in Calc with a fresh profile (full screen on the 1600 x 972 virtual
-# display), then clicks and types with real X input (xdotool), so the
+# it in Calc with a fresh profile (a 1280 x 420 window in the corner of
+# the 1600 x 972 virtual display, so the whole window fits in the crop in
+# make_screenshots.sh), then clicks and types with real X input (xdotool), so the
 # built-in recorder notes real clicks and keys. With --static it only
 # opens the spreadsheet and stays open. Run by make_screenshots.sh and
 # gui_shots.py.
@@ -70,8 +71,9 @@ def open_calc():
     if not win:
         proc.kill()
         sys.exit("LibreOffice Calc did not open the spreadsheet")
-    xdo("windowmove", win, 0, 0)
-    xdo("windowsize", win, 1600, 972)
+    xdo("windowsize", win, 1280, 420)
+    # The window's content, so that its title bar is on the screen above it
+    xdo("windowmove", win, 1, 20)
     time.sleep(2.0)
     return proc, profile
 
@@ -93,7 +95,7 @@ def run_task(start):
     at(t + 1.0); click(75, 152)                     # Last name heading
     at(t + 4.0); click(306, 29)                     # Data
     at(t + 6.0); click(365, 69)                     # Sort Ascending
-    at(t + 9.0); key("ctrl+Home"); xdo("mousemove", 800, 600)
+    at(t + 9.0); key("ctrl+Home")
     at(t + 11.0); key("ctrl+s")                     # Save (.ods, no questions)
 
 
