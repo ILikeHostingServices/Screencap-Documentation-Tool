@@ -1,4 +1,4 @@
-CREDITS.md v1.1.0 (Last Rev: 2026-10-26)
+CREDITS.md v1.1.1 (Last Rev: 2026-12-31)
 
 # Credits And Notices
 
@@ -19,7 +19,7 @@ The phone numbers use the 555-01xx range and the email addresses use the `.tld` 
 
 ## Programs Shown In The Screenshots
 
-The example tasks are recorded in KeePassXC, LibreOffice Calc, and Chromium. Their names are trademarks of their owners (LibreOffice of The Document Foundation). They appear only as examples of programs people write how-to guides for; their projects do not endorse ScreenCap Docs.
+The example tasks are recorded in KeePassXC, LibreOffice Calc, Chromium, Notepad, and Microsoft Edge. Their names are trademarks of their owners (LibreOffice of The Document Foundation; Notepad and Microsoft Edge of Microsoft). They appear only as examples of programs people write how-to guides for; their projects do not endorse ScreenCap Docs.
 
 ## Programs ScreenCap Docs Works With
 
