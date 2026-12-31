@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # web_demo.py
-# 2026-10-26
-# Version: v1.1.0
+# 2026-12-31
+# Version: v1.1.1
 #
 # PURPOSE:
 # One of the example tasks in the store screenshots: filling in a made-up
@@ -44,9 +44,12 @@ def browser():
 def open_form():
     profile = tempfile.mkdtemp(prefix="chrome-demo-")
     # --test-type hides the "unsupported command-line flag" bar that
-    # --no-sandbox (needed as root in a container) would show
+    # --no-sandbox (needed as root in a container) would show, and
+    # --disable-infobars the "Chrome for Testing" bar, which pushes the form
+    # down so the clicks below miss their fields
     proc = subprocess.Popen(
-        [browser(), "--no-sandbox", "--test-type", f"--user-data-dir={profile}",
+        [browser(), "--no-sandbox", "--test-type", "--disable-infobars",
+         f"--user-data-dir={profile}",
          "--no-first-run", "--no-default-browser-check", "--disable-features=Translate",
          "--password-store=basic", "--window-position=0,0", "--window-size=1600,972",
          f"--app={PAGE.as_uri()}"],
