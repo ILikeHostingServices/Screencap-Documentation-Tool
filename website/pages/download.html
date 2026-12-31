@@ -47,12 +47,12 @@ description: Download ScreenCap Docs for Windows, Linux, or macOS. Free and open
                 <p>Open <strong>ScreenCap Docs</strong> from the Start menu.</p>
               </li>
             </ol>
-            <figure class="shot"><img src="{{root}}screenshots/windows-winget-install.png" alt="Windows Terminal after the winget command: FFmpeg and then ScreenCap Docs report Successfully installed" loading="lazy"></figure>
+            <figure class="shot"><a class="zoom" href="{{root}}screenshots/windows-winget-install.png" aria-label="Open the full-size screenshot"><img src="{{root}}screenshots/windows-winget-install.png" alt="Windows Terminal after the winget command: FFmpeg and then ScreenCap Docs report Successfully installed" loading="lazy"></a></figure>
             <p>winget does not add the two optional helpers: Tesseract OCR (automatic blurring) and Pandoc (Word export). Without Tesseract, nothing is blurred automatically. To add them, run these, then restart ScreenCap Docs:</p>
             <div class="cmd"><code>winget install --id UB-Mannheim.TesseractOCR -e
 winget install --id JohnMacFarlane.Pandoc -e</code><button type="button" data-copy>Copy</button></div>
             <p>Windows asks for permission to install Tesseract; choose <strong>Yes</strong>. <strong>Help &gt; About</strong> then shows both as installed.</p>
-            <figure class="shot narrow"><img src="{{root}}screenshots/windows-about-programs.png" alt="The About window listing FFmpeg, Tesseract OCR, Pandoc, Edge, and VLC as installed" loading="lazy"></figure>
+            <figure class="shot narrow"><a class="zoom" href="{{root}}screenshots/windows-about-programs.png" aria-label="Open the full-size screenshot"><img src="{{root}}screenshots/windows-about-programs.png" alt="The About window listing FFmpeg, Tesseract OCR, Pandoc, Edge, and VLC as installed" loading="lazy"></a></figure>
             <p>To update later, run this. A new release can take a few days to reach winget.</p>
             <div class="cmd"><code>winget upgrade --id ILHS.ScreencapDocumentationTool -e</code><button type="button" data-copy>Copy</button></div>
           </div>
