@@ -17,8 +17,8 @@
 #
 # Before the pictures, the steps are tidied as a person would before
 # publishing (see tidy below): repeats deleted, blank or misread captions
-# written, clipped or oversized red boxes switched off, and the staff
-# directory's Email column blurred.
+# written, and clipped or oversized red boxes switched off. No blur boxes
+# are added: every blur in a picture is the app's own.
 #
 # Usage: gui_shots.py DEMO_DOCUMENTS_FOLDER OUTPUT_FOLDER
 
@@ -74,19 +74,19 @@ def open_recording(name):
 def tidy(name):
     """Tidy the recording's steps as a person would before publishing: delete
     the steps that show nothing new, write the captions the first draft left
-    blank or misread, switch off a red box that is cut off by the crop or
-    covers much of the picture, and blur the whole Email column of the staff
-    directory (the automatic blur can leave part of an address readable)."""
+    blank or misread, and switch off a red box that is cut off by the crop or
+    covers much of the picture."""
     open_recording(name)
     steps = ed.doc["steps"]
     # The empty desktop, recorded after the demo closed its app
     if not steps[-1].get("actions") and abs(steps[-1].get("still_to", 0) - ed.doc["duration"]) < 0.5:
         del steps[-1]
-    if name == "Add to the staff directory":
-        # The window before Calc has drawn it, and a repeat of the saved sheet
-        for i in (-1, 0):
-            if not steps[i].get("actions"):
-                del steps[i]
+    # The screen before the app had drawn its window
+    if not steps[0].get("actions"):
+        del steps[0]
+    # A repeat of the saved sheet
+    if name == "Add to the staff directory" and not steps[-1].get("actions"):
+        del steps[-1]
     for st in steps:
         clicked = [(a["x"], a["y"]) for a in st.get("actions") or [] if a["type"] == "click"]
         key = clicked[-1] if clicked else None if st is steps[-1] else "between"
@@ -102,17 +102,15 @@ def tidy(name):
         inside = x >= cx + edge and y >= cy + edge and x + w <= cx + cw - edge and y + h <= cy + ch - edge
         if not inside or w * h > MAX_BOX * cw * ch:
             st["highlight"] = False
-    if name == "Add to the staff directory":
-        for st in steps:
-            st["manual_redactions"] = [EMAIL_COLUMN]
     ed.set_dirty(); ed.save(wait=True); pump(1)
     ed.reload(); pump(1)             # the list of steps too
 MAX_BOX = 0.35                          # of the picture
-EMAIL_COLUMN = [952, 160, 264, 90]      # recording pixels: rows 2 to 6
 # By the last place clicked in the step (see the demos). For a step with no
 # click and a blank caption: None if it is the last one, else "between"
 CAPTIONS = {
     "Save a login in KeePassXC": {
+        (800, 536): 'Click "Create new database".',
+        (1044, 670): 'Click next to "Database Name", press Ctrl+A, type the text, then click "Continue".',
         (445, 182): 'Click the "Add a new entry" button.',
         (600, 316): "Type the entry's title, username, and password.",
         None: "The login is now saved in the database.",
@@ -145,9 +143,12 @@ shot("01-steps-editor")
 open_recording("Fill in the onboarding form")
 goto("Tick the other two groups", len(ed.doc["steps"]) - 1)
 st = ed.current_step()
-st.setdefault("annotations", []).extend([
+# Take the click rings off (as with Annotate > Edit or Remove): three of them
+# would cover the checkbox labels, and the arrow already points at Submit
+st["annotations"] = [a for a in st.get("annotations") or [] if a["kind"] != "click"]
+st["annotations"].extend([
     {"kind": "number", "at": [236, 681], "n": 1},
-    {"kind": "arrow", "from": [600, 760], "to": [384, 698]},
+    {"kind": "arrow", "from": [600, 765], "to": [340, 706]},
     {"kind": "text", "at": [610, 750], "text": "Check every field, then submit"}])
 ed.set_dirty(); ed.save(wait=True); pump(1)
 ed.v_view.set("final"); ed.on_select(); pump(2.5)
@@ -160,10 +161,13 @@ shot("03-record-window")
 dlg = next(w for w in root.winfo_children() if isinstance(w, gui.gui_recorder.RecordDialog)); dlg.destroy(); pump()
 # Dark theme, the finished step
 app.set_theme("dark"); pump(1)
-# The staff directory after sorting, the email addresses blurred
-open_recording("Add to the staff directory")
-blurred = [i for i, st in enumerate(ed.doc["steps"]) if st.get("auto_redactions")]
-ed.step_by((blurred[-1] if blurred else len(ed.doc["steps"]) - 3) - (ed.current_index() or 0))
+# The submitted web form, its email address blurred by the app itself
+open_recording("Fill in the onboarding form")
+goto("Check the confirmation", len(ed.doc["steps"]))
+if not ed.current_step().get("auto_redactions"):
+    sys.exit("04-dark-theme: the email address was not blurred automatically")
+# The red box would run through the last word of the confirmation
+ed.current_step()["highlight"] = False
 ed.set_dirty(); ed.save(wait=True); pump(1)        # the status bar names this one
 ed.v_view.set("final"); ed.on_select(); pump(2.5)
 shot("04-dark-theme")
