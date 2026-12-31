@@ -53,7 +53,7 @@ You can run it from a desktop GUI or from the command line. Both use the same en
 | ![The exported HTML document: title, version, date, author, and each step with its screenshot and caption](docs/screenshots/06-export-html.png) | ![A PowerPoint presentation of the steps: one slide per step with its screenshot and caption](docs/screenshots/07-powerpoint.png) |
 | Export the steps as one HTML, Word, or PDF document. | Or as a PowerPoint presentation, one slide per step. |
 
-The screenshots show real tasks recorded with the built-in recorder, with made-up sample data, in three different programs: a new employee's onboarding form in a web browser and his entry in a staff directory in LibreOffice Calc (Gordon Freeman at the Black Mesa Research Facility), and a federal tax portal login saved in KeePassXC (the fictional accounting firm Harris & Thompson Inc). Half-Life and Black Mesa belong to Valve Corporation, which has no part in this project; see [CREDITS.md](CREDITS.md). `packaging/screenshots/make_screenshots.sh` makes them again (see [Files](#files)).
+The screenshots come from real tasks recorded with the built-in recorder, with made-up sample data, in three different programs: a new employee's onboarding form in a web browser and his entry in a staff directory in LibreOffice Calc (Gordon Freeman at the Black Mesa Research Facility), and a federal tax portal login saved in KeePassXC (the fictional accounting firm Harris & Thompson Inc). Half-Life and Black Mesa belong to Valve Corporation, which has no part in this project; see [CREDITS.md](CREDITS.md). `packaging/screenshots/make_screenshots.sh` makes them again (see [Files](#files)).
 
 ### Coming From Steps Recorder
 
