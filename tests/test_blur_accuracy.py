@@ -136,7 +136,13 @@ class BlurAccuracyTests(unittest.TestCase):
         results, boxes = self.measure(screen)
         missed = [f"{secret!r}: {share:.0%} blurred" for secret, share in results
                   if share < COVERED]
-        self.assertEqual(missed, [], f"{len(missed)} of {len(results)} secrets not covered")
+        if missed:      # what was read tells a reading error from a pattern's
+            png = self.tmp / (self.id().rsplit(".", 1)[-1] + ".png")
+            with tempfile.TemporaryDirectory() as tmp:
+                big = redact.enlarge(FFMPEG, png, tmp)
+                read = [[w for w, _box in line] for line in redact.read_words(TESSERACT, big)]
+        self.assertEqual(missed, [], f"{len(missed)} of {len(results)} secrets not covered; "
+                                     f"read: {read if missed else ''}")
         area = sum(w * h for _x, _y, w, h in boxes)
         self.assertLess(area, WIDTH * HEIGHT / 3, "far more than the secrets was blurred")
 
