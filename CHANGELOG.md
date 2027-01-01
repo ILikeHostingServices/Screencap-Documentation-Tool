@@ -8,6 +8,10 @@ Every release of ScreenCap Docs (called Screencap Documentation Tool until v1.35
 
 Collected for v1.39.0, planned for the end of January 2027.
 
+**Blurring**
+- Email addresses are no longer missed when the text reader splits them in two (for example `jane.doe@example.` and `com`), which could leave a plain address on a form fully readable.
+- Small text is read at double size, so addresses in spreadsheets and other small print are found far more often.
+
 **Problem reports**
 - **Help > Report a Problem** opens a window to describe what went wrong. The report gets the version, the system, and the end of the app log, with your home folder and user name taken out, and a screenshot of the app window only if you tick it. **Open on GitHub** saves everything as a .zip on this computer, copies the report, and opens the GitHub issue form with the fields filled in. Nothing is sent until you submit it.
 

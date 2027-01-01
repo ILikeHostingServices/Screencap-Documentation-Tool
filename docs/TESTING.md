@@ -1,4 +1,4 @@
-docs/TESTING.md v1.0.0 (Last Rev: 2026-12-31)
+docs/TESTING.md v1.1.0 (Last Rev: 2027-01-01)
 
 # Testing Standard
 
@@ -42,8 +42,8 @@ In order of value.
 
 | # | Test | Passes when | Status |
 | --- | --- | --- | --- |
-| 1 | Press every menu command and button in every window, with data and with none | No error from any of them | Planned |
-| 2 | Blur accuracy on generated screens: forms, spreadsheet cells, text partly covered by a menu, several sizes and both themes | Every secret is fully covered | Planned |
+| 1 | Press every menu command and button in every window, with data and with none (`tests/test_gui_everything.py`) | No error from any of them | Done 2027-01-01 |
+| 2 | Blur accuracy on generated screens: forms, spreadsheet cells, text partly covered by a menu, several sizes and both themes (`tests/test_blur_accuracy.py`) | Every secret is fully covered | Done 2027-01-01, one known gap |
 | 3 | Difficult recordings: always-changing screen, menus and submenus, pointer over a word, pauses, long sound | The expected steps and captions | Planned |
 | 4 | Upgrade: install the last release, make settings, presets, and archives, install the candidate | Everything is still there and works | Planned |
 | 5 | Weekly run of the recording and processing tests with the newest helper programs | All pass | Planned |
@@ -72,7 +72,7 @@ Found on 2026-12-31 while testing v1.38.1.
 
 | Bug | Severity |
 | --- | --- |
-| Automatic blurring misses text partly covered by a menu, and some email addresses in spreadsheet cells | High |
+| Automatic blurring misses an address that is mostly hidden behind a menu (addresses split by the text reader, including in spreadsheet cells, were fixed on 2027-01-01) | High |
 | Clicks in menus can be captioned with the wrong name, or missed | Medium |
 | The click ring covers part of the name it points at | Medium |
 | The change box can cover most of the picture, or fall outside the crop | Medium |

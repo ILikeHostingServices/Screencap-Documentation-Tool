@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # gui_editor.py
-# 2026-12-03
-# Version: v2.7.0
+# 2027-01-01
+# Version: v2.7.1
 #
 # PURPOSE:
 # The "Steps" tab of the GUI: review and edit the steps of one processed
@@ -858,7 +858,8 @@ class StepEditor(ttk.Frame):
         try:
             step["auto_redactions"] = redact.scan_image(
                 self.app.tesseract, self.out_dir / step["original"], self.doc["width"],
-                self.doc["height"], self.doc.get("redact_patterns", []))
+                self.doc["height"], self.doc.get("redact_patterns", []),
+                ffmpeg=self.app.ffmpeg)
         except Exception as exc:
             self.app.log_error(f"Text scan failed: {exc}")
 
