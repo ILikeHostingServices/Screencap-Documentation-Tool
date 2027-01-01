@@ -225,13 +225,15 @@ class RejoinTests(unittest.TestCase):
     def test_split_addresses_are_put_together(self):
         for words in (("jane.doe@example.", "com"), ("jane.doe@", "example.com"),
                       ("jane.doe@example", ".com"), ("x@mail.example.", "org"),
-                      ("10.20.", "30.40")):
+                      ("10.20.", "30.40"), ("3f2504e0-4f89-11d3-9a0c", "-0305e82c3301"),
+                      ("QX7R2-MN4KD-", "8HT3V")):
             with self.subTest(words=words):
                 self.assertEqual(self.joined(*words), ["".join(words)])
 
     def test_the_end_of_a_sentence_stays_apart(self):
         for words in (("x@example.com.", "Then"), ("Version", "1.38.", "Open"),
-                      ("see", "x@example.com", "today")):
+                      ("see", "x@example.com", "today"), ("Windows-11", "-Verbose"),
+                      ("built", "-1")):
             with self.subTest(words=words):
                 self.assertEqual(self.joined(*words), list(words))
 

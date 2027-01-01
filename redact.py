@@ -146,8 +146,18 @@ def union(boxes, pad, width, height):
     return [x0, y0, x1 - x0, y1 - y0]
 
 
+def split_code(before, word):
+    """A GUID or key that OCR broke at one of its hyphens: both pieces hold
+    a digit, and the first already has a hyphenated shape."""
+    if not ("-" in before.rstrip("-") and any(c.isdigit() for c in before)
+            and any(c.isdigit() for c in word)):
+        return False
+    return (before.endswith("-") and word[:1].isalnum()) or \
+        (word.startswith("-") and word[1:2].isalnum())
+
+
 def rejoin(words):
-    """Put back together an email or IP address that OCR split in two."""
+    """Put back together an address, GUID, or key that OCR split in two."""
     out = []
     for word, box in words:
         if out:
@@ -158,7 +168,8 @@ def rejoin(words):
                     before.endswith(".") and (ending in ENDINGS
                                               or not EMAIL_DOMAIN.search(before[:-1])))
             else:
-                split = bool(IP_START.match(before)) and word[:1].isdigit()
+                split = split_code(before, word) or (
+                    bool(IP_START.match(before)) and word[:1].isdigit())
             if split:
                 x0, y0 = min(old[0], box[0]), min(old[1], box[1])
                 x1 = max(old[0] + old[2], box[0] + box[2])
