@@ -1,4 +1,4 @@
-CHANGELOG.md v1.57.1 (Last Rev: 2026-12-10)
+CHANGELOG.md v1.57.2 (Last Rev: 2027-01-01)
 
 # Changelog
 
@@ -37,6 +37,18 @@ Collected for v1.39.0, planned for the end of January 2027.
 - A click repeated several times is described properly in the first-draft caption (Click 3 times next to "Name", Right-click 2 times on "File"); before, a repeated right-click read as one.
 - A PowerPoint export that fails part-way no longer leaves a half-written .tmp file next to it, and captions typed with Windows line ends no longer show a stray character in PowerPoint.
 - More messages now show in the chosen language: speech recognition not installed, why recording could not start or stopped (for example, a Linux desktop using Wayland), Pandoc, the PDF browser, VLC, or a font missing, and a logo, Word template, or screenshot that cannot be found.
+
+## v1.38.2 - Blurring misses fewer secrets (2027-01-01)
+
+A bug fix release: only fixes, no new features.
+
+**Fixed**
+- Email addresses are no longer missed when the text reader splits them in two (for example `jane.doe@example.` and `com`), which could leave a plain address on a form fully readable.
+- Small text is read at double size, so addresses in spreadsheets and other small print are found far more often. Blurring takes a little longer for this.
+- A GUID or key split at a hyphen, and a MAC address with a misread character, are blurred.
+- Times such as `00:00:26` are no longer mistaken for IP addresses and blurred.
+
+Text that is mostly hidden, for example behind an open menu, can still be missed: check your screenshots before sharing them.
 
 ## v1.38.1 - Deleting archives works again (2026-12-10)
 
