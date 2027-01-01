@@ -208,11 +208,37 @@ class BlurAccuracyTests(unittest.TestCase):
         for y, text in ((80, "Open the View menu and choose Zoom."),
                         (120, "Version 1.38.1 was installed on 2027-01-01."),
                         (160, "Meeting room B, second floor, 14:30."),
-                        (200, "Save your changes, then restart the program.")):
+                        (200, "Save your changes, then restart the program."),
+                        (240, "Step 5 of 9 at 00:00:26.350, stable 00:00:19.000"),
+                        (280, "Timecode 01:02:03:04, started 9:41:07 PM")):
             screen.line(y, text)
         png = screen.render(self.tmp, "ordinary")
         found = redact.scan_image(TESSERACT, png, WIDTH, HEIGHT, ffmpeg=FFMPEG)
         self.assertEqual(found, [], "ordinary text was blurred")
+
+
+class AddressPatternTests(unittest.TestCase):
+    """The IPv6 pattern (needs no Tesseract)."""
+
+    def reasons(self, text):
+        line = [(w, [i * 100, 10, 90, 12]) for i, w in enumerate(text.split())]
+        return [r["reason"] for r in redact.find_sensitive([line], 2000, 100)]
+
+    def test_addresses(self):
+        for text in ("2001:0db8:85a3:0000:0000:8a2e:0370:7334", "2001:db8::8a2e:370:7334",
+                     "fe80::1c2b:3d4e:5f60:7182", "gateway fe80:: up"):
+            with self.subTest(text=text):
+                self.assertIn("IPv6 address", self.reasons(text))
+
+    def test_a_mac_address_with_a_reading_mistake(self):
+        for text in ("00:1a:2b:3c:4d:5e", "00:1la:2b:3c:4d:5e", "0@:1A-2B-3C-4D-5E"):
+            with self.subTest(text=text):
+                self.assertIn("MAC address", self.reasons(text))
+
+    def test_times_are_not_addresses(self):
+        for text in ("00:00:26.350", "at 9:41:07 PM", "01:02:03:04", "7:00:15.", "std::string"):
+            with self.subTest(text=text):
+                self.assertEqual(self.reasons(text), [])
 
 
 class RejoinTests(unittest.TestCase):

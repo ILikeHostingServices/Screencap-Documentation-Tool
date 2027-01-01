@@ -41,8 +41,14 @@ TESSERACT_MISSING_HELP = (
 PATTERNS = {
     "IP address": r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)"
                   r"(?:/\d{1,2}|:\d{1,5})?\b",
-    "IPv6 address": r"\b(?:[0-9a-fA-F]{1,4}:){2,7}(?::|[0-9a-fA-F]{1,4})\b",
-    "MAC address": r"\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b",
+    # Five groups or more, or the "::" short form: a time of day or a video
+    # timestamp (00:00:26) has fewer and must stay readable
+    "IPv6 address": r"(?<!\w)(?:(?:[0-9a-fA-F]{1,4}:){4,7}[0-9a-fA-F]{1,4}"
+                    r"|(?:[0-9a-fA-F]{1,4}:){1,6}:"
+                    r"(?:[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){0,5})?)(?!\w)",
+    # Six groups; allows the usual reading mistakes (O for 0, l or I for 1,
+    # an extra letter) so one wrong character does not leave it readable
+    "MAC address": r"(?<!\w)(?:[0-9A-Fa-fOolI@]{1,3}[:-]){5}[0-9A-Fa-fOolI@]{2}(?!\w)",
     "email address": r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b",
     "GUID": r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b",
     "license key": r"\b[A-Z0-9]{4,6}(?:-[A-Z0-9]{4,6}){2,}\b",
