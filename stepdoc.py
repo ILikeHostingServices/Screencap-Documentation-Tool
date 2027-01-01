@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # stepdoc.py
-# 2026-11-11
-# Version: v1.9.0
+# 2027-01-01
+# Version: v1.9.1
 #
 # PURPOSE:
 # The step document for one processed recording: loads and saves steps.json,
@@ -440,7 +440,7 @@ def ensure_redactions(out_dir, doc, ffmpeg, tesseract, progress=None, cancel=Non
     found = workers.run_all(
         lambda step: redact.scan_image(tesseract, Path(out_dir) / step["original"],
                                        doc["width"], doc["height"],
-                                       doc.get("redact_patterns", [])),
+                                       doc.get("redact_patterns", []), ffmpeg=ffmpeg),
         pending, cancel,
         done=(lambda n, total: progress(n / total, f"Scanning for sensitive text {n}/{total}"))
         if progress is not None else None)

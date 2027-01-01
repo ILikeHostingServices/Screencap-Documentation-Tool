@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 #
 # redact.py
-# 2026-11-04
-# Version: v1.3.0
+# 2027-01-01
+# Version: v1.3.1
 #
 # PURPOSE:
 # Finds sensitive information in screenshots so it can be blurred: reads the
@@ -41,8 +41,14 @@ TESSERACT_MISSING_HELP = (
 PATTERNS = {
     "IP address": r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)"
                   r"(?:/\d{1,2}|:\d{1,5})?\b",
-    "IPv6 address": r"\b(?:[0-9a-fA-F]{1,4}:){2,7}(?::|[0-9a-fA-F]{1,4})\b",
-    "MAC address": r"\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b",
+    # Five groups or more, or the "::" short form: a time of day or a video
+    # timestamp (00:00:26) has fewer and must stay readable
+    "IPv6 address": r"(?<!\w)(?:(?:[0-9a-fA-F]{1,4}:){4,7}[0-9a-fA-F]{1,4}"
+                    r"|(?:[0-9a-fA-F]{1,4}:){1,6}:"
+                    r"(?:[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){0,5})?)(?!\w)",
+    # Six groups; allows the usual reading mistakes (O for 0, l or I for 1,
+    # an extra letter) so one wrong character does not leave it readable
+    "MAC address": r"(?<!\w)(?:[0-9A-Fa-fOolI@]{1,3}[:-]){5}[0-9A-Fa-fOolI@]{2}(?!\w)",
     "email address": r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b",
     "GUID": r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b",
     "license key": r"\b[A-Z0-9]{4,6}(?:-[A-Z0-9]{4,6}){2,}\b",
@@ -64,6 +70,14 @@ EMAIL_PIECE = re.compile(r"^[\u2018\u2019'`\"(<]?[a-z0-9][a-z0-9._+-]*[.@]?$")
 EMAIL_STOP = {"a", "an", "and", "at", "bcc", "by", "cc", "contact", "e-mail", "email",
               "for", "from", "is", "mail", "me", "my", "or", "see", "send", "the", "to",
               "via", "write"}
+
+# Where OCR may split an address after a dot: "x@example." "com"
+ENDINGS = {"com", "org", "net", "edu", "gov", "mil", "io", "co", "uk", "de", "fr", "es",
+           "br", "ca", "au", "us", "app", "dev", "local", "lan", "corp", "internal"}
+IP_START = re.compile(r"^(?:\d{1,3}\.){1,3}$")
+# Screens up to this width are read at double size: small text is read far
+# more reliably (an "@" in 13 pixel text is otherwise taken for a "g")
+ENLARGE_UP_TO = 3000
 
 # Words that label a secret; everything after them on the same line is blurred
 LABEL_RE = re.compile(
@@ -135,6 +149,40 @@ def union(boxes, pad, width, height):
     return [x0, y0, x1 - x0, y1 - y0]
 
 
+def split_code(before, word):
+    """A GUID or key that OCR broke at one of its hyphens: both pieces hold
+    a digit, and the first already has a hyphenated shape."""
+    if not ("-" in before.rstrip("-") and any(c.isdigit() for c in before)
+            and any(c.isdigit() for c in word)):
+        return False
+    return (before.endswith("-") and word[:1].isalnum()) or \
+        (word.startswith("-") and word[1:2].isalnum())
+
+
+def rejoin(words):
+    """Put back together an address, GUID, or key that OCR split in two."""
+    out = []
+    for word, box in words:
+        if out:
+            before, old = out[-1]
+            if "@" in before:
+                ending = word.rstrip(".,;:)").lower()
+                split = before.endswith("@") or word.startswith(".") or (
+                    before.endswith(".") and (ending in ENDINGS
+                                              or not EMAIL_DOMAIN.search(before[:-1])))
+            else:
+                split = split_code(before, word) or (
+                    bool(IP_START.match(before)) and word[:1].isdigit())
+            if split:
+                x0, y0 = min(old[0], box[0]), min(old[1], box[1])
+                x1 = max(old[0] + old[2], box[0] + box[2])
+                y1 = max(old[1] + old[3], box[1] + box[3])
+                out[-1] = (before + word, [x0, y0, x1 - x0, y1 - y0])
+                continue
+        out.append((word, box))
+    return out
+
+
 def find_sensitive(lines, width, height, extra_patterns=()):
     """Regions to blur: list of {"box": [x, y, w, h], "reason": str}."""
     patterns = [(name, re.compile(rx)) for name, rx in PATTERNS.items()]
@@ -144,6 +192,7 @@ def find_sensitive(lines, width, height, extra_patterns=()):
     pad = max(3, width // 400)
     found = []
     for words in lines:
+        words = rejoin(words)
         # Line text with each word's character span, so a match can be
         # mapped back to the words (and boxes) it covers
         text, spans = "", []
@@ -194,5 +243,22 @@ def dedupe(regions):
     return out
 
 
-def scan_image(tesseract, image, width, height, extra_patterns=()):
-    return find_sensitive(read_words(tesseract, image), width, height, extra_patterns)
+def enlarge(ffmpeg, image, folder):
+    """A copy of the image at double size, or None if FFmpeg cannot make it."""
+    big = Path(folder) / "big.png"
+    res = subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(image),
+                          "-vf", "scale=iw*2:-1:flags=lanczos", str(big)],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
+    return big if res.returncode == 0 and big.is_file() else None
+
+
+def scan_image(tesseract, image, width, height, extra_patterns=(), ffmpeg=None):
+    """Regions of the image to blur. With ffmpeg, the text is read from an
+    enlarged copy; the regions are still in the image's own pixels."""
+    with tempfile.TemporaryDirectory(prefix="screencap_ocr_") as tmp:
+        big = enlarge(ffmpeg, image, tmp) if ffmpeg and width <= ENLARGE_UP_TO else None
+        lines = read_words(tesseract, big or image)
+    if big:
+        lines = [[(word, [v // 2 for v in box]) for word, box in words] for words in lines]
+    return find_sensitive(lines, width, height, extra_patterns)
