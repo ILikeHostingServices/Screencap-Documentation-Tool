@@ -56,3 +56,6 @@ tests/ooxml/obj/
 .coverage.*
 coverage-*.data
 _site/
+
+# Website built for Cloudflare (cloudflare/build.sh)
+/site/

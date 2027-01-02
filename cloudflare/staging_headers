@@ -1,0 +1,6 @@
+# Response headers for screencap-staging.ilhs.app; noindex keeps it out of search.
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
