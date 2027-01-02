@@ -1,4 +1,4 @@
-CONTRIBUTING.md v1.5.2 (Last Rev: 2026-12-31)
+CONTRIBUTING.md v1.6.0 (Last Rev: 2027-01-02)
 
 # Contributing
 
@@ -66,6 +66,10 @@ Scoop is the last resort, for when Chocolatey has been down for a few hours or a
 3. For every run until Chocolatey is back: set the repository variable `WINDOWS_TOOLS_SOURCE` to `scoop` (**Settings > Secrets and variables > Actions > Variables**).
 4. Runs that used Scoop show a warning and a note in the run summary.
 5. Once Chocolatey is back: delete the variable (or set it to `chocolatey`), then run **Tests** and **Windows build** again on the same commit or release tag with **chocolatey**, and check that they pass. If they do not, treat it as a bug in the release.
+
+## Website Staging
+
+The website is moving from GitHub Pages to Cloudflare. Until the move is done, https://screencap.ilhs.app is still published from `main`. A push to the `staging` branch also builds a preview of the web pages (`cloudflare/build.sh`, `wrangler.jsonc`) at screencap-staging.ilhs.app, which only the maintainers can open. The preview does not include the apt and dnf repositories yet.
 
 ## Running From Source And Building
 
