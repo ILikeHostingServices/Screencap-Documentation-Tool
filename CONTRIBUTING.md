@@ -1,4 +1,4 @@
-CONTRIBUTING.md v1.6.0 (Last Rev: 2027-01-02)
+CONTRIBUTING.md v1.7.0 (Last Rev: 2027-01-02)
 
 # Contributing
 
@@ -69,7 +69,7 @@ Scoop is the last resort, for when Chocolatey has been down for a few hours or a
 
 ## Website Staging
 
-The website is moving from GitHub Pages to Cloudflare. Until the move is done, https://screencap.ilhs.app is still published from `main`. A push to the `staging` branch also builds a preview of the web pages (`cloudflare/build.sh`, `wrangler.jsonc`) at screencap-staging.ilhs.app, which only the maintainers can open. The preview does not include the apt and dnf repositories yet.
+The website is moving from GitHub Pages to Cloudflare. Until the move is done, https://screencap.ilhs.app is still published from `main`. A push to the `staging` branch also publishes a staging copy at screencap-staging.ilhs.app (`.github/workflows/staging-site.yml`, `wrangler.jsonc`): the web pages, which only the maintainers can open, and signed apt and dnf repositories for testing the move. Do not use the staging repositories to install the app.
 
 ## Running From Source And Building
 

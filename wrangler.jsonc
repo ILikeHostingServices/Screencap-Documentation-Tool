@@ -1,12 +1,11 @@
-// wrangler.jsonc v1.0.0 (Last Rev: 2027-01-02)
+// wrangler.jsonc v1.1.0 (Last Rev: 2027-01-02)
 //
 // Cloudflare Workers config for the ScreenCap Docs website. Static files only,
 // no Worker script. The live site is still on GitHub Pages: only the staging
 // Worker is deployed from here until the cutover.
-// Workers Builds settings for screencap-staging:
-//   Branch:  staging
-//   Build:   bash cloudflare/build.sh
-//   Deploy:  npx wrangler deploy --env staging
+// screencap-staging is deployed by .github/workflows/staging-site.yml on every
+// push to the staging branch, because the package repositories are signed in
+// GitHub Actions. Workers Builds is not used for it.
 {
   "name": "screencap",
   "compatibility_date": "2026-10-15",
